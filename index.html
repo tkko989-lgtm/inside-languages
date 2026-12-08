@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inside Languages — Living Spanish Lessons, Speaking Clubs &amp; Courses with Liana</title>
+  <meta
+    name="description"
+    content="Learn living Spanish systematically, calmly, and without rote memorization. 1-on-1 coaching, B1–B2 speaking clubs, and context-based courses with DELE-certified linguist Liana in Spain."
+  />
+
+  <!-- Fonts with full Latin + Cyrillic + Spanish accent support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ================================================================
+       Sticky Header & Navigation
+  ================================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top" aria-label="Inside Languages Home">
+        <!-- Custom SVG echoing Liana's "in" monogram with coral dot -->
+        <svg class="brand__mark" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="17" cy="11" r="6.2" fill="#EE7C62" />
+          <path
+            d="M15.5 23.5C13 31 11 40.5 16.5 43.5C22 46.5 27.5 34.5 31.5 28C35.5 21.5 41.5 20.5 42.5 27.5C43.5 34.5 41.5 43.5 48 43.5C52.5 43.5 56 39.5 59 35.5"
+            stroke="#12696C"
+            stroke-width="7.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Inside Languages</span>
+          <span class="brand__sub">community</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#method" data-i18n="nav.method">Method</a></li>
+          <li><a href="#programs" data-i18n="nav.programs">Programs</a></li>
+          <li><a href="#youtube" data-i18n="nav.lessons">Watch Liana</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button class="lang-switch__btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+          <button class="lang-switch__btn" type="button" data-lang-btn="es" aria-pressed="false">ES</button>
+        </div>
+
+        <a class="btn btn--coral btn--sm nav-cta-desktop" href="#book" data-i18n="nav.cta">Book Intro Call</a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================================================================
+         Hero Section
+    ================================================================ -->
+    <section class="hero">
+      <!-- Organic waves echoing Liana's brand banner -->
+      <svg class="hero__wave hero__wave--tl" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+        <path d="M-20 180C20 80 110 90 190 50C250 20 310 -10 350 -40L-40 -40Z" fill="#12696C" />
+      </svg>
+      <svg class="hero__wave hero__wave--tr" viewBox="0 0 260 240" fill="none" aria-hidden="true">
+        <path d="M40 -20C50 90 130 185 260 215L260 -20Z" fill="#EE7C62" />
+      </svg>
+
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero.eyebrow">
+            DELE-Certified Linguist · Based in Spain · B1–B2 Specialist
+          </span>
+          <h1 class="hero__title">
+            <span data-i18n="hero.titleStart">Move from knowing Spanish rules to </span><em data-i18n="hero.titleAccent">truly living</em><span data-i18n="hero.titleEnd"> the language.</span>
+          </h1>
+          <p class="hero__lead" data-i18n="hero.lead">
+            Systematically, calmly, and without rote memorization. 1-on-1 coaching, small-group speaking clubs, and context-based courses with Liana — designed to make your Spanish sound natural and effortless.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--coral" href="#book" data-i18n="hero.ctaPrimary">Book a Free Intro Call</a>
+            <a class="btn btn--outline" href="#programs" data-i18n="hero.ctaSecondary">Explore Programs</a>
+          </div>
+
+          <div class="hero__trust">
+            <div>
+              <span class="trust-item__value" data-i18n="hero.trust1Val">DELE Certified</span>
+              <span class="trust-item__label" data-i18n="hero.trust1Label">Linguist &amp; Spanish teacher living in Spain</span>
+            </div>
+            <div>
+              <span class="trust-item__value" data-i18n="hero.trust2Val">B1 – B2 Focus</span>
+              <span class="trust-item__label" data-i18n="hero.trust2Label">Bridge the gap from textbook to fluent speech</span>
+            </div>
+            <div>
+              <span class="trust-item__value" data-i18n="hero.trust3Val">Live Context</span>
+              <span class="trust-item__label" data-i18n="hero.trust3Label">Grammar &amp; idioms learned from real texts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__frame">
+            <img
+              class="hero__image"
+              src="assets/hero-illustration.jpg"
+              alt="Sunlit Mediterranean café table with an open Spanish notebook and coffee"
+              width="800"
+              height="600"
+            />
+          </div>
+
+          <!-- Interactive Living-Spanish Phrase Card -->
+          <div class="phrase-pill-card" aria-live="polite">
+            <div>
+              <div class="phrase-pill-card__tag" data-i18n="hero.phraseTag">From Liana's YouTube Lesson</div>
+              <div class="phrase-pill-card__es" id="hero-phrase-es">«dar vueltas en la cabeza»</div>
+              <div class="phrase-pill-card__meaning" id="hero-phrase-meaning">
+                It stayed running through my mind / I couldn't stop thinking about it.
+              </div>
+            </div>
+            <button
+              class="phrase-pill-card__next"
+              id="hero-phrase-next"
+              type="button"
+              data-i18n-aria="hero.phraseNextLabel"
+              aria-label="Next expression"
+              title="Next expression"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Interactive Method Preview ("Live Context Breakdown")
+    ================================================================ -->
+    <section class="section section--alt" id="method">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow--coral" data-i18n="lab.eyebrow">Experience the Method</span>
+          <h2 class="section-title" data-i18n="lab.title">How we study Spanish from the inside</h2>
+          <p class="section-lead" data-i18n="lab.lead">
+            Instead of memorizing isolated word lists, we unpack real Spanish texts sentence by sentence — noticing grammar nuances and natural expressions in context. Click any highlighted phrase below:
+          </p>
+        </div>
+
+        <div class="context-lab reveal">
+          <div class="context-reader">
+            <div>
+              <div class="context-reader__meta">
+                <span class="level-badge" data-i18n="lab.badge">Level B1–B2 · Productivity &amp; Rest</span>
+                <span class="context-reader__hint" data-i18n="lab.hint">Click a highlighted expression to inspect it</span>
+              </div>
+
+              <div class="context-sentences">
+                <p class="context-sentence">
+                  “Hace unos días tuve una conversación que
+                  <button class="phrase-btn" type="button" data-phrase-id="vueltas" aria-pressed="true">se me quedó dando vueltas en la cabeza</button>.”
+                </p>
+                <p class="context-sentence">
+                  “Para muchos fue una oportunidad de desconectar o simplemente
+                  <button class="phrase-btn" type="button" data-phrase-id="ritmo" aria-pressed="false">bajar el ritmo</button>.”
+                </p>
+                <p class="context-sentence">
+                  “Tarde o temprano, todo eso
+                  <button class="phrase-btn" type="button" data-phrase-id="factura" aria-pressed="false">pasa factura</button>.”
+                </p>
+                <p class="context-sentence">
+                  “Cada vez
+                  <button class="phrase-btn" type="button" data-phrase-id="claro" aria-pressed="false">lo tengo más claro</button>: descansar también es una forma de avanzar.”
+                </p>
+              </div>
+            </div>
+
+            <div class="context-reader__footer">
+              <span data-i18n="lab.sourceNote">Excerpt adapted from Liana's 41-min breakdown on YouTube</span>
+              <a href="#youtube" style="color: var(--teal); font-weight: 700;" data-i18n="lab.watchFull">Watch full breakdown →</a>
+            </div>
+          </div>
+
+          <aside class="breakdown-card" aria-live="polite">
+            <div>
+              <span class="breakdown-card__label" data-i18n="lab.inspectorLabel">Liana's Linguist Breakdown</span>
+              <h3 class="breakdown-card__phrase" id="breakdown-phrase">«se me quedó dando vueltas en la cabeza»</h3>
+              <p class="breakdown-card__meaning" id="breakdown-meaning">
+                It stayed running through my mind / I couldn't stop thinking about it.
+              </p>
+            </div>
+
+            <div class="breakdown-block">
+              <div class="breakdown-block__title" data-i18n="lab.grammarTitle">Grammar &amp; Nuance</div>
+              <p id="breakdown-grammar"></p>
+            </div>
+
+            <div class="breakdown-block">
+              <div class="breakdown-block__title" data-i18n="lab.exampleTitle">Use it in real speech</div>
+              <p class="breakdown-example__es" id="breakdown-example-es"></p>
+              <p id="breakdown-example-trans"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Programs (1-on-1 Coaching, Speaking Club, Courses)
+    ================================================================ -->
+    <section class="section" id="programs">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow" data-i18n="programs.eyebrow">Learn With Liana</span>
+          <h2 class="section-title" data-i18n="programs.title">Choose the format that fits your rhythm</h2>
+          <p class="section-lead" data-i18n="programs.lead">
+            Whether you want focused 1-on-1 coaching, a warm weekly speaking club, or a structured course, every program is built around calm progress and living Spanish.
+          </p>
+        </div>
+
+        <div class="programs-grid reveal">
+          <!-- 1-on-1 Coaching -->
+          <article class="program-card program-card--featured">
+            <div>
+              <span class="program-card__badge" data-i18n="programs.cards.oneOnOne.badge">Most Popular</span>
+              <h3 class="program-card__title" data-i18n="programs.cards.oneOnOne.title">1-on-1 Personal Coaching</h3>
+              <p class="program-card__desc" data-i18n="programs.cards.oneOnOne.desc"></p>
+              <div class="program-card__meta" data-program-meta="oneOnOne"></div>
+              <ul class="program-list" data-program-list="oneOnOne"></ul>
+            </div>
+            <button class="btn btn--coral program-card__cta" type="button" data-select-program="1-on-1" data-i18n="programs.cards.oneOnOne.cta">
+              Apply for 1-on-1 Coaching
+            </button>
+          </article>
+
+          <!-- Speaking Club -->
+          <article class="program-card">
+            <div>
+              <span class="program-card__badge" data-i18n="programs.cards.club.badge">Community Favorite</span>
+              <h3 class="program-card__title" data-i18n="programs.cards.club.title">Speaking Club (B1–B2)</h3>
+              <p class="program-card__desc" data-i18n="programs.cards.club.desc"></p>
+              <div class="program-card__meta" data-program-meta="club"></div>
+              <ul class="program-list" data-program-list="club"></ul>
+            </div>
+            <button class="btn btn--primary program-card__cta" type="button" data-select-program="club" data-i18n="programs.cards.club.cta">
+              Join the Speaking Club
+            </button>
+          </article>
+
+          <!-- Courses & DELE -->
+          <article class="program-card">
+            <div>
+              <span class="program-card__badge" data-i18n="programs.cards.course.badge">Structured System</span>
+              <h3 class="program-card__title" data-i18n="programs.cards.course.title">Context Courses &amp; DELE Prep</h3>
+              <p class="program-card__desc" data-i18n="programs.cards.course.desc"></p>
+              <div class="program-card__meta" data-program-meta="course"></div>
+              <ul class="program-list" data-program-list="course"></ul>
+            </div>
+            <button class="btn btn--outline program-card__cta" type="button" data-select-program="course" data-i18n="programs.cards.course.cta">
+              Reserve a Course Spot
+            </button>
+          </article>
+        </div>
+
+        <p class="programs-note reveal" data-i18n="programs.note">
+          Not sure which format suits your current level? Book a free 20-minute intro call and Liana will help you choose.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4 Pillars of Inside Languages
+    ================================================================ -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="pillars.eyebrow">Why Inside Languages</span>
+          <h2 class="section-title" data-i18n="pillars.title">Calm structure beats chaotic cramming</h2>
+          <p class="section-lead" data-i18n="pillars.lead"></p>
+        </div>
+
+        <div class="pillars-grid reveal" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Watch Liana Teach (Real YouTube Lesson & Shorts)
+    ================================================================ -->
+    <section class="section" id="youtube">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow--coral" data-i18n="youtube.eyebrow">Watch Liana Teach</span>
+          <h2 class="section-title" data-i18n="youtube.title">See her teaching style before we meet</h2>
+          <p class="section-lead" data-i18n="youtube.lead"></p>
+        </div>
+
+        <div class="youtube-layout reveal">
+          <article class="video-feature">
+            <div
+              class="video-player"
+              id="featured-video-player"
+              role="button"
+              tabindex="0"
+              aria-label="Play Liana's YouTube lesson: Living Spanish B1-B2"
+            >
+              <img
+                src="https://i.ytimg.com/vi/l_4Qw5Oyvog/maxresdefault.jpg"
+                onerror="this.src='https://i.ytimg.com/vi/l_4Qw5Oyvog/hqdefault.jpg'"
+                alt="Thumbnail of Liana's Living Spanish B1-B2 YouTube lesson"
+                loading="lazy"
+              />
+              <div class="video-player__overlay">
+                <span class="play-btn" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="8,5 20,12 8,19" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="video-feature__body">
+              <h3 class="video-feature__title" data-i18n="youtube.featureTitle">
+                Living Spanish B1–B2: Text Breakdown on Productivity &amp; Rest
+              </h3>
+              <p class="video-feature__desc" data-i18n="youtube.featureDesc"></p>
+              <div class="tag-row" id="video-tags"></div>
+            </div>
+          </article>
+
+          <div class="shorts-stack">
+            <h3 class="shorts-stack__heading" data-i18n="youtube.shortsHeading">Popular 30-Second Expression Shorts</h3>
+            <div class="shorts-stack" id="shorts-list"></div>
+            <a
+              class="btn btn--primary"
+              data-youtube-channel
+              href="https://www.youtube.com/@InsideLanguages"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="youtube.visitChannel"
+            >
+              Visit @InsideLanguages on YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         About Liana
+    ================================================================ -->
+    <section class="section section--alt" id="about">
+      <div class="container about-grid reveal">
+        <div>
+          <div class="about-brand-card">
+            <img
+              class="about-brand-card__img"
+              src="assets/brand-logo.jpg"
+              alt="Inside Languages community official brand artwork"
+              loading="lazy"
+            />
+            <blockquote class="about-quote">
+              <p data-i18n="about.quote"></p>
+              <span data-i18n="about.quoteAuthor">— Liana, Inside Languages</span>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow" data-i18n="about.eyebrow">Meet Your Teacher</span>
+          <h2 class="section-title" data-i18n="about.title"></h2>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+
+          <div class="credentials-grid" id="credentials-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Booking & Contact Section
+    ================================================================ -->
+    <section class="section section--teal" id="book">
+      <div class="container booking-grid reveal">
+        <div>
+          <span class="eyebrow eyebrow--light" data-i18n="booking.eyebrow">Start Your Journey</span>
+          <h2 class="section-title" data-i18n="booking.title">Book your free 20-minute intro call</h2>
+          <p class="section-lead" data-i18n="booking.lead"></p>
+
+          <ol class="booking-steps" id="booking-steps"></ol>
+
+          <div style="margin-top: 2rem;">
+            <div style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 0.7rem;" data-i18n="booking.directTitle">
+              Or reach out directly:
+            </div>
+            <div class="direct-channels">
+              <a class="channel-pill" data-youtube-channel href="https://www.youtube.com/@InsideLanguages" target="_blank" rel="noopener noreferrer">
+                <span>YouTube</span>
+                <span class="channel-pill__note">@InsideLanguages</span>
+              </a>
+              <a class="channel-pill" data-social="telegram" href="https://t.me/insidelanguages" target="_blank" rel="noopener noreferrer">
+                <span>Telegram</span>
+                <span class="channel-pill__note">@insidelanguages</span>
+              </a>
+              <a class="channel-pill" data-social="instagram" href="https://instagram.com/insidelanguages" target="_blank" rel="noopener noreferrer">
+                <span>Instagram</span>
+                <span class="channel-pill__note">@insidelanguages</span>
+              </a>
+              <a class="channel-pill" data-social="email" href="mailto:hello@insidelanguages.com">
+                <span>Email</span>
+                <span class="channel-pill__note">hello@insidelanguages.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <form
+            id="booking-form"
+            name="intro-call"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="intro-call" />
+            <input type="hidden" name="subject" value="Inside Languages — New intro call request (%{submissionId})" />
+            <p class="sr-only">
+              <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="booking-name" data-i18n="booking.form.nameLabel">Your name</label>
+                <input
+                  id="booking-name"
+                  name="name"
+                  type="text"
+                  required
+                  data-i18n-placeholder="booking.form.namePlaceholder"
+                  placeholder="e.g. Anna"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="booking-contact" data-i18n="booking.form.contactLabel">Email or Telegram</label>
+                <input
+                  id="booking-contact"
+                  name="contact"
+                  type="text"
+                  required
+                  data-i18n-placeholder="booking.form.contactPlaceholder"
+                  placeholder="email@example.com or @handle"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="booking-program" data-i18n="booking.form.programLabel">Interested in</label>
+                <select id="booking-program" name="program">
+                  <option value="1-on-1">1-on-1 Personal Coaching</option>
+                  <option value="club">B1–B2 Speaking Club</option>
+                  <option value="course">Context Courses &amp; DELE Prep</option>
+                  <option value="unsure">Not sure yet — help me choose</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-level" data-i18n="booking.form.levelLabel">Current Spanish level</label>
+                <select id="booking-level" name="level">
+                  <option value="A1-A2">Beginner / Elementary (A1–A2)</option>
+                  <option value="B1" selected>Intermediate (B1)</option>
+                  <option value="B2">Upper-Intermediate (B2)</option>
+                  <option value="C1-DELE">Advanced / DELE Exam Prep</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="booking-goal" data-i18n="booking.form.goalLabel">What would you love to achieve in Spanish?</label>
+                <textarea
+                  id="booking-goal"
+                  name="goal"
+                  data-i18n-placeholder="booking.form.goalPlaceholder"
+                  placeholder="e.g. Speak more naturally at work, master subjuntivo, prepare for DELE B2..."
+                ></textarea>
+              </div>
+            </div>
+
+            <button class="btn btn--coral form-submit" type="submit" data-i18n="booking.form.submit">
+              Request Free Intro Call
+            </button>
+
+            <div class="form-feedback" id="booking-feedback" role="status" aria-live="polite">
+              <strong data-i18n="booking.form.successTitle">Thank you! Your request is ready.</strong>
+              <span data-i18n="booking.form.successBody"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FAQ Section
+    ================================================================ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow" data-i18n="faq.eyebrow">Common Questions</span>
+          <h2 class="section-title" data-i18n="faq.title">Everything you might want to know</h2>
+        </div>
+
+        <div class="faq-list reveal" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       Footer
+  ================================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top">
+            <svg class="brand__mark" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="17" cy="11" r="6.2" fill="#EE7C62" />
+              <path
+                d="M15.5 23.5C13 31 11 40.5 16.5 43.5C22 46.5 27.5 34.5 31.5 28C35.5 21.5 41.5 20.5 42.5 27.5C43.5 34.5 41.5 43.5 48 43.5C52.5 43.5 56 39.5 59 35.5"
+                stroke="#12696C"
+                stroke-width="7.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">Inside Languages</span>
+              <span class="brand__sub">community</span>
+            </span>
+          </a>
+          <p style="margin: 0.7rem 0 0; font-size: 0.9rem; color: var(--ink-muted);" data-i18n="footer.tagline">
+            Living Spanish — systematically, calmly, and without rote memorization.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a data-youtube-channel href="https://www.youtube.com/@InsideLanguages" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a data-social="telegram" href="https://t.me/insidelanguages" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a data-social="instagram" href="https://instagram.com/insidelanguages" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a data-social="email" href="mailto:hello@insidelanguages.com">Email</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">Inside Languages by Liana · Spain</span>
+        <span>YouTube · @InsideLanguages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

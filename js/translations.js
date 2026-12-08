@@ -1,0 +1,786 @@
+/**
+ * Inside Languages — Full Trilingual Copy (EN default, RU, ES)
+ * All Spanish examples and breakdowns are drawn directly from Liana's real YouTube lessons.
+ */
+window.INSIDE_LANGUAGES_I18N = {
+  en: {
+    meta: {
+      title: "Inside Languages — Living Spanish Lessons, Speaking Clubs & Courses with Liana",
+      description:
+        "Learn living Spanish systematically, calmly, and without rote memorization. 1-on-1 coaching, B1–B2 speaking clubs, and context-based courses with DELE-certified linguist Liana in Spain.",
+    },
+    nav: {
+      method: "Method",
+      programs: "Programs",
+      lessons: "Watch Liana",
+      about: "About",
+      faq: "FAQ",
+      cta: "Book Intro Call",
+    },
+    hero: {
+      eyebrow: "DELE-Certified Linguist · Based in Spain · B1–B2 Specialist",
+      titleStart: "Move from knowing Spanish rules to ",
+      titleAccent: "truly living",
+      titleEnd: " the language.",
+      lead: "Systematically, calmly, and without rote memorization. 1-on-1 coaching, small-group speaking clubs, and context-based courses with Liana — designed to make your Spanish sound natural and effortless.",
+      ctaPrimary: "Book a Free Intro Call",
+      ctaSecondary: "Explore Programs",
+      trust1Val: "DELE Certified",
+      trust1Label: "Linguist & Spanish teacher living in Spain",
+      trust2Val: "B1 – B2 Focus",
+      trust2Label: "Bridge the gap from textbook to fluent speech",
+      trust3Val: "Live Context",
+      trust3Label: "Grammar & idioms learned from real texts",
+      phraseTag: "From Liana's YouTube Lesson",
+      phraseNextLabel: "Next expression",
+    },
+    lab: {
+      eyebrow: "Experience the Method",
+      title: "How we study Spanish from the inside",
+      lead: "Instead of memorizing isolated word lists, we unpack real Spanish texts sentence by sentence — noticing grammar nuances and natural expressions in context. Click any highlighted phrase below:",
+      badge: "Level B1–B2 · Productivity & Rest",
+      hint: "Click a highlighted expression to inspect it",
+      sourceNote: "Excerpt adapted from Liana's 41-min breakdown on YouTube",
+      watchFull: "Watch full breakdown →",
+      inspectorLabel: "Liana's Linguist Breakdown",
+      grammarTitle: "Grammar & Nuance",
+      exampleTitle: "Use it in real speech",
+    },
+    programs: {
+      eyebrow: "Learn With Liana",
+      title: "Choose the format that fits your rhythm",
+      lead: "Whether you want focused 1-on-1 coaching, a warm weekly speaking club, or a structured course, every program is built around calm progress and living Spanish.",
+      cards: {
+        oneOnOne: {
+          badge: "Most Popular",
+          title: "1-on-1 Personal Coaching",
+          desc: "A completely personalized Spanish roadmap built around your goals, career, or life in Spain — with zero textbook boredom.",
+          meta: ["60 min · Online", "Levels A2 – C1", "Flexible schedule"],
+          bullets: [
+            "Deep breakdowns of real Spanish texts, podcasts, and everyday speech",
+            "Clear, calm explanations of tricky grammar (subjuntivo, past tenses, pronouns)",
+            "Targeted DELE B1 / B2 exam preparation & speaking mock sessions",
+            "Personal notes and expression bank updated after every lesson",
+          ],
+          cta: "Apply for 1-on-1 Coaching",
+        },
+        club: {
+          badge: "Community Favorite",
+          title: "Speaking Club (B1–B2)",
+          desc: "A warm, low-pressure small group where you actively use the natural phrases you usually only recognize passively.",
+          meta: ["75 min · Weekly", "Max 6 students", "Prep sheet included"],
+          bullets: [
+            "Curated short Spanish article or video sent before each session",
+            "Guided conversation using high-value idioms & connectors",
+            "Gentle, constructive feedback without interrupting your flow",
+            "Supportive community of thoughtful adult learners",
+          ],
+          cta: "Join the Speaking Club",
+        },
+        course: {
+          badge: "Structured System",
+          title: "Context Courses & DELE Prep",
+          desc: "Step-by-step programs that organize everything you half-know into a clear, usable system you can rely on in real conversations.",
+          meta: ["Self-paced + Live Q&A", "B1–B2 & DELE", "Lifetime access"],
+          bullets: [
+            "Living Spanish B1–B2: past tenses, reflexive verbs & subjuntivo in context",
+            "Practical exercises to turn passive vocabulary into active speech",
+            "Real-life expression workbooks (PDF + audio examples)",
+            "Direct feedback from Liana on your written & spoken tasks",
+          ],
+          cta: "Reserve a Course Spot",
+        },
+      },
+      note: "Not sure which format suits your current level? Book a free 20-minute intro call and Liana will help you choose.",
+    },
+    pillars: {
+      eyebrow: "Why Inside Languages",
+      title: "Calm structure beats chaotic cramming",
+      lead: "Liana combines academic linguistics with real everyday life in Spain so you understand not just what to say, but why native speakers say it that way.",
+      items: [
+        {
+          num: "01",
+          title: "Systematic & Calm",
+          text: "No rushed drills or overwhelm. Every lesson builds cleanly on what you already know.",
+        },
+        {
+          num: "02",
+          title: "Zero Rote Memorization",
+          text: "You remember idioms and grammar naturally because you meet them inside meaningful stories.",
+        },
+        {
+          num: "03",
+          title: "Living Spanish",
+          text: "Speak like real people in Spain — with expressions like «bajar el ritmo» and «pasar factura».",
+        },
+        {
+          num: "04",
+          title: "Language From the Inside",
+          text: "Learn with a linguist who holds an international DELE certificate and lives the language daily.",
+        },
+      ],
+    },
+    youtube: {
+      eyebrow: "Watch Liana Teach",
+      title: "See her teaching style before we meet",
+      lead: "Explore Liana's YouTube channel @InsideLanguages — where she breaks down authentic Spanish texts, grammar in context, and everyday expressions.",
+      featureTitle: "Living Spanish B1–B2: Text Breakdown on Productivity & Rest",
+      featureDesc:
+        "In this 41-minute lesson, Liana walks sentence by sentence through a real Spanish text — explaining past tenses (indefinido vs. imperfecto), reflexive verbs, subjuntivo, and idiomatic phrases.",
+      tags: ["Past Tenses", "Subjuntivo", "Reflexive Verbs", "Natural Idioms", "41:45 Full Lesson"],
+      shortsHeading: "Popular 30-Second Expression Shorts",
+      shortsSub: [
+        "How to naturally say «slow down / ease the pace»",
+        "Why Spaniards say «lo tengo claro» when they're sure",
+        "What «darle vueltas a algo» really means in speech",
+      ],
+      visitChannel: "Visit @InsideLanguages on YouTube",
+    },
+    about: {
+      eyebrow: "Meet Your Teacher",
+      title: "Hi, I'm Liana — linguist, Spanish teacher & creator of Inside Languages.",
+      p1: "I live in Spain, hold an international DELE certificate, and specialize in helping thoughtful adult learners bridge the gap between knowing grammar rules and speaking natural, confident Spanish.",
+      p2: "Many students reach B1 and feel stuck: they understand rules in textbooks, yet freeze in real conversations or miss the nuance of native speech. My approach solves this from the inside — through living texts, calm analysis, and immediate practice.",
+      quote: "“Rest is also a way of moving forward — and learning a language calmly is the surest way to make it truly yours.”",
+      quoteAuthor: "— Liana, Inside Languages",
+      creds: [
+        { title: "Linguist & Educator", sub: "Structured, science-backed language method" },
+        { title: "DELE Certified", sub: "Official international Spanish certification" },
+        { title: "Based in Spain", sub: "Daily immersion in living Spanish" },
+        { title: "RU · ES · EN", sub: "Clear explanations tailored to your native logic" },
+      ],
+    },
+    booking: {
+      eyebrow: "Start Your Journey",
+      title: "Book your free 20-minute intro call",
+      lead: "Tell Liana a little about your Spanish level and goals. We'll meet online, gently assess where you are today, and map out the calmest path forward.",
+      steps: [
+        {
+          title: "Send your short request",
+          desc: "Choose 1-on-1 lessons, the B1–B2 speaking club, or a course — takes under a minute.",
+        },
+        {
+          title: "Meet Liana for 20 minutes",
+          desc: "A relaxed, zero-pressure conversation to discuss your goals, schedule, and current level.",
+        },
+        {
+          title: "Receive your personal plan",
+          desc: "Walk away with clear recommendations, transparent pricing, and your first living-Spanish resources.",
+        },
+      ],
+      directTitle: "Or reach out directly:",
+      placeholderTag: "placeholder",
+      form: {
+        nameLabel: "Your name",
+        namePlaceholder: "e.g. Anna",
+        contactLabel: "Email or Telegram",
+        contactPlaceholder: "name@email.com / @handle",
+        programLabel: "Interested in",
+        programOptions: {
+          "1-on-1": "1-on-1 Personal Coaching",
+          club: "B1–B2 Speaking Club",
+          course: "Context Courses & DELE Prep",
+          unsure: "Not sure yet — help me choose",
+        },
+        levelLabel: "Current Spanish level",
+        levelOptions: {
+          "A1-A2": "Beginner / Elementary (A1–A2)",
+          B1: "Intermediate (B1)",
+          B2: "Upper-Intermediate (B2)",
+          "C1-DELE": "Advanced / DELE Exam Prep",
+        },
+        goalLabel: "What would you love to achieve in Spanish?",
+        goalPlaceholder: "e.g. Speak more naturally at work, master subjuntivo, prepare for DELE B2...",
+        submit: "Request Free Intro Call",
+        successTitle: "Thank you! Your request is ready.",
+        successBody:
+          "Liana will get back to you within 24 hours with available times for your intro call. You can also message her directly via Telegram or Email using the links on the left.",
+        errorTitle: "Something went wrong sending your request.",
+        errorBody:
+          "Please try again in a moment, or reach out directly via Telegram or Email using the links on the left.",
+      },
+    },
+    faq: {
+      eyebrow: "Common Questions",
+      title: "Everything you might want to know",
+      items: [
+        {
+          q: "What language are the lessons taught in?",
+          a: "Depending on your level and preference, lessons are conducted primarily in Spanish (for B1–C1 immersion) with crystal-clear linguistic explanations in Russian or English whenever a subtle grammar point needs unpacking.",
+        },
+        {
+          q: "Do I need to be B1–B2 already to study with Liana?",
+          a: "B1–B2 is our signature specialty — especially for the Speaking Club — because that's where context-based breakdowns shine brightest. However, 1-on-1 coaching is open from A2 through C1, including targeted DELE preparation.",
+        },
+        {
+          q: "How is the Speaking Club different from casual chat groups?",
+          a: "Instead of awkward small talk, every session is anchored in a short, engaging Spanish text or clip prepared by Liana. You receive key expressions in advance, practice them in a calm group of max 6 people, and get supportive feedback.",
+        },
+        {
+          q: "What happens during the free 20-minute intro call?",
+          a: "No hard sell and no stressful test. You'll meet Liana, talk about what feels hard in Spanish right now, get a friendly sense of your level, and hear which format (1-on-1, club, or course) fits your goals and schedule best.",
+        },
+        {
+          q: "Can Liana help me prepare for the DELE exam?",
+          a: "Yes! As a linguist and holder of an international DELE certificate, Liana prepares students for DELE B1 and B2 — focusing on authentic argumentation phrases (like «lo cierto es que»), speaking confidence, and real exam strategy.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Living Spanish — systematically, calmly, and without rote memorization.",
+      rights: "Inside Languages by Liana · Spain",
+      editHint: "Social links & contact details are easily editable in js/config.js",
+    },
+  },
+
+  ru: {
+    meta: {
+      title: "Inside Languages — Живой испанский: уроки, разговорные клубы и курсы с Лианой",
+      description:
+        "Изучение испанского системно, спокойно и без зубрёжки. Индивидуальные занятия, разговорные клубы B1–B2 и курсы в контексте с лингвистом и преподавателем Лианой в Испании.",
+    },
+    nav: {
+      method: "Методика",
+      programs: "Программы",
+      lessons: "Видеоуроки",
+      about: "О Лиане",
+      faq: "Вопросы",
+      cta: "Записаться",
+    },
+    hero: {
+      eyebrow: "Лингвист · Сертификат DELE · Живу в Испании · B1–B2",
+      titleStart: "От знания правил — к настоящему ",
+      titleAccent: "живому испанскому",
+      titleEnd: ".",
+      lead: "Системно, спокойно и без зубрёжки. Индивидуальные уроки, камерные разговорные клубы и курсы через реальные тексты с Лианой — чтобы ваша испанская речь звучала естественно и уверенно.",
+      ctaPrimary: "Бесплатная встреча-знакомство",
+      ctaSecondary: "Выбрать формат",
+      trust1Val: "Сертификат DELE",
+      trust1Label: "Лингвист и преподаватель в Испании",
+      trust2Val: "Фокус B1 – B2",
+      trust2Label: "Переход от учебников к свободной речи",
+      trust3Val: "Язык в контексте",
+      trust3Label: "Грамматика и выражения из живых текстов",
+      phraseTag: "Из видеоразбора Лианы на YouTube",
+      phraseNextLabel: "Следующее выражение",
+    },
+    lab: {
+      eyebrow: "Попробуйте методику",
+      title: "Как мы изучаем испанский изнутри",
+      lead: "Вместо скучной зубрёжки списков слов мы разбираем живые испанские тексты предложение за предложением — замечая нюансы грамматики и естественные обороты. Нажмите на любую выделенную фразу:",
+      badge: "Уровень B1–B2 · Продуктивность и отдых",
+      hint: "Нажмите на фразу, чтобы увидеть разбор",
+      sourceNote: "Фрагмент из 41-минутного видеоразбора Лианы на YouTube",
+      watchFull: "Смотреть полный разбор →",
+      inspectorLabel: "Разбор от лингвиста Лианы",
+      grammarTitle: "Грамматика и нюанс",
+      exampleTitle: "Пример в живой речи",
+    },
+    programs: {
+      eyebrow: "Форматы обучения",
+      title: "Выберите формат в комфортном для вас ритме",
+      lead: "Индивидуальное сопровождение, уютный разговорный клуб или системный курс — каждая программа построена на спокойном прогрессе и живом языке.",
+      cards: {
+        oneOnOne: {
+          badge: "Самый популярный",
+          title: "Индивидуальные занятия 1-на-1",
+          desc: "Персональная программа под ваши задачи, работу, переезд или экзамен — без шаблонных учебников и спешки.",
+          meta: ["60 мин · Онлайн", "Уровни A2 – C1", "Гибкий график"],
+          bullets: [
+            "Глубокие разборы живых текстов, подкастов и разговорных ситуаций",
+            "Спокойные и понятные объяснения сложной грамматики (subjuntivo, прошедшие времена)",
+            "Целенаправленная подготовка к экзаменам DELE B1 / B2",
+            "Личный конспект и банк живых выражений после каждого урока",
+          ],
+          cta: "Записаться на 1-на-1",
+        },
+        club: {
+          badge: "Выбор сообщества",
+          title: "Разговорный клуб (B1–B2)",
+          desc: "Тёплая мини-группа, где вы начинаете свободно использовать выражения, которые раньше только узнавали в текстах.",
+          meta: ["75 мин · Раз в неделю", "До 6 участников", "Материалы заранее"],
+          bullets: [
+            "Интересный испанский текст или видео для подготовки перед встречей",
+            "Живое обсуждение с опорой на естественные фразы и связки речи",
+            "Бережная обратная связь без перебивания и страха ошибок",
+            "Поддерживающая атмосфера осознанных взрослых учеников",
+          ],
+          cta: "Попасть в разговорный клуб",
+        },
+        course: {
+          badge: "Системный подход",
+          title: "Курсы в контексте и DELE",
+          desc: "Структурированные программы, которые складывают разрозненные знания в единую, понятную систему для реального общения.",
+          meta: ["Уроки + живые Q&A", "B1–B2 и DELE", "Доступ навсегда"],
+          bullets: [
+            "«Живой испанский B1–B2»: прошедшие времена, возвратные глаголы и subjuntivo",
+            "Практика перевода пассивного словаря в активную речь",
+            "Рабочие тетради с устойчивыми выражениями и примерами",
+            "Обратная связь от Лианы по письменным и устным заданиям",
+          ],
+          cta: "Забронировать место",
+        },
+      },
+      note: "Не уверены, какой формат подойдёт вашему уровню? Запишитесь на бесплатную 20-минутную встречу-знакомство, и Лиана поможет выбрать.",
+    },
+    pillars: {
+      eyebrow: "Почему Inside Languages",
+      title: "Спокойная система эффективнее зубрёжки",
+      lead: "Лиана объединяет лингвистическое образование и жизнь в Испании, чтобы вы понимали не просто «как сказать», а почему носители говорят именно так.",
+      items: [
+        {
+          num: "01",
+          title: "Системно и спокойно",
+          text: "Никакой гонки и хаоса. Каждый урок логично дополняет то, что вы уже знаете.",
+        },
+        {
+          num: "02",
+          title: "Без зубрёжки",
+          text: "Выражения и грамматика запоминаются естественно — через смыслы и интересные истории.",
+        },
+        {
+          num: "03",
+          title: "Живая речь",
+          text: "Учимся говорить так, как говорят в Испании: «bajar el ritmo», «pasar factura», «tenerlo claro».",
+        },
+        {
+          num: "04",
+          title: "Язык изнутри",
+          text: "Занятия с лингвистом, обладателем международного сертификата DELE и опытом жизни в Испании.",
+        },
+      ],
+    },
+    youtube: {
+      eyebrow: "Посмотрите, как преподаёт Лиана",
+      title: "Познакомьтесь с подачей ещё до первого урока",
+      lead: "На YouTube-канале @InsideLanguages Лиана разбирает живые испанские тексты, грамматику в контексте и тонкости естественной речи.",
+      featureTitle: "Живой испанский B1–B2 | Разбор текста о продуктивности и отдыхе",
+      featureDesc:
+        "В этом 41-минутном уроке Лиана пошагово разбирает испанский текст: времена прошедшего времени, возвратные глаголы, конструкции с subjuntivo и яркие устойчивые выражения.",
+      tags: ["Прошедшие времена", "Subjuntivo", "Возвратные глаголы", "Живые выражения", "41:45 Полный урок"],
+      shortsHeading: "Популярные короткие разборы (Shorts)",
+      shortsSub: [
+        "Как естественно сказать «сбавить темп, замедлиться»",
+        "Почему испанцы говорят «lo tengo claro», когда уверены",
+        "Что на самом деле значит «darle vueltas a algo»",
+      ],
+      visitChannel: "Перейти на канал @InsideLanguages",
+    },
+    about: {
+      eyebrow: "О преподавателе",
+      title: "Привет! Я Лиана — лингвист, преподаватель испанского и автор Inside Languages.",
+      p1: "Я живу в Испании, имею международный сертификат DELE и помогаю взрослым ученикам уверенно перейти от знания правил в учебниках к свободному, живому владению испанским.",
+      p2: "Многие на уровне B1 чувствуют потолок: грамматика вроде знакома, но в живой речи фразы не складываются, а нюансы ускользают. Мой подход решает это изнутри — через осмысленную работу с текстами, спокойный разбор и регулярную практику.",
+      quote: "«Отдых — это тоже способ идти вперёд. А спокойное, системное изучение языка — самый надёжный путь сделать его по-настоящему своим».",
+      quoteAuthor: "— Лиана, Inside Languages",
+      creds: [
+        { title: "Лингвист и преподаватель", sub: "Проверенная системная методика" },
+        { title: "Сертификат DELE", sub: "Международное подтверждение уровня" },
+        { title: "Живу в Испании", sub: "Постоянный контакт с живым языком" },
+        { title: "RU · ES · EN", sub: "Понятные объяснения на вашем языке" },
+      ],
+    },
+    booking: {
+      eyebrow: "Начните обучение",
+      title: "Запишитесь на бесплатную встречу-знакомство (20 мин)",
+      lead: "Расскажите немного о вашем уровне и целях. Мы спокойно пообщаемся онлайн, определим точку старта и подберём оптимальный формат занятий.",
+      steps: [
+        {
+          title: "Оставьте короткую заявку",
+          desc: "Выберите 1-на-1, разговорный клуб B1–B2 или курс — это займёт меньше минуты.",
+        },
+        {
+          title: "Познакомьтесь с Лианой",
+          desc: "Тёплый 20-минутный созвон без стресса и экзаменов: обсудим цели, расписание и уровень.",
+        },
+        {
+          title: "Получите понятный план",
+          desc: "Чёткие рекомендации, прозрачные условия и первые материалы по живому испанскому.",
+        },
+      ],
+      directTitle: "Или напишите напрямую:",
+      placeholderTag: "шаблон",
+      form: {
+        nameLabel: "Ваше имя",
+        namePlaceholder: "Например, Анна",
+        contactLabel: "Telegram или Email",
+        contactPlaceholder: "@username / email",
+        programLabel: "Интересующий формат",
+        programOptions: {
+          "1-on-1": "Индивидуальные занятия 1-на-1",
+          club: "Разговорный клуб B1–B2",
+          course: "Курсы в контексте и подготовка к DELE",
+          unsure: "Пока не уверен(а) — помогите выбрать",
+        },
+        levelLabel: "Ваш текущий уровень испанского",
+        levelOptions: {
+          "A1-A2": "Начальный / Базовый (A1–A2)",
+          B1: "Средний (B1)",
+          B2: "Выше среднего (B2)",
+          "C1-DELE": "Продвинутый / Подготовка к DELE",
+        },
+        goalLabel: "Какая у вас главная цель в испанском?",
+        goalPlaceholder: "Например: говорить свободнее, разобраться с subjuntivo, сдать DELE B2...",
+        submit: "Записаться на встречу",
+        successTitle: "Спасибо! Заявка оформлена.",
+        successBody:
+          "Лиана свяжется с вами в течение 24 часов и предложит удобное время для встречи-знакомства. Вы также можете написать напрямую в Telegram или на почту.",
+        errorTitle: "Не удалось отправить заявку.",
+        errorBody:
+          "Попробуйте ещё раз через минуту или напишите Лиане напрямую в Telegram или на почту.",
+      },
+    },
+    faq: {
+      eyebrow: "Частые вопросы",
+      title: "Ответы на главные вопросы перед стартом",
+      items: [
+        {
+          q: "На каком языке проходят занятия?",
+          a: "На уровнях B1–C1 мы максимально погружаемся в живой испанский, а тонкие грамматические нюансы Лиана при необходимости чётко и спокойно объясняет на русском или английском.",
+        },
+        {
+          q: "Обязательно ли уже иметь уровень B1–B2?",
+          a: "B1–B2 — наша ключевая специализация (особенно для разговорного клуба), где разборы живых текстов дают максимальный эффект. Но на индивидуальные занятия 1-на-1 можно прийти с любым уровнем от A2 до C1.",
+        },
+        {
+          q: "Чем разговорный клуб отличается от обычных болталок?",
+          a: "Перед каждой встречей вы получаете небольшой интересный текст или видео и подборку выражений. В мини-группе до 6 человек мы осознанно тренируем их в речи с бережной обратной связью.",
+        },
+        {
+          q: "Как проходит бесплатная 20-минутная встреча?",
+          a: "Это спокойное знакомство без навязчивых продаж и сложного тестирования. Вы расскажете о своих целях и сложностях, а Лиана подскажет лучший формат и темп обучения.",
+        },
+        {
+          q: "Помогает ли Лиана готовиться к экзамену DELE?",
+          a: "Да! Как лингвист и обладатель международного сертификата DELE, Лиана готовит к DELE B1 и B2: от структуры аргументации и устойчивых связок («lo cierto es que») до уверенной устной части.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Живой испанский — системно, спокойно и без зубрёжки.",
+      rights: "Inside Languages · Лиана · Испания",
+      editHint: "Ссылки на Telegram, Instagram и email легко меняются в js/config.js",
+    },
+  },
+
+  es: {
+    meta: {
+      title: "Inside Languages — Español vivo: clases 1 a 1, clubes de conversación y cursos con Liana",
+      description:
+        "Aprende español vivo de forma sistemática, tranquila y sin memorización mecánica. Clases personalizadas, clubes de conversación B1–B2 y cursos en contexto con Liana, lingüista en España.",
+    },
+    nav: {
+      method: "Método",
+      programs: "Programas",
+      lessons: "Ver a Liana",
+      about: "Sobre mí",
+      faq: "Preguntas",
+      cta: "Reservar cita",
+    },
+    hero: {
+      eyebrow: "Lingüista · Certificado DELE · Desde España · Especialista B1–B2",
+      titleStart: "Pasa de conocer las reglas a ",
+      titleAccent: "vivir el español",
+      titleEnd: " de verdad.",
+      lead: "De forma sistemática, tranquila y sin memorización mecánica. Clases 1 a 1, clubes de conversación en grupos reducidos y cursos en contexto con Liana para hablar con naturalidad.",
+      ctaPrimary: "Reservar charla gratuita",
+      ctaSecondary: "Explorar programas",
+      trust1Val: "Certificado DELE",
+      trust1Label: "Lingüista y profesora viviendo en España",
+      trust2Val: "Enfoque B1 – B2",
+      trust2Label: "Del libro de texto al español real",
+      trust3Val: "Contexto real",
+      trust3Label: "Gramática y expresiones desde textos vivos",
+      phraseTag: "De la clase de Liana en YouTube",
+      phraseNextLabel: "Siguiente expresión",
+    },
+    lab: {
+      eyebrow: "Prueba el método",
+      title: "Así exploramos el español desde dentro",
+      lead: "En lugar de memorizar listas aisladas, analizamos textos reales frase por frase para entender los matices gramaticales y las expresiones naturales. Haz clic en cualquier frase destacada:",
+      badge: "Nivel B1–B2 · Productividad y descanso",
+      hint: "Haz clic en una expresión para ver el análisis",
+      sourceNote: "Extracto del análisis completo de 41 min en YouTube",
+      watchFull: "Ver análisis completo →",
+      inspectorLabel: "Análisis lingüístico de Liana",
+      grammarTitle: "Gramática y matiz",
+      exampleTitle: "Úsalo en conversación real",
+    },
+    programs: {
+      eyebrow: "Estudia con Liana",
+      title: "Elige el formato que encaja con tu ritmo",
+      lead: "Tanto si buscas clases individuales, un club de conversación cercano o un curso estructurado, cada programa prioriza la calma y el español auténtico.",
+      cards: {
+        oneOnOne: {
+          badge: "Más popular",
+          title: "Clases individuales 1 a 1",
+          desc: "Un plan totalmente adaptado a tus metas, tu trabajo o tu vida en España — sin ejercicios mecánicos ni prisas.",
+          meta: ["60 min · Online", "Niveles A2 – C1", "Horario flexible"],
+          bullets: [
+            "Análisis profundos de textos reales, podcasts y habla cotidiana",
+            "Explicaciones claras de gramática compleja (subjuntivo, pasados, pronombres)",
+            "Preparación específica para los exámenes DELE B1 / B2",
+            "Cuaderno personal con tus nuevas expresiones tras cada clase",
+          ],
+          cta: "Solicitar clases 1 a 1",
+        },
+        club: {
+          badge: "Favorito de la comunidad",
+          title: "Club de conversación (B1–B2)",
+          desc: "Un grupo reducido y acogedor donde activas de verdad las expresiones que normalmente solo reconoces al leer.",
+          meta: ["75 min · Semanal", "Máx. 6 personas", "Guía previa incluida"],
+          bullets: [
+            "Artículo o vídeo breve en español antes de cada sesión",
+            "Conversación guiada practicando modismos y conectores naturales",
+            "Corrección respetuosa sin cortar tu fluidez al hablar",
+            "Comunidad cercana de estudiantes adultos motivados",
+          ],
+          cta: "Unirme al club",
+        },
+        course: {
+          badge: "Sistema claro",
+          title: "Cursos en contexto y DELE",
+          desc: "Programas paso a paso para ordenar todo lo que ya sabes en un sistema sólido y listo para usar al hablar.",
+          meta: ["A tu ritmo + Q&A", "B1–B2 y DELE", "Acceso permanente"],
+          bullets: [
+            "Español vivo B1–B2: tiempos del pasado, verbos reflexivos y subjuntivo",
+            "Ejercicios prácticos para pasar del vocabulario pasivo al activo",
+            "Cuadernos descargables con expresiones cotidianas",
+            "Feedback directo de Liana en tus tareas escritas y orales",
+          ],
+          cta: "Reservar plaza",
+        },
+      },
+      note: "¿No sabes qué formato encaja mejor con tu nivel? Reserva una charla gratuita de 20 minutos y Liana te orientará.",
+    },
+    pillars: {
+      eyebrow: "Por qué Inside Languages",
+      title: "Estructura tranquila frente a la memorización",
+      lead: "Liana combina la lingüística con la vida cotidiana en España para que entiendas no solo qué decir, sino por qué los nativos se expresan así.",
+      items: [
+        {
+          num: "01",
+          title: "Sistemático y sereno",
+          text: "Sin agobios ni prisas. Cada clase conecta de forma lógica con lo que ya dominas.",
+        },
+        {
+          num: "02",
+          title: "Sin memorización mecánica",
+          text: "Recuerdas expresiones y gramática porque las vives dentro de historias con sentido.",
+        },
+        {
+          num: "03",
+          title: "Español vivo",
+          text: "Habla como la gente real en España con giros como «bajar el ritmo» y «pasar factura».",
+        },
+        {
+          num: "04",
+          title: "El idioma desde dentro",
+          text: "Aprende con una lingüista con certificado DELE que vive el español cada día.",
+        },
+      ],
+    },
+    youtube: {
+      eyebrow: "Mira cómo enseña Liana",
+      title: "Conoce su estilo antes de nuestra primera clase",
+      lead: "Visita el canal @InsideLanguages en YouTube, donde Liana analiza textos reales en español, gramática en contexto y expresiones del día a día.",
+      featureTitle: "Español vivo B1–B2 | Análisis de texto sobre productividad y descanso",
+      featureDesc:
+        "En esta clase de 41 minutos, Liana analiza frase a frase un texto en español: tiempos del pasado, verbos reflexivos, subjuntivo y expresiones idiomáticas muy naturales.",
+      tags: ["Tiempos del pasado", "Subjuntivo", "Verbos reflexivos", "Expresiones vivas", "41:45 Clase completa"],
+      shortsHeading: "Shorts populares de 30 segundos",
+      shortsSub: [
+        "Cómo decir de forma natural «bajar el ritmo»",
+        "Por qué en España decimos «lo tengo claro»",
+        "Qué significa realmente «darle vueltas a algo»",
+      ],
+      visitChannel: "Visitar @InsideLanguages en YouTube",
+    },
+    about: {
+      eyebrow: "Conoce a tu profesora",
+      title: "Hola, soy Liana — lingüista, profesora de español y creadora de Inside Languages.",
+      p1: "Vivo en España, cuento con el certificado internacional DELE y ayudo a estudiantes adultos a dar el salto desde las reglas del manual hasta un español natural y seguro.",
+      p2: "Al llegar al nivel B1 es muy común sentir un bloqueo: conoces la teoría, pero al hablar real falta fluidez o se escapan los matices. Mi enfoque resuelve esto desde dentro con textos vivos, análisis claro y práctica constante.",
+      quote: "«Descansar también es una forma de avanzar — y aprender un idioma con calma es la manera más segura de hacerlo tuyo».",
+      quoteAuthor: "— Liana, Inside Languages",
+      creds: [
+        { title: "Lingüista y docente", sub: "Método claro basado en la lingüística" },
+        { title: "Certificado DELE", sub: "Acreditación internacional oficial" },
+        { title: "Viviendo en España", sub: "Inmersión diaria en español real" },
+        { title: "RU · ES · EN", sub: "Explicaciones precisas en tu idioma" },
+      ],
+    },
+    booking: {
+      eyebrow: "Empieza hoy",
+      title: "Reserva tu charla gratuita de 20 minutos",
+      lead: "Cuéntale a Liana brevemente tu nivel y tus objetivos. Nos conocemos online sin compromiso y trazamos el camino más tranquilo y eficaz para ti.",
+      steps: [
+        {
+          title: "Envía tu breve solicitud",
+          desc: "Elige clases 1 a 1, club B1–B2 o curso — te llevará menos de un minuto.",
+        },
+        {
+          title: "Charla de 20 min con Liana",
+          desc: "Una conversación cercana y sin presión para hablar de tus metas, horario y nivel.",
+        },
+        {
+          title: "Recibe tu plan personal",
+          desc: "Recomendaciones claras, tarifas transparentes y tus primeros recursos de español vivo.",
+        },
+      ],
+      directTitle: "O escribe directamente:",
+      placeholderTag: "editable",
+      form: {
+        nameLabel: "Tu nombre",
+        namePlaceholder: "Ej. Ana",
+        contactLabel: "Email o Telegram",
+        contactPlaceholder: "email / @usuario",
+        programLabel: "Programa de interés",
+        programOptions: {
+          "1-on-1": "Clases individuales 1 a 1",
+          club: "Club de conversación B1–B2",
+          course: "Cursos en contexto y DELE",
+          unsure: "Aún no lo sé — ayúdame a elegir",
+        },
+        levelLabel: "Tu nivel actual de español",
+        levelOptions: {
+          "A1-A2": "Principiante / Básico (A1–A2)",
+          B1: "Intermedio (B1)",
+          B2: "Intermedio alto (B2)",
+          "C1-DELE": "Avanzado / Preparación DELE",
+        },
+        goalLabel: "¿Qué te gustaría lograr con tu español?",
+        goalPlaceholder: "Ej. Hablar con más naturalidad, dominar el subjuntivo, aprobar el DELE B2...",
+        submit: "Solicitar charla gratuita",
+        successTitle: "¡Gracias! Tu solicitud está lista.",
+        successBody:
+          "Liana te responderá en menos de 24 horas con horarios disponibles. También puedes escribirle directamente por Telegram o Email.",
+        errorTitle: "No se pudo enviar tu solicitud.",
+        errorBody:
+          "Inténtalo de nuevo en unos momentos o escribe directamente por Telegram o Email.",
+      },
+    },
+    faq: {
+      eyebrow: "Preguntas frecuentes",
+      title: "Todo lo que conviene saber antes de empezar",
+      items: [
+        {
+          q: "¿En qué idioma se imparten las clases?",
+          a: "En niveles B1–C1 trabajamos principalmente en español para maximizar la inmersión, usando explicaciones claras en ruso o inglés cuando un matiz gramatical lo necesita.",
+        },
+        {
+          q: "¿Necesito tener ya nivel B1–B2 para estudiar con Liana?",
+          a: "B1–B2 es nuestra gran especialidad — sobre todo en el Club de conversación —, pero las clases 1 a 1 están abiertas desde A2 hasta C1, incluida la preparación DELE.",
+        },
+        {
+          q: "¿En qué se diferencia el Club de conversación de un intercambio normal?",
+          a: "Cada encuentro parte de un texto o vídeo real con expresiones clave seleccionadas por Liana. Practicas en un grupo pequeño (máx. 6 personas) con guía y feedback cuidadoso.",
+        },
+        {
+          q: "¿Cómo es la charla gratuita de 20 minutos?",
+          a: "Es un encuentro cercano y sin exámenes estresantes. Hablamos de tus objetivos, evaluamos de forma natural tu nivel y elegimos el formato ideal para ti.",
+        },
+        {
+          q: "¿Liana prepara para el examen oficial DELE?",
+          a: "Sí. Como lingüista con certificado DELE, prepara DELE B1 y B2 trabajando conectores argumentativos («lo cierto es que»), expresión oral y estrategia real de examen.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Español vivo — de forma sistemática, tranquila y sin memorización mecánica.",
+      rights: "Inside Languages por Liana · España",
+      editHint: "Puedes editar los enlaces de Telegram, Instagram y email en js/config.js",
+    },
+  },
+};
+
+/**
+ * Real Spanish expressions & linguist breakdowns drawn directly from Liana's YouTube video
+ * ("Живой испанский B1–B2 | Разбор текста о продуктивности и отдыхе")
+ */
+window.INSIDE_LANGUAGES_PHRASES = [
+  {
+    id: "vueltas",
+    phrase: "se me quedó dando vueltas en la cabeza",
+    shortPhrase: "dar vueltas en la cabeza",
+    meaning: {
+      en: "It stayed running through my mind / I couldn't stop thinking about it.",
+      ru: "Никак не выходило из головы / постоянно возвращалось в мыслях.",
+      es: "No dejaba de rondarme la cabeza / seguía pensando en ello.",
+    },
+    grammar: {
+      en: "Combines «quedarse + gerundio» (continuing in a state) with «dar vueltas en la cabeza». Notice «tuve» (indefinido) for a single finished conversation vs. «hablaba» (imperfecto) to paint the background.",
+      ru: "Сочетает конструкцию «quedarse + gerundio» (продолжать оставаться в состоянии) с идиомой «dar vueltas en la cabeza». Сравните «tuve» (одно завершённое событие) и «hablaba» (описание ситуации).",
+      es: "Combina «quedarse + gerundio» (permanecer en un estado) con la expresión idiomática «dar vueltas en la cabeza». Contrasta «tuve» (acción puntual) con «hablaba» (contexto).",
+    },
+    exampleEs: "Lo que me dijiste ayer todavía me está dando vueltas en la cabeza.",
+    exampleTrans: {
+      en: "What you told me yesterday is still going round in my head.",
+      ru: "То, что ты сказал мне вчера, до сих пор крутится у меня в голове.",
+      es: "Aquello que comentamos sigue rondándome la mente.",
+    },
+  },
+  {
+    id: "ritmo",
+    phrase: "bajar el ritmo",
+    shortPhrase: "bajar el ritmo",
+    meaning: {
+      en: "To slow down, ease off, and step back from a hectic pace.",
+      ru: "Сбавить темп, замедлиться, передохнуть от гонки.",
+      es: "Reducir la velocidad de trabajo o vida, tomarse un respiro.",
+    },
+    grammar: {
+      en: "Much more natural than saying «ir más despacio» when talking about work or lifestyle. Pairs naturally with «desconectar» (unplug) and «cambiar de rutina» (break routine).",
+      ru: "Звучит гораздо естественнее, чем дословное «ir más despacio», когда речь идёт о работе и образе жизни. Отлично сочетается с «desconectar» и «cambiar de rutina».",
+      es: "Mucho más idiomático que «ir más despacio» al hablar de rutina o trabajo. Suele acompañar a «desconectar» y «cambiar de rutina».",
+    },
+    exampleEs: "Después de tantos meses de trabajo, necesito bajar el ritmo.",
+    exampleTrans: {
+      en: "After so many months of work, I need to slow down.",
+      ru: "После стольких месяцев работы мне нужно сбавить темп.",
+      es: "Tras meses intensos, toca frenar un poco y cuidarse.",
+    },
+  },
+  {
+    id: "factura",
+    phrase: "pasa factura",
+    shortPhrase: "pasar factura",
+    meaning: {
+      en: "To take its toll / catch up with you sooner or later.",
+      ru: "Давать о себе знать негативными последствиями / дорого обходиться.",
+      es: "Traer consecuencias negativas con el tiempo, acabar cobrándose un precio.",
+    },
+    grammar: {
+      en: "Literally «to hand over the bill». Very common in B2/C1 Spanish and DELE essays alongside «tarde o temprano» (sooner or later) and reflexive verbs like «sobrecargarse» (get overloaded).",
+      ru: "Дословно — «выставить счёт». Очень ценное выражение для уровня B2 и экзамена DELE, часто идёт в паре с «tarde o temprano» (рано или поздно).",
+      es: "Literalmente «entregar la cuenta». Muy habitual en nivel B2 y en ensayos del DELE junto a «tarde o temprano».",
+    },
+    exampleEs: "Dormir poco acaba pasando factura.",
+    exampleTrans: {
+      en: "Sleeping too little ends up taking its toll.",
+      ru: "Недостаток сна в конце концов даёт о себе знать.",
+      es: "La falta de sueño siempre termina notándose.",
+    },
+  },
+  {
+    id: "claro",
+    phrase: "lo tengo más claro",
+    shortPhrase: "tener algo claro",
+    meaning: {
+      en: "To be crystal clear / completely sure about something.",
+      ru: "Чётко понимать, быть уверенным в своём решении.",
+      es: "Estar convencido, ver una idea o decisión con total claridad.",
+    },
+    grammar: {
+      en: "Spaniards rarely say «estoy seguro de lo que quiero» in casual speech — «tenerlo claro» is the authentic everyday alternative. Pair with «cada vez más» (more and more).",
+      ru: "В живой речи испанцы используют «tenerlo claro» гораздо чаще учебникового «estar seguro». Отлично работает со связкой «cada vez más» (всё больше и больше).",
+      es: "Expresión cotidiana imprescindible en España. Con «cada vez más» expresa una convicción creciente.",
+    },
+    exampleEs: "Cada vez lo tengo más claro: descansar también es una forma de avanzar.",
+    exampleTrans: {
+      en: "It's clearer to me every day: resting is also a way of moving forward.",
+      ru: "Я всё отчётливее понимаю: отдых — это тоже способ идти вперёд.",
+      es: "Cada día estoy más convencido de que parar también nos hace avanzar.",
+    },
+  },
+];

@@ -1,0 +1,456 @@
+/**
+ * Inside Languages — Interactive Application Logic
+ * Handles:
+ * 1. Live Trilingual Switching (EN / RU / ES) + localStorage persistence
+ * 2. Hero Living-Phrase Cyclers & Interactive Context Breakdown Lab
+ * 3. Privacy-first Click-to-Play YouTube Lesson Embed
+ * 4. Program Pre-selection -> Booking Form & Confirmation UX
+ * 5. Accessible Mobile Navigation & Smooth Scroll Reveals
+ */
+(() => {
+  const CONFIG = window.INSIDE_LANGUAGES_CONFIG;
+  const I18N = window.INSIDE_LANGUAGES_I18N;
+  const PHRASES = window.INSIDE_LANGUAGES_PHRASES;
+
+  const state = {
+    lang: localStorage.getItem("il_lang") || CONFIG.defaultLanguage || "en",
+    heroPhraseIdx: 0,
+    activePhraseId: PHRASES[0].id,
+  };
+
+  if (!I18N[state.lang]) state.lang = "en";
+
+  /* ------------------------------------------------------------------
+     Helper: Resolve dot-path in translation dictionary
+  ------------------------------------------------------------------ */
+  function getText(dict, path) {
+    return path.split(".").reduce((acc, key) => (acc ? acc[key] : undefined), dict);
+  }
+
+  /* ------------------------------------------------------------------
+     1. Apply Translations Across the Page
+  ------------------------------------------------------------------ */
+  function applyLanguage(lang) {
+    if (!I18N[lang]) return;
+    state.lang = lang;
+    localStorage.setItem("il_lang", lang);
+    document.documentElement.lang = lang;
+
+    const dict = I18N[lang];
+    document.title = dict.meta.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", dict.meta.description);
+
+    // Update language toggle buttons
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      const isCurrent = btn.getAttribute("data-lang-btn") === lang;
+      btn.setAttribute("aria-pressed", String(isCurrent));
+    });
+
+    // Update plain text nodes
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = getText(dict, key);
+      if (typeof val === "string") {
+        el.textContent = val;
+      }
+    });
+
+    // Update placeholders
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      const val = getText(dict, key);
+      if (typeof val === "string") {
+        el.setAttribute("placeholder", val);
+      }
+    });
+
+    // Update aria-labels
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      const val = getText(dict, key);
+      if (typeof val === "string") {
+        el.setAttribute("aria-label", val);
+      }
+    });
+
+    // Re-render dynamic lists (programs, pillars, shorts, creds, steps, faq)
+    renderProgramLists(dict);
+    renderPillars(dict);
+    renderYouTubeSection(dict);
+    renderCredentials(dict);
+    renderBookingSteps(dict);
+    renderSelectOptions(dict);
+    renderFaq(dict);
+    renderHeroPhrase();
+    renderBreakdown(state.activePhraseId);
+  }
+
+  function renderProgramLists(dict) {
+    const map = [
+      { id: "oneOnOne", data: dict.programs.cards.oneOnOne },
+      { id: "club", data: dict.programs.cards.club },
+      { id: "course", data: dict.programs.cards.course },
+    ];
+
+    map.forEach(({ id, data }) => {
+      const metaEl = document.querySelector(`[data-program-meta="${id}"]`);
+      if (metaEl) {
+        metaEl.innerHTML = data.meta.map((m) => `<span class="meta-chip">${m}</span>`).join("");
+      }
+      const listEl = document.querySelector(`[data-program-list="${id}"]`);
+      if (listEl) {
+        listEl.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
+      }
+    });
+  }
+
+  function renderPillars(dict) {
+    const container = document.getElementById("pillars-grid");
+    if (!container) return;
+    container.innerHTML = dict.pillars.items
+      .map(
+        (item) => `
+      <article class="pillar-card">
+        <span class="pillar-card__num" aria-hidden="true">${item.num}</span>
+        <h3 class="pillar-card__title">${item.title}</h3>
+        <p class="pillar-card__text">${item.text}</p>
+      </article>`
+      )
+      .join("");
+  }
+
+  function renderYouTubeSection(dict) {
+    const tagsEl = document.getElementById("video-tags");
+    if (tagsEl) {
+      tagsEl.innerHTML = dict.youtube.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("");
+    }
+
+    const shortsEl = document.getElementById("shorts-list");
+    if (shortsEl) {
+      shortsEl.innerHTML = CONFIG.youtube.shorts
+        .map(
+          (short, idx) => `
+        <a class="short-card" href="${short.url}" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="short-card__badge">YouTube Short · B1–B2</span>
+            <h4 class="short-card__title">«${short.expression}»</h4>
+            <p class="short-card__sub">${dict.youtube.shortsSub[idx] || ""}</p>
+          </div>
+          <span class="short-card__arrow" aria-hidden="true">↗</span>
+        </a>`
+        )
+        .join("");
+    }
+  }
+
+  function renderCredentials(dict) {
+    const container = document.getElementById("credentials-grid");
+    if (!container) return;
+    container.innerHTML = dict.about.creds
+      .map(
+        (c) => `
+      <div class="credential-box">
+        <strong>${c.title}</strong>
+        <span>${c.sub}</span>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderBookingSteps(dict) {
+    const container = document.getElementById("booking-steps");
+    if (!container) return;
+    container.innerHTML = dict.booking.steps
+      .map(
+        (s, idx) => `
+      <li>
+        <span class="booking-steps__num" aria-hidden="true">${idx + 1}</span>
+        <div>
+          <strong>${s.title}</strong>
+          <span>${s.desc}</span>
+        </div>
+      </li>`
+      )
+      .join("");
+  }
+
+  function renderSelectOptions(dict) {
+    const programSelect = document.getElementById("booking-program");
+    if (programSelect) {
+      const currentVal = programSelect.value || "1-on-1";
+      programSelect.innerHTML = Object.entries(dict.booking.form.programOptions)
+        .map(([val, label]) => `<option value="${val}">${label}</option>`)
+        .join("");
+      programSelect.value = currentVal;
+    }
+
+    const levelSelect = document.getElementById("booking-level");
+    if (levelSelect) {
+      const currentVal = levelSelect.value || "B1";
+      levelSelect.innerHTML = Object.entries(dict.booking.form.levelOptions)
+        .map(([val, label]) => `<option value="${val}">${label}</option>`)
+        .join("");
+      levelSelect.value = currentVal;
+    }
+  }
+
+  function renderFaq(dict) {
+    const container = document.getElementById("faq-list");
+    if (!container) return;
+    container.innerHTML = dict.faq.items
+      .map(
+        (item, idx) => `
+      <details class="faq-item"${idx === 0 ? " open" : ""}>
+        <summary>${item.q}</summary>
+        <div class="faq-item__body">${item.a}</div>
+      </details>`
+      )
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------
+     2. Hero Phrase Card & Interactive Context Lab
+  ------------------------------------------------------------------ */
+  function renderHeroPhrase() {
+    const item = PHRASES[state.heroPhraseIdx];
+    const esEl = document.getElementById("hero-phrase-es");
+    const meaningEl = document.getElementById("hero-phrase-meaning");
+    if (esEl) esEl.textContent = `«${item.shortPhrase}»`;
+    if (meaningEl) meaningEl.textContent = item.meaning[state.lang];
+  }
+
+  function renderBreakdown(phraseId) {
+    const item = PHRASES.find((p) => p.id === phraseId) || PHRASES[0];
+    state.activePhraseId = item.id;
+
+    document.querySelectorAll("[data-phrase-id]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-phrase-id") === item.id));
+    });
+
+    const phraseEl = document.getElementById("breakdown-phrase");
+    const meaningEl = document.getElementById("breakdown-meaning");
+    const grammarEl = document.getElementById("breakdown-grammar");
+    const exEsEl = document.getElementById("breakdown-example-es");
+    const exTrEl = document.getElementById("breakdown-example-trans");
+
+    if (phraseEl) phraseEl.textContent = `«${item.phrase}»`;
+    if (meaningEl) meaningEl.textContent = item.meaning[state.lang];
+    if (grammarEl) grammarEl.textContent = item.grammar[state.lang];
+    if (exEsEl) exEsEl.textContent = `“${item.exampleEs}”`;
+    if (exTrEl) exTrEl.textContent = item.exampleTrans[state.lang];
+  }
+
+  /* ------------------------------------------------------------------
+     3. Wire Up Config Links (YouTube + Editable Social Placeholders)
+  ------------------------------------------------------------------ */
+  function hydrateConfigLinks() {
+    document.querySelectorAll("[data-youtube-channel]").forEach((a) => {
+      a.setAttribute("href", CONFIG.youtube.channelUrl);
+    });
+
+    const tg = CONFIG.socials.telegram;
+    const ig = CONFIG.socials.instagram;
+    const em = CONFIG.socials.email;
+
+    document.querySelectorAll("[data-social='telegram']").forEach((a) => {
+      a.setAttribute("href", tg.url);
+    });
+    document.querySelectorAll("[data-social='instagram']").forEach((a) => {
+      a.setAttribute("href", ig.url);
+    });
+    document.querySelectorAll("[data-social='email']").forEach((a) => {
+      a.setAttribute("href", em.url);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     4. Click-to-Play YouTube Embed (Fast initial load, privacy-enhanced)
+  ------------------------------------------------------------------ */
+  function initVideoPlayer() {
+    const player = document.getElementById("featured-video-player");
+    if (!player) return;
+
+    const loadIframe = () => {
+      const videoId = CONFIG.youtube.featuredVideoId;
+      player.innerHTML = `<iframe
+        src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
+        title="Inside Languages — Living Spanish B1-B2"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>`;
+    };
+
+    player.addEventListener("click", loadIframe, { once: true });
+    player.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        loadIframe();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     5. Program Selection & Booking Form Handling
+  ------------------------------------------------------------------ */
+  function initBookingFlow() {
+    // Clicking any program CTA scrolls to #book and pre-selects that program
+    document.querySelectorAll("[data-select-program]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const program = btn.getAttribute("data-select-program");
+        const select = document.getElementById("booking-program");
+        if (select && program) {
+          select.value = program;
+        }
+        const target = document.getElementById("book");
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => {
+            const nameInput = document.getElementById("booking-name");
+            if (nameInput) nameInput.focus();
+          }, 450);
+        }
+      });
+    });
+
+    const form = document.getElementById("booking-form");
+    const feedback = document.getElementById("booking-feedback");
+    if (!form || !feedback) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const formData = new FormData(form);
+      if (!formData.has("form-name")) {
+        formData.set("form-name", form.getAttribute("name") || "intro-call");
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      feedback.classList.remove("is-visible", "is-error");
+
+      const dict = I18N[state.lang].booking.form;
+      const titleEl = feedback.querySelector("strong");
+      const bodyEl = feedback.querySelector("span");
+
+      const host = window.location.hostname;
+      const isStaticPreview =
+        ["localhost", "127.0.0.1", ""].includes(host) || host.endsWith(".github.io");
+
+      try {
+        if (CONFIG.formEndpoint) {
+          const res = await fetch(CONFIG.formEndpoint, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" },
+          });
+          if (!res.ok) throw new Error("Form endpoint error");
+        } else if (!isStaticPreview) {
+          // Netlify Forms requires application/x-www-form-urlencoded (NOT JSON)
+          const res = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(formData).toString(),
+          });
+          if (!res.ok) throw new Error("Netlify Forms submission error");
+        }
+
+        if (titleEl) titleEl.textContent = dict.successTitle;
+        if (bodyEl) bodyEl.textContent = dict.successBody;
+        feedback.classList.add("is-visible");
+        feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        form.reset();
+      } catch (_) {
+        feedback.classList.add("is-visible", "is-error");
+        if (titleEl) titleEl.textContent = dict.errorTitle;
+        if (bodyEl) bodyEl.textContent = dict.errorBody;
+        feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     6. Navigation, Header Scroll Shadow & Scroll Reveals
+  ------------------------------------------------------------------ */
+  function initChrome() {
+    const header = document.getElementById("site-header");
+    const menuBtn = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+      },
+      { passive: true }
+    );
+
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // Scroll reveal
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Boot
+  ------------------------------------------------------------------ */
+  document.addEventListener("DOMContentLoaded", () => {
+    hydrateConfigLinks();
+    initChrome();
+    initVideoPlayer();
+    initBookingFlow();
+
+    // Language switcher events
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-lang-btn"));
+      });
+    });
+
+    // Hero phrase cycler
+    const nextBtn = document.getElementById("hero-phrase-next");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        state.heroPhraseIdx = (state.heroPhraseIdx + 1) % PHRASES.length;
+        renderHeroPhrase();
+      });
+    }
+
+    // Context Lab clickable Spanish phrases
+    document.querySelectorAll("[data-phrase-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        renderBreakdown(btn.getAttribute("data-phrase-id"));
+      });
+    });
+
+    applyLanguage(state.lang);
+  });
+})();
