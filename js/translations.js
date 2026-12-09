@@ -145,10 +145,12 @@ window.INSIDE_LANGUAGES_I18N = {
       quote: "“Rest is also a way of moving forward — and learning a language calmly is the surest way to make it truly yours.”",
       quoteAuthor: "— Liana, Inside Languages",
       creds: [
-        { title: "Linguist & Educator", sub: "Structured, science-backed language method" },
+        { title: "MSLU Linguistics Degree", sub: "Moscow State Linguistic University graduate" },
         { title: "DELE C1 Certified", sub: "Official international Spanish certification" },
+        { title: "7 Years Teaching Spanish", sub: "Proven, structured teaching experience" },
+        { title: "100+ Students Taught", sub: "Real results from first phrases to B2" },
         { title: "Based in Spain", sub: "Daily immersion in everyday Spanish" },
-        { title: "RU · ES · EN", sub: "Clear explanations tailored to your native logic" },
+        { title: "Polyglot · RU · ES · EN", sub: "Clear explanations tailored to your native logic" },
       ],
     },
     booking: {
@@ -376,10 +378,12 @@ window.INSIDE_LANGUAGES_I18N = {
       quote: "«Отдых — это тоже способ идти вперёд. А спокойное, системное изучение языка — самый надёжный путь сделать его по-настоящему своим».",
       quoteAuthor: "— Лиана, Inside Languages",
       creds: [
-        { title: "Лингвист и полиглот", sub: "Проверенная системная методика изнутри" },
+        { title: "Диплом МГЛУ", sub: "Профессиональное лингвистическое образование" },
         { title: "Сертификат DELE C1", sub: "Международное подтверждение уровня" },
+        { title: "7 лет преподавания", sub: "Системный опыт в обучении испанскому" },
+        { title: "100+ студентов", sub: "Живые результаты от первых фраз до B2" },
         { title: "Живу в Испании", sub: "Постоянный контакт с живым языком" },
-        { title: "RU · ES · EN", sub: "Понятные объяснения на твоём языке" },
+        { title: "Полиглот · RU · ES · EN", sub: "Понятные объяснения на твоём языке" },
       ],
     },
     booking: {
@@ -607,10 +611,12 @@ window.INSIDE_LANGUAGES_I18N = {
       quote: "«Descansar también es una forma de avanzar — y aprender un idioma con calma es la manera más segura de hacerlo tuyo».",
       quoteAuthor: "— Liana, Inside Languages",
       creds: [
-        { title: "Lingüista y docente", sub: "Método claro basado en la lingüística" },
+        { title: "Graduada por la MSLU", sub: "Formación universitaria en lingüística (МГЛУ)" },
         { title: "Certificado DELE C1", sub: "Acreditación internacional oficial" },
-        { title: "Viviendo en España", sub: "Inmersión diaria en español real" },
-        { title: "RU · ES · EN", sub: "Explicaciones precisas en tu idioma" },
+        { title: "7 años enseñando español", sub: "Experiencia sólida y método estructurado" },
+        { title: "Más de 100 estudiantes", sub: "Resultados reales desde A1 hasta B2" },
+        { title: "Viviendo en España", sub: "Inmersión diaria en el español real" },
+        { title: "Políglota · RU · ES · EN", sub: "Explicaciones claras adaptadas a tu idioma" },
       ],
     },
     booking: {
