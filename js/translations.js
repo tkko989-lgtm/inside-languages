@@ -7,7 +7,7 @@ window.INSIDE_LANGUAGES_I18N = {
     meta: {
       title: "Inside Languages — Everyday Spanish Lessons, Speaking Clubs & Courses with Liana",
       description:
-        "Your cozy space where everyday Spanish clicks into a simple system. 1-on-1 coaching (A1–B2), B1–B2 speaking clubs, and context-based courses with DELE-certified linguist & polyglot Liana in Spain.",
+        "Your cozy space where everyday Spanish clicks into a simple system. 1-on-1 coaching (A1–B2), B1–B2 speaking clubs, and context-based courses with DELE C1 certified linguist & polyglot Liana in Spain.",
     },
     nav: {
       method: "Method",
@@ -18,7 +18,7 @@ window.INSIDE_LANGUAGES_I18N = {
       cta: "Book Intro Call",
     },
     hero: {
-      eyebrow: "Liana · Founder of Inside Languages · DELE Linguist · Spain · A1–B2",
+      eyebrow: "Liana · Founder of Inside Languages · Linguist (DELE C1) · Spain · A1–B2",
       titleStart: "Your cozy space where everyday Spanish clicks into a ",
       titleAccent: "simple system",
       titleEnd: ".",
@@ -26,7 +26,7 @@ window.INSIDE_LANGUAGES_I18N = {
       lead2: "That's how real results happen: when students smile “Oh, it's actually this easy!”, talk about their family, and book a doctor's appointment (cita) on their own without a translator.",
       ctaPrimary: "Book a Free Intro Call",
       ctaSecondary: "Explore Programs",
-      trust1Val: "DELE · Linguist",
+      trust1Val: "DELE C1 · Linguist",
       trust1Label: "Polyglot & Spanish teacher in Spain",
       trust2Val: "Levels A1 – B2",
       trust2Label: "From first sentences to confident everyday speech",
@@ -117,7 +117,7 @@ window.INSIDE_LANGUAGES_I18N = {
         {
           num: "04",
           title: "Language From the Inside",
-          text: "Learn with a linguist who holds an international DELE certificate and lives the language daily.",
+          text: "Learn with a linguist who holds an international DELE C1 certificate and lives the language daily.",
         },
       ],
     },
@@ -140,13 +140,13 @@ window.INSIDE_LANGUAGES_I18N = {
     about: {
       eyebrow: "Meet Your Teacher",
       title: "Hi, I'm Liana — linguist, Spanish teacher & creator of Inside Languages.",
-      p1: "I live in Spain, hold an international DELE certificate, and specialize in helping thoughtful adult learners bridge the gap between knowing grammar rules and speaking natural, confident Spanish.",
+      p1: "I live in Spain, hold an international DELE C1 certificate, and specialize in helping thoughtful adult learners bridge the gap between knowing grammar rules and speaking natural, confident Spanish.",
       p2: "Many students reach B1 and feel stuck: they understand rules in textbooks, yet freeze in real conversations or miss the nuance of native speech. My approach solves this from the inside — through living texts, calm analysis, and immediate practice.",
       quote: "“Rest is also a way of moving forward — and learning a language calmly is the surest way to make it truly yours.”",
       quoteAuthor: "— Liana, Inside Languages",
       creds: [
         { title: "Linguist & Educator", sub: "Structured, science-backed language method" },
-        { title: "DELE Certified", sub: "Official international Spanish certification" },
+        { title: "DELE C1 Certified", sub: "Official international Spanish certification" },
         { title: "Based in Spain", sub: "Daily immersion in everyday Spanish" },
         { title: "RU · ES · EN", sub: "Clear explanations tailored to your native logic" },
       ],
@@ -223,7 +223,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           q: "Can Liana help me prepare for the DELE exam?",
-          a: "Yes! As a linguist and holder of an international DELE certificate, Liana prepares students for DELE B1 and B2 — focusing on authentic argumentation phrases (like «lo cierto es que»), speaking confidence, and real exam strategy.",
+          a: "Yes! As a linguist and holder of an international DELE C1 certificate, Liana prepares students for DELE B1 and B2 — focusing on authentic argumentation phrases (like «lo cierto es que»), speaking confidence, and real exam strategy.",
         },
       ],
     },
@@ -249,7 +249,7 @@ window.INSIDE_LANGUAGES_I18N = {
       cta: "Записаться",
     },
     hero: {
-      eyebrow: "Лиана · Основатель Inside Languages · Лингвист (DELE) · Испания · A1–B2",
+      eyebrow: "Лиана · Основатель Inside Languages · Лингвист (DELE C1) · Испания · A1–B2",
       titleStart: "Твоё уютное место, где живой испанский складывается в ",
       titleAccent: "простую систему",
       titleEnd: ".",
@@ -257,7 +257,7 @@ window.INSIDE_LANGUAGES_I18N = {
       lead2: "Так появляются настоящие результаты: когда ученики говорят «О, оказывается, это легко!», рассказывают о своей семье и сами записываются на приём (cita) без переводчика.",
       ctaPrimary: "Бесплатная встреча-знакомство",
       ctaSecondary: "Выбрать формат",
-      trust1Val: "DELE · Лингвист",
+      trust1Val: "DELE C1 · Лингвист",
       trust1Label: "Полиглот и преподаватель в Испании",
       trust2Val: "Уровни A1 – B2",
       trust2Label: "От первых фраз до уверенной живой речи",
@@ -371,13 +371,13 @@ window.INSIDE_LANGUAGES_I18N = {
     about: {
       eyebrow: "О преподавателе",
       title: "Привет! Я Лиана — лингвист в Испании, полиглот и основатель Inside Languages.",
-      p1: "Я живу в Испании, имею международный сертификат DELE и помогаю взрослым ученикам пройти путь от первых фраз до свободного, живого владения испанским.",
+      p1: "Я живу в Испании, имею международный сертификат DELE C1 и помогаю взрослым ученикам пройти путь от первых фраз до свободного, живого владения испанским.",
       p2: "Знаю, как легко запутаться в разрозненных сайтах и учебниках. В Inside Languages я собрала всё в одном уютном месте — где сложные темы раскладываются в простую, красивую систему, а на уроках хочется оставаться.",
       quote: "«Отдых — это тоже способ идти вперёд. А спокойное, системное изучение языка — самый надёжный путь сделать его по-настоящему своим».",
       quoteAuthor: "— Лиана, Inside Languages",
       creds: [
         { title: "Лингвист и полиглот", sub: "Проверенная системная методика изнутри" },
-        { title: "Сертификат DELE", sub: "Международное подтверждение уровня" },
+        { title: "Сертификат DELE C1", sub: "Международное подтверждение уровня" },
         { title: "Живу в Испании", sub: "Постоянный контакт с живым языком" },
         { title: "RU · ES · EN", sub: "Понятные объяснения на твоём языке" },
       ],
@@ -454,7 +454,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           q: "Помогает ли Лиана готовиться к экзамену DELE?",
-          a: "Да! Как лингвист и обладатель международного сертификата DELE, Лиана готовит к DELE B1 и B2: от структуры аргументации и устойчивых связок («lo cierto es que») до уверенной устной части.",
+          a: "Да! Как лингвист и обладатель международного сертификата DELE C1, Лиана готовит к DELE B1 и B2: от структуры аргументации и устойчивых связок («lo cierto es que») до уверенной устной части.",
         },
       ],
     },
@@ -480,7 +480,7 @@ window.INSIDE_LANGUAGES_I18N = {
       cta: "Reservar cita",
     },
     hero: {
-      eyebrow: "Liana · Fundadora de Inside Languages · Lingüista (DELE) · España · A1–B2",
+      eyebrow: "Liana · Fundadora de Inside Languages · Lingüista (DELE C1) · España · A1–B2",
       titleStart: "Tu espacio acogedor donde el español real encaja en un ",
       titleAccent: "sistema sencillo",
       titleEnd: ".",
@@ -488,7 +488,7 @@ window.INSIDE_LANGUAGES_I18N = {
       lead2: "Así llegan los resultados reales: cuando los estudiantes dicen «¡Anda, qué fácil era!», hablan de su familia y piden cita médica solos sin traductor.",
       ctaPrimary: "Reservar charla gratuita",
       ctaSecondary: "Explorar programas",
-      trust1Val: "DELE · Lingüista",
+      trust1Val: "DELE C1 · Lingüista",
       trust1Label: "Políglota y profesora en España",
       trust2Val: "Niveles A1 – B2",
       trust2Label: "Desde tus primeras frases hasta hablar con fluidez",
@@ -579,7 +579,7 @@ window.INSIDE_LANGUAGES_I18N = {
         {
           num: "04",
           title: "El idioma desde dentro",
-          text: "Aprende con una lingüista con certificado DELE que vive el español cada día.",
+          text: "Aprende con una lingüista con certificado DELE C1 que vive el español cada día.",
         },
       ],
     },
@@ -602,13 +602,13 @@ window.INSIDE_LANGUAGES_I18N = {
     about: {
       eyebrow: "Conoce a tu profesora",
       title: "Hola, soy Liana — lingüista, profesora de español y creadora de Inside Languages.",
-      p1: "Vivo en España, cuento con el certificado internacional DELE y ayudo a estudiantes adultos a dar el salto desde las reglas del manual hasta un español natural y seguro.",
+      p1: "Vivo en España, cuento con el certificado internacional DELE C1 y ayudo a estudiantes adultos a dar el salto desde las reglas del manual hasta un español natural y seguro.",
       p2: "Al llegar al nivel B1 es muy común sentir un bloqueo: conoces la teoría, pero al hablar real falta fluidez o se escapan los matices. Mi enfoque resuelve esto desde dentro con textos reales, análisis claro y práctica constante.",
       quote: "«Descansar también es una forma de avanzar — y aprender un idioma con calma es la manera más segura de hacerlo tuyo».",
       quoteAuthor: "— Liana, Inside Languages",
       creds: [
         { title: "Lingüista y docente", sub: "Método claro basado en la lingüística" },
-        { title: "Certificado DELE", sub: "Acreditación internacional oficial" },
+        { title: "Certificado DELE C1", sub: "Acreditación internacional oficial" },
         { title: "Viviendo en España", sub: "Inmersión diaria en español real" },
         { title: "RU · ES · EN", sub: "Explicaciones precisas en tu idioma" },
       ],
@@ -685,7 +685,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           q: "¿Liana prepara para el examen oficial DELE?",
-          a: "Sí. Como lingüista con certificado DELE, prepara DELE B1 y B2 trabajando conectores argumentativos («lo cierto es que»), expresión oral y estrategia real de examen.",
+          a: "Sí. Como lingüista con certificado DELE C1, prepara DELE B1 y B2 trabajando conectores argumentativos («lo cierto es que»), expresión oral y estrategia real de examen.",
         },
       ],
     },
