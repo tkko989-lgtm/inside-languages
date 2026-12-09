@@ -335,6 +335,10 @@
       const host = window.location.hostname;
       const isStaticPreview =
         ["localhost", "127.0.0.1", ""].includes(host) || host.endsWith(".github.io");
+      const isCloudflareHost =
+        host === "inside-languages.com" ||
+        host === "www.inside-languages.com" ||
+        host.endsWith(".workers.dev");
 
       try {
         if (CONFIG.formEndpoint) {
@@ -344,6 +348,22 @@
             headers: { Accept: "application/json" },
           });
           if (!res.ok) throw new Error("Form endpoint error");
+        } else if (isCloudflareHost) {
+          const payload = {
+            name: String(formData.get("name") || "").trim(),
+            contact: String(formData.get("contact") || "").trim(),
+            program: String(formData.get("program") || "").trim(),
+            level: String(formData.get("level") || "").trim(),
+            goal: String(formData.get("goal") || "").trim(),
+            botField: String(formData.get("bot-field") || "").trim(),
+            lang: state.lang,
+          };
+          const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error("Contact API error");
         } else if (!isStaticPreview) {
           // Netlify Forms requires application/x-www-form-urlencoded (NOT JSON)
           const res = await fetch("/", {
