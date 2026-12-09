@@ -53,8 +53,8 @@ window.INSIDE_LANGUAGES_CONFIG = {
     },
     email: {
       label: "Email",
-      address: "hello@insidelanguages.com",
-      url: "mailto:hello@insidelanguages.com",
+      address: "hello@inside-languages.com",
+      url: "mailto:hello@inside-languages.com",
       isPlaceholder: true,
     },
   },
