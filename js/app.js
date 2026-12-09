@@ -471,6 +471,18 @@
       });
     });
 
+    // EU Legal document links (graceful notice until legal pages are attached)
+    const legalNotice = document.getElementById("legal-notice");
+    document.querySelectorAll("[data-legal-doc]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (!legalNotice) return;
+        const docName = link.getAttribute("data-legal-doc") || "";
+        const soonText = I18N[state.lang]?.footer?.legalSoon || "coming soon.";
+        legalNotice.textContent = `${docName} ${soonText}`;
+      });
+    });
+
     applyLanguage(state.lang);
   });
 })();

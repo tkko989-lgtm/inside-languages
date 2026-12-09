@@ -1470,6 +1470,53 @@ h1, h2, h3, h4 {
   color: var(--ink-subtle);
 }
 
+.footer-legal {
+  margin-top: 0.85rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(22, 48, 50, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ink-subtle);
+}
+
+.footer-legal__label {
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.footer-legal__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+}
+
+.footer-legal__link {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-decoration-color: rgba(18, 105, 108, 0.32);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-legal__link:hover {
+  color: var(--coral-hover);
+  text-decoration-color: var(--coral-hover);
+}
+
+.footer-legal__sep {
+  opacity: 0.45;
+}
+
+.footer-legal__notice {
+  font-size: 0.78rem;
+  color: var(--coral-hover);
+  font-weight: 600;
+}
+
 /* ==========================================================================
    Scroll Reveal Animation (respects reduced motion)
    ========================================================================== */

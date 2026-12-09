@@ -231,7 +231,9 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     footer: {
       tagline: "Everyday Spanish — in a warm space, with a clear system and real results.",
-      rights: "Inside Languages by Liana · Spain",
+      rights: "© 2025–2026 Inside Languages. All rights reserved.",
+      euLabel: "For EU residents (para residentes de la UE):",
+      legalSoon: "document coming soon — contact hello@inside-languages.com for details.",
       editHint: "Social links & contact details are easily editable in js/config.js",
     },
   },
@@ -464,7 +466,9 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     footer: {
       tagline: "Живой испанский — в тёплой атмосфере, с ясной системой и настоящими результатами.",
-      rights: "Inside Languages · Лиана · Испания",
+      rights: "© 2025–2026 Inside Languages. Все права защищены.",
+      euLabel: "Для клиентов из ЕС (para residentes de la UE):",
+      legalSoon: "— документ скоро будет опубликован. По вопросам: hello@inside-languages.com.",
       editHint: "Ссылки на Telegram, Instagram и email легко меняются в js/config.js",
     },
   },
@@ -697,7 +701,9 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     footer: {
       tagline: "Español real — en un ambiente cercano, con un sistema claro y resultados reales.",
-      rights: "Inside Languages por Liana · España",
+      rights: "© 2025–2026 Inside Languages. Todos los derechos reservados.",
+      euLabel: "Para residentes de la UE:",
+      legalSoon: "— documento próximamente disponible. Consultas: hello@inside-languages.com.",
       editHint: "Puedes editar los enlaces de Telegram, Instagram y email en js/config.js",
     },
   },
