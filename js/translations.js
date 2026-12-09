@@ -116,8 +116,8 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           num: "04",
-          title: "Language From the Inside",
-          text: "Learn with a linguist who holds an international DELE C1 certificate and lives the language daily.",
+          title: "Authenticity & Warmth",
+          text: "Authentic Spanish materials and a welcoming atmosphere where you finish every lesson with a clear head and a brighter mood.",
         },
       ],
     },
@@ -347,8 +347,8 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           num: "04",
-          title: "Эстетика и тепло",
-          text: "Красивые материалы и атмосфера, после которой ученики уходят с урока с ясной головой и в лучшем настроении.",
+          title: "Аутентичность и тепло",
+          text: "Аутентичные материалы из реальной Испании и тёплая атмосфера, после которой с урока уходишь с ясной головой и в лучшем настроении.",
         },
       ],
     },
@@ -578,8 +578,8 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           num: "04",
-          title: "El idioma desde dentro",
-          text: "Aprende con una lingüista con certificado DELE C1 que vive el español cada día.",
+          title: "Autenticidad y calidez",
+          text: "Materiales auténticos de la España real y un ambiente cercano del que sales con las ideas claras y mejor ánimo.",
         },
       ],
     },
