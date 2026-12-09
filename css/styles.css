@@ -478,10 +478,21 @@ h1, h2, h3, h4 {
 }
 
 .hero__lead {
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-size: clamp(1.03rem, 1.45vw, 1.16rem);
   color: var(--ink-muted);
-  max-width: 56ch;
+  max-width: 58ch;
+  margin: 0 0 1.05rem;
+}
+
+.hero__lead--result {
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  color: var(--teal-dark);
+  background: rgba(255, 255, 255, 0.72);
+  border-left: 3px solid var(--coral);
+  padding: 0.85rem 1.15rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   margin: 0 0 1.85rem;
+  max-width: 58ch;
 }
 
 .hero__cta {
