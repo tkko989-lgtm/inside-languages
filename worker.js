@@ -1,7 +1,7 @@
 import { EmailMessage } from "cloudflare:email";
 
 const SENDER = "hello@inside-languages.com";
-const RECIPIENT = "tkko989@gmail.com";
+const RECIPIENTS = ["tkko989@gmail.com", "lianacorazon515@gmail.com"];
 
 function cleanHeader(value) {
   return String(value || "").replace(/[\r\n]+/g, " ").trim().slice(0, 140);
@@ -17,6 +17,21 @@ function toBase64Utf8(str) {
 }
 
 export default {
+  async email(message, env, ctx) {
+    const results = await Promise.allSettled(
+      RECIPIENTS.map((rcpt) => message.forward(rcpt))
+    );
+    const summary = results.map((r, i) => ({
+      recipient: RECIPIENTS[i],
+      status: r.status,
+      reason: r.status === "rejected" ? String(r.reason) : undefined,
+    }));
+    console.log(JSON.stringify({ event: "email_forwarded", from: message.from, to: message.to, summary }));
+    if (results.every((r) => r.status === "rejected")) {
+      message.setReject("Unable to forward email to recipients.");
+    }
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
 
@@ -50,11 +65,11 @@ export default {
         const textBody = [
           "New Intro Call Request — Inside Languages",
           "-----------------------------------------",
-          `Name:     ${name}`,
-          `Contact:  ${contact}`,
-          `Program:  ${program}`,
-          `Level:    ${level}`,
-          `Site Lang:${lang}`,
+          `Name:      ${name}`,
+          `Contact:   ${contact}`,
+          `Program:   ${program}`,
+          `Level:     ${level}`,
+          `Site Lang: ${lang}`,
           "",
           "Goal / Message:",
           goal || "(none provided)",
@@ -64,24 +79,32 @@ export default {
 
         const encodedBody = toBase64Utf8(textBody);
         const subjectUtf8 = `=?UTF-8?B?${toBase64Utf8(`Inside Languages — Intro Call: ${name}`)}?=`;
-        const msgId = `<${Date.now()}.${crypto.randomUUID()}@inside-languages.com>`;
+        const dateStr = new Date().toUTCString();
 
-        const rawMime =
-          `From: Inside Languages <${SENDER}>\r\n` +
-          `To: ${RECIPIENT}\r\n` +
-          `Subject: ${subjectUtf8}\r\n` +
-          `Date: ${new Date().toUTCString()}\r\n` +
-          `Message-ID: ${msgId}\r\n` +
-          `MIME-Version: 1.0\r\n` +
-          `Content-Type: text/plain; charset=UTF-8\r\n` +
-          `Content-Transfer-Encoding: base64\r\n` +
-          `\r\n` +
-          `${encodedBody}\r\n`;
+        const sendResults = await Promise.allSettled(
+          RECIPIENTS.map((recipient) => {
+            const msgId = `<${Date.now()}.${crypto.randomUUID()}@inside-languages.com>`;
+            const rawMime =
+              `From: Inside Languages <${SENDER}>\r\n` +
+              `To: ${recipient}\r\n` +
+              `Subject: ${subjectUtf8}\r\n` +
+              `Date: ${dateStr}\r\n` +
+              `Message-ID: ${msgId}\r\n` +
+              `MIME-Version: 1.0\r\n` +
+              `Content-Type: text/plain; charset=UTF-8\r\n` +
+              `Content-Transfer-Encoding: base64\r\n` +
+              `\r\n` +
+              `${encodedBody}\r\n`;
+            return env.BOOKING_EMAIL.send(new EmailMessage(SENDER, recipient, rawMime));
+          })
+        );
 
-        const message = new EmailMessage(SENDER, RECIPIENT, rawMime);
-        await env.BOOKING_EMAIL.send(message);
+        const delivered = sendResults.filter((r) => r.status === "fulfilled").length;
+        console.log(JSON.stringify({ event: "booking_submitted", program, level, lang, delivered }));
 
-        console.log(JSON.stringify({ event: "booking_submitted", program, level, lang }));
+        if (delivered === 0) {
+          throw new Error("All recipient deliveries failed");
+        }
         return Response.json({ ok: true }, { status: 200 });
       } catch (err) {
         console.error(JSON.stringify({ event: "booking_error", message: String(err) }));
