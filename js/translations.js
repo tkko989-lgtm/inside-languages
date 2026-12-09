@@ -18,7 +18,7 @@ window.INSIDE_LANGUAGES_I18N = {
       cta: "Book Intro Call",
     },
     hero: {
-      eyebrow: "DELE-Certified Linguist · Based in Spain · B1–B2 Specialist",
+      eyebrow: "DELE-Certified Linguist · Based in Spain · A1–B2 Specialist",
       titleStart: "Move from knowing Spanish rules to ",
       titleAccent: "truly living",
       titleEnd: " the language.",
@@ -27,8 +27,8 @@ window.INSIDE_LANGUAGES_I18N = {
       ctaSecondary: "Explore Programs",
       trust1Val: "DELE Certified",
       trust1Label: "Linguist & Spanish teacher living in Spain",
-      trust2Val: "B1 – B2 Focus",
-      trust2Label: "Bridge the gap from textbook to fluent speech",
+      trust2Val: "A1 – B2 Focus",
+      trust2Label: "From first steps to confident, natural speech",
       trust3Val: "Live Context",
       trust3Label: "Grammar & idioms learned from real texts",
       phraseTag: "From Liana's YouTube Lesson",
@@ -55,7 +55,7 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Most Popular",
           title: "1-on-1 Personal Coaching",
           desc: "A completely personalized Spanish roadmap built around your goals, career, or life in Spain — with zero textbook boredom.",
-          meta: ["60 min · Online", "Levels A2 – C1", "Flexible schedule"],
+          meta: ["60 min · Online", "Levels A1 – B2", "Flexible schedule"],
           bullets: [
             "Deep breakdowns of real Spanish texts, podcasts, and everyday speech",
             "Clear, calm explanations of tricky grammar (subjuntivo, past tenses, pronouns)",
@@ -206,11 +206,11 @@ window.INSIDE_LANGUAGES_I18N = {
       items: [
         {
           q: "What language are the lessons taught in?",
-          a: "Depending on your level and preference, lessons are conducted primarily in Spanish (for B1–C1 immersion) with crystal-clear linguistic explanations in Russian or English whenever a subtle grammar point needs unpacking.",
+          a: "Depending on your level and preference, lessons are conducted primarily in Spanish (especially at B1–B2 for immersion) with crystal-clear linguistic explanations in Russian or English for beginners (A1–A2) and whenever a subtle grammar point needs unpacking.",
         },
         {
           q: "Do I need to be B1–B2 already to study with Liana?",
-          a: "B1–B2 is our signature specialty — especially for the Speaking Club — because that's where context-based breakdowns shine brightest. However, 1-on-1 coaching is open from A2 through C1, including targeted DELE preparation.",
+          a: "Not at all! Liana specializes in levels A1 through B2. Beginners (A1–A2) build a clear, calm foundation from day one in 1-on-1 coaching, while intermediate students (B1–B2) can also join the Speaking Club, context-based breakdowns, and DELE prep.",
         },
         {
           q: "How is the Speaking Club different from casual chat groups?",
@@ -248,7 +248,7 @@ window.INSIDE_LANGUAGES_I18N = {
       cta: "Записаться",
     },
     hero: {
-      eyebrow: "Лингвист · Сертификат DELE · Живу в Испании · B1–B2",
+      eyebrow: "Лингвист · Сертификат DELE · Живу в Испании · A1–B2",
       titleStart: "От знания правил — к настоящему ",
       titleAccent: "живому испанскому",
       titleEnd: ".",
@@ -257,8 +257,8 @@ window.INSIDE_LANGUAGES_I18N = {
       ctaSecondary: "Выбрать формат",
       trust1Val: "Сертификат DELE",
       trust1Label: "Лингвист и преподаватель в Испании",
-      trust2Val: "Фокус B1 – B2",
-      trust2Label: "Переход от учебников к свободной речи",
+      trust2Val: "Фокус A1 – B2",
+      trust2Label: "От первых шагов до уверенной живой речи",
       trust3Val: "Язык в контексте",
       trust3Label: "Грамматика и выражения из живых текстов",
       phraseTag: "Из видеоразбора Лианы на YouTube",
@@ -285,7 +285,7 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Самый популярный",
           title: "Индивидуальные занятия 1-на-1",
           desc: "Персональная программа под ваши задачи, работу, переезд или экзамен — без шаблонных учебников и спешки.",
-          meta: ["60 мин · Онлайн", "Уровни A2 – C1", "Гибкий график"],
+          meta: ["60 мин · Онлайн", "Уровни A1 – B2", "Гибкий график"],
           bullets: [
             "Глубокие разборы живых текстов, подкастов и разговорных ситуаций",
             "Спокойные и понятные объяснения сложной грамматики (subjuntivo, прошедшие времена)",
@@ -436,11 +436,11 @@ window.INSIDE_LANGUAGES_I18N = {
       items: [
         {
           q: "На каком языке проходят занятия?",
-          a: "На уровнях B1–C1 мы максимально погружаемся в живой испанский, а тонкие грамматические нюансы Лиана при необходимости чётко и спокойно объясняет на русском или английском.",
+          a: "На уровнях B1–B2 мы максимально погружаемся в живой испанский, а с начинающими (A1–A2) и при разборе тонких грамматических нюансов Лиана чётко и спокойно объясняет материал на русском или английском.",
         },
         {
           q: "Обязательно ли уже иметь уровень B1–B2?",
-          a: "B1–B2 — наша ключевая специализация (особенно для разговорного клуба), где разборы живых текстов дают максимальный эффект. Но на индивидуальные занятия 1-на-1 можно прийти с любым уровнем от A2 до C1.",
+          a: "Совсем нет! Лиана специализируется на уровнях от A1 до B2. На индивидуальных занятиях 1-на-1 начинающие (A1–A2) с первых уроков выстраивают прочную и спокойную базу, а на B1–B2 к этому добавляются разговорный клуб, разборы живых текстов и подготовка к DELE.",
         },
         {
           q: "Чем разговорный клуб отличается от обычных болталок?",
@@ -478,7 +478,7 @@ window.INSIDE_LANGUAGES_I18N = {
       cta: "Reservar cita",
     },
     hero: {
-      eyebrow: "Lingüista · Certificado DELE · Desde España · Especialista B1–B2",
+      eyebrow: "Lingüista · Certificado DELE · Desde España · Especialista A1–B2",
       titleStart: "Pasa de conocer las reglas a ",
       titleAccent: "vivir el español",
       titleEnd: " de verdad.",
@@ -487,8 +487,8 @@ window.INSIDE_LANGUAGES_I18N = {
       ctaSecondary: "Explorar programas",
       trust1Val: "Certificado DELE",
       trust1Label: "Lingüista y profesora viviendo en España",
-      trust2Val: "Enfoque B1 – B2",
-      trust2Label: "Del libro de texto al español real",
+      trust2Val: "Enfoque A1 – B2",
+      trust2Label: "Desde tus primeros pasos hasta hablar con fluidez",
       trust3Val: "Contexto real",
       trust3Label: "Gramática y expresiones desde textos vivos",
       phraseTag: "De la clase de Liana en YouTube",
@@ -515,7 +515,7 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Más popular",
           title: "Clases individuales 1 a 1",
           desc: "Un plan totalmente adaptado a tus metas, tu trabajo o tu vida en España — sin ejercicios mecánicos ni prisas.",
-          meta: ["60 min · Online", "Niveles A2 – C1", "Horario flexible"],
+          meta: ["60 min · Online", "Niveles A1 – B2", "Horario flexible"],
           bullets: [
             "Análisis profundos de textos reales, podcasts y habla cotidiana",
             "Explicaciones claras de gramática compleja (subjuntivo, pasados, pronombres)",
@@ -666,11 +666,11 @@ window.INSIDE_LANGUAGES_I18N = {
       items: [
         {
           q: "¿En qué idioma se imparten las clases?",
-          a: "En niveles B1–C1 trabajamos principalmente en español para maximizar la inmersión, usando explicaciones claras en ruso o inglés cuando un matiz gramatical lo necesita.",
+          a: "En niveles B1–B2 trabajamos principalmente en español para maximizar la inmersión, usando explicaciones claras en ruso o inglés con principiantes (A1–A2) y cuando un matiz gramatical lo necesita.",
         },
         {
           q: "¿Necesito tener ya nivel B1–B2 para estudiar con Liana?",
-          a: "B1–B2 es nuestra gran especialidad — sobre todo en el Club de conversación —, pero las clases 1 a 1 están abiertas desde A2 hasta C1, incluida la preparación DELE.",
+          a: "¡Para nada! Liana es especialista en los niveles A1 a B2. En las clases 1 a 1, los principiantes (A1–A2) construyen una base sólida y clara desde el primer día, y en B1–B2 se suman el club de conversación, los análisis de textos reales y la preparación DELE.",
         },
         {
           q: "¿En qué se diferencia el Club de conversación de un intercambio normal?",
