@@ -5,9 +5,9 @@
 window.INSIDE_LANGUAGES_I18N = {
   en: {
     meta: {
-      title: "Inside Languages — Living Spanish Lessons, Speaking Clubs & Courses with Liana",
+      title: "Inside Languages — Everyday Spanish Lessons, Speaking Clubs & Courses with Liana",
       description:
-        "Your cozy space where living Spanish clicks into a simple system. 1-on-1 coaching (A1–B2), B1–B2 speaking clubs, and context-based courses with DELE-certified linguist & polyglot Liana in Spain.",
+        "Your cozy space where everyday Spanish clicks into a simple system. 1-on-1 coaching (A1–B2), B1–B2 speaking clubs, and context-based courses with DELE-certified linguist & polyglot Liana in Spain.",
     },
     nav: {
       method: "Method",
@@ -19,7 +19,7 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     hero: {
       eyebrow: "Liana · Founder of Inside Languages · DELE Linguist · Spain · A1–B2",
-      titleStart: "Your cozy space where living Spanish clicks into a ",
+      titleStart: "Your cozy space where everyday Spanish clicks into a ",
       titleAccent: "simple system",
       titleEnd: ".",
       lead: "Hi, I'm Liana — a linguist in Spain and a polyglot. Every language takes real effort, yet here you can exhale, leave the rush at the door, and enjoy learning — everything you need is gathered in one calm place.",
@@ -29,7 +29,7 @@ window.INSIDE_LANGUAGES_I18N = {
       trust1Val: "DELE · Linguist",
       trust1Label: "Polyglot & Spanish teacher in Spain",
       trust2Val: "Levels A1 – B2",
-      trust2Label: "From first sentences to confident living speech",
+      trust2Label: "From first sentences to confident everyday speech",
       trust3Val: "All in One Place",
       trust3Label: "Clear structure, aesthetics & warm community",
       phraseTag: "From Liana's YouTube Lesson",
@@ -50,7 +50,7 @@ window.INSIDE_LANGUAGES_I18N = {
     programs: {
       eyebrow: "Learn With Liana",
       title: "Choose the format that fits your rhythm",
-      lead: "Whether you want focused 1-on-1 coaching, a warm weekly speaking club, or a structured course, every program is built around calm progress and living Spanish.",
+      lead: "Whether you want focused 1-on-1 coaching, a warm weekly speaking club, or a structured course, every program is built around calm progress and everyday Spanish.",
       cards: {
         oneOnOne: {
           badge: "Most Popular",
@@ -84,7 +84,7 @@ window.INSIDE_LANGUAGES_I18N = {
           desc: "Step-by-step programs that organize everything you half-know into a clear, usable system you can rely on in real conversations.",
           meta: ["Self-paced + Live Q&A", "B1–B2 & DELE", "Lifetime access"],
           bullets: [
-            "Living Spanish B1–B2: past tenses, reflexive verbs & subjuntivo in context",
+            "Everyday Spanish B1–B2: past tenses, reflexive verbs & subjuntivo in context",
             "Practical exercises to turn passive vocabulary into active speech",
             "Real-life expression workbooks (PDF + audio examples)",
             "Direct feedback from Liana on your written & spoken tasks",
@@ -111,7 +111,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           num: "03",
-          title: "Living Spanish",
+          title: "Everyday Spanish",
           text: "Speak like real people in Spain — with expressions like «bajar el ritmo» and «pasar factura».",
         },
         {
@@ -125,7 +125,7 @@ window.INSIDE_LANGUAGES_I18N = {
       eyebrow: "Watch Liana Teach",
       title: "See her teaching style before we meet",
       lead: "Explore Liana's YouTube channel @InsideLanguages — where she breaks down authentic Spanish texts, grammar in context, and everyday expressions.",
-      featureTitle: "Living Spanish B1–B2: Text Breakdown on Productivity & Rest",
+      featureTitle: "Everyday Spanish B1–B2: Text Breakdown on Productivity & Rest",
       featureDesc:
         "In this 41-minute lesson, Liana walks sentence by sentence through a real Spanish text — explaining past tenses (indefinido vs. imperfecto), reflexive verbs, subjuntivo, and idiomatic phrases.",
       tags: ["Past Tenses", "Subjuntivo", "Reflexive Verbs", "Natural Idioms", "41:45 Full Lesson"],
@@ -147,7 +147,7 @@ window.INSIDE_LANGUAGES_I18N = {
       creds: [
         { title: "Linguist & Educator", sub: "Structured, science-backed language method" },
         { title: "DELE Certified", sub: "Official international Spanish certification" },
-        { title: "Based in Spain", sub: "Daily immersion in living Spanish" },
+        { title: "Based in Spain", sub: "Daily immersion in everyday Spanish" },
         { title: "RU · ES · EN", sub: "Clear explanations tailored to your native logic" },
       ],
     },
@@ -166,7 +166,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           title: "Receive your personal plan",
-          desc: "Walk away with clear recommendations, transparent pricing, and your first living-Spanish resources.",
+          desc: "Walk away with clear recommendations, transparent pricing, and your first everyday Spanish resources.",
         },
       ],
       directTitle: "Or reach out directly:",
@@ -228,7 +228,7 @@ window.INSIDE_LANGUAGES_I18N = {
       ],
     },
     footer: {
-      tagline: "Living Spanish — in a warm space, with a clear system and real results.",
+      tagline: "Everyday Spanish — in a warm space, with a clear system and real results.",
       rights: "Inside Languages by Liana · Spain",
       editHint: "Social links & contact details are easily editable in js/config.js",
     },
@@ -467,9 +467,9 @@ window.INSIDE_LANGUAGES_I18N = {
 
   es: {
     meta: {
-      title: "Inside Languages — Español vivo: clases 1 a 1, clubes de conversación y cursos con Liana",
+      title: "Inside Languages — Español real: clases 1 a 1, clubes de conversación y cursos con Liana",
       description:
-        "Tu espacio acogedor donde el español vivo encaja en un sistema sencillo. Clases 1 a 1 (A1–B2), clubes de conversación B1–B2 y cursos en contexto con Liana, lingüista y políglota en España.",
+        "Tu espacio acogedor donde el español real encaja en un sistema sencillo. Clases 1 a 1 (A1–B2), clubes de conversación B1–B2 y cursos en contexto con Liana, lingüista y políglota en España.",
     },
     nav: {
       method: "Método",
@@ -481,7 +481,7 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     hero: {
       eyebrow: "Liana · Fundadora de Inside Languages · Lingüista (DELE) · España · A1–B2",
-      titleStart: "Tu espacio acogedor donde el español vivo encaja en un ",
+      titleStart: "Tu espacio acogedor donde el español real encaja en un ",
       titleAccent: "sistema sencillo",
       titleEnd: ".",
       lead: "¡Hola! Soy Liana, lingüista en España y políglota. Aprender un idioma requiere esfuerzo, pero aquí puedes respirar hondo, dejar las prisas fuera y disfrutar del proceso: en Inside Languages tienes todo en un mismo lugar.",
@@ -546,7 +546,7 @@ window.INSIDE_LANGUAGES_I18N = {
           desc: "Programas paso a paso para ordenar todo lo que ya sabes en un sistema sólido y listo para usar al hablar.",
           meta: ["A tu ritmo + Q&A", "B1–B2 y DELE", "Acceso permanente"],
           bullets: [
-            "Español vivo B1–B2: tiempos del pasado, verbos reflexivos y subjuntivo",
+            "Español real B1–B2: tiempos del pasado, verbos reflexivos y subjuntivo",
             "Ejercicios prácticos para pasar del vocabulario pasivo al activo",
             "Cuadernos descargables con expresiones cotidianas",
             "Feedback directo de Liana en tus tareas escritas y orales",
@@ -573,7 +573,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           num: "03",
-          title: "Español vivo",
+          title: "Español real",
           text: "Habla como la gente real en España con giros como «bajar el ritmo» y «pasar factura».",
         },
         {
@@ -587,7 +587,7 @@ window.INSIDE_LANGUAGES_I18N = {
       eyebrow: "Mira cómo enseña Liana",
       title: "Conoce su estilo antes de nuestra primera clase",
       lead: "Visita el canal @InsideLanguages en YouTube, donde Liana analiza textos reales en español, gramática en contexto y expresiones del día a día.",
-      featureTitle: "Español vivo B1–B2 | Análisis de texto sobre productividad y descanso",
+      featureTitle: "Español real B1–B2 | Análisis de texto sobre productividad y descanso",
       featureDesc:
         "En esta clase de 41 minutos, Liana analiza frase a frase un texto en español: tiempos del pasado, verbos reflexivos, subjuntivo y expresiones idiomáticas muy naturales.",
       tags: ["Tiempos del pasado", "Subjuntivo", "Verbos reflexivos", "Expresiones vivas", "41:45 Clase completa"],
@@ -603,7 +603,7 @@ window.INSIDE_LANGUAGES_I18N = {
       eyebrow: "Conoce a tu profesora",
       title: "Hola, soy Liana — lingüista, profesora de español y creadora de Inside Languages.",
       p1: "Vivo en España, cuento con el certificado internacional DELE y ayudo a estudiantes adultos a dar el salto desde las reglas del manual hasta un español natural y seguro.",
-      p2: "Al llegar al nivel B1 es muy común sentir un bloqueo: conoces la teoría, pero al hablar real falta fluidez o se escapan los matices. Mi enfoque resuelve esto desde dentro con textos vivos, análisis claro y práctica constante.",
+      p2: "Al llegar al nivel B1 es muy común sentir un bloqueo: conoces la teoría, pero al hablar real falta fluidez o se escapan los matices. Mi enfoque resuelve esto desde dentro con textos reales, análisis claro y práctica constante.",
       quote: "«Descansar también es una forma de avanzar — y aprender un idioma con calma es la manera más segura de hacerlo tuyo».",
       quoteAuthor: "— Liana, Inside Languages",
       creds: [
@@ -628,7 +628,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           title: "Recibe tu plan personal",
-          desc: "Recomendaciones claras, tarifas transparentes y tus primeros recursos de español vivo.",
+          desc: "Recomendaciones claras, tarifas transparentes y tus primeros recursos de español real.",
         },
       ],
       directTitle: "O escribe directamente:",
@@ -690,7 +690,7 @@ window.INSIDE_LANGUAGES_I18N = {
       ],
     },
     footer: {
-      tagline: "Español vivo — en un ambiente cercano, con un sistema claro y resultados reales.",
+      tagline: "Español real — en un ambiente cercano, con un sistema claro y resultados reales.",
       rights: "Inside Languages por Liana · España",
       editHint: "Puedes editar los enlaces de Telegram, Instagram y email en js/config.js",
     },
