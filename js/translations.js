@@ -49,18 +49,18 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     programs: {
       eyebrow: "Learn With Liana",
-      title: "Choose the format that fits your rhythm",
-      lead: "Whether you want focused 1-on-1 coaching, a warm weekly speaking club, or a structured course, every program is built around calm progress and everyday Spanish.",
+      title: "Choose the format that fits you best",
+      lead: "Personal 1-on-1 coaching, cozy speaking groups, or a structured course — every program is built around calm progress and everyday Spanish in context.",
       cards: {
         oneOnOne: {
           badge: "Most Popular",
           title: "1-on-1 Personal Coaching",
-          desc: "A completely personalized Spanish roadmap built around your goals, career, or life in Spain — with zero textbook boredom.",
+          desc: "A completely personalized Spanish roadmap built around your goals, career, or life in Spain — with a clear structure, authentic materials, and zero rush.",
           meta: ["60 min · Online", "Levels A1 – B2", "Flexible schedule"],
           bullets: [
             "Deep breakdowns of real Spanish texts, podcasts, and everyday speech",
             "Clear, calm explanations of tricky grammar (subjuntivo, past tenses, pronouns)",
-            "Targeted DELE B1 / B2 exam preparation & speaking mock sessions",
+            "Real-life speaking practice — from everyday calls and appointments to work and social life",
             "Personal notes and expression bank updated after every lesson",
           ],
           cta: "Apply for 1-on-1 Coaching",
@@ -80,9 +80,9 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         course: {
           badge: "Structured System",
-          title: "Context Courses & DELE Prep",
+          title: "Context-Based Courses",
           desc: "Step-by-step programs that organize everything you half-know into a clear, usable system you can rely on in real conversations.",
-          meta: ["Self-paced + Live Q&A", "B1–B2 & DELE", "Lifetime access"],
+          meta: ["Self-paced + Live Q&A", "B1–B2", "Lifetime access"],
           bullets: [
             "Everyday Spanish B1–B2: past tenses, reflexive verbs & subjuntivo in context",
             "Practical exercises to turn passive vocabulary into active speech",
@@ -180,7 +180,7 @@ window.INSIDE_LANGUAGES_I18N = {
         programOptions: {
           "1-on-1": "1-on-1 Personal Coaching",
           club: "B1–B2 Speaking Club",
-          course: "Context Courses & DELE Prep",
+          course: "Context-Based Courses (B1–B2)",
           unsure: "Not sure yet — help me choose",
         },
         levelLabel: "Current Spanish level",
@@ -188,10 +188,10 @@ window.INSIDE_LANGUAGES_I18N = {
           "A1-A2": "Beginner / Elementary (A1–A2)",
           B1: "Intermediate (B1)",
           B2: "Upper-Intermediate (B2)",
-          "C1-DELE": "Advanced / DELE Exam Prep",
+          unsure: "Not sure of my level yet",
         },
         goalLabel: "What would you love to achieve in Spanish?",
-        goalPlaceholder: "e.g. Speak more naturally at work, master subjuntivo, prepare for DELE B2...",
+        goalPlaceholder: "e.g. Speak naturally in everyday life in Spain, master subjuntivo, feel confident at work...",
         submit: "Request Free Intro Call",
         successTitle: "Thank you! Your request is ready.",
         successBody:
@@ -211,7 +211,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           q: "Do I need to be B1–B2 already to study with Liana?",
-          a: "Not at all! Liana specializes in levels A1 through B2. Beginners (A1–A2) build a clear, calm foundation from day one in 1-on-1 coaching, while intermediate students (B1–B2) can also join the Speaking Club, context-based breakdowns, and DELE prep.",
+          a: "Not at all! Liana specializes in levels A1 through B2. Beginners (A1–A2) build a clear, calm foundation from day one in 1-on-1 coaching, while intermediate students (B1–B2) can also join the Speaking Club and context-based courses.",
         },
         {
           q: "How is the Speaking Club different from casual chat groups?",
@@ -222,8 +222,8 @@ window.INSIDE_LANGUAGES_I18N = {
           a: "No hard sell and no stressful test. You'll meet Liana, talk about what feels hard in Spanish right now, get a friendly sense of your level, and hear which format (1-on-1, club, or course) fits your goals and schedule best.",
         },
         {
-          q: "Can Liana help me prepare for the DELE exam?",
-          a: "Yes! As a linguist and holder of an international DELE C1 certificate, Liana prepares students for DELE B1 and B2 — focusing on authentic argumentation phrases (like «lo cierto es que»), speaking confidence, and real exam strategy.",
+          q: "Do I need to buy extra textbooks or search for materials on my own?",
+          a: "No — everything you need is gathered in one place. Liana prepares authentic Spanish materials, text breakdowns, and personal notes tailored to your level so you never have to jump between scattered websites and textbooks.",
         },
       ],
     },
@@ -280,18 +280,18 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     programs: {
       eyebrow: "Форматы обучения",
-      title: "Выбери формат в комфортном для тебя ритме",
-      lead: "Индивидуальное сопровождение, уютный разговорный клуб или системный курс — каждая программа построена на спокойном прогрессе, эстетике и живом языке.",
+      title: "Выбери формат, который подходит для тебя",
+      lead: "Индивидуальное сопровождение, уютные разговорные группы или системный курс — каждая программа построена на спокойном прогрессе и живом языке в контексте.",
       cards: {
         oneOnOne: {
           badge: "Самый популярный",
           title: "Индивидуальные занятия 1-на-1",
-          desc: "Персональная программа под твои задачи, работу, переезд или экзамен — с ясной системой, красивыми материалами и без спешки.",
+          desc: "Персональная программа под твои задачи, работу или переезд — с ясной системой, аутентичными материалами и без спешки.",
           meta: ["60 мин · Онлайн", "Уровни A1 – B2", "Гибкий график"],
           bullets: [
             "Глубокие разборы живых текстов, подкастов и разговорных ситуаций",
             "Спокойные и понятные объяснения сложной грамматики (subjuntivo, прошедшие времена)",
-            "Целенаправленная подготовка к экзаменам DELE B1 / B2",
+            "Разговорная практика для реальной жизни — от звонков и записи к врачу до работы и общения",
             "Личный конспект и банк живых выражений после каждого урока",
           ],
           cta: "Записаться на 1-на-1",
@@ -311,9 +311,9 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         course: {
           badge: "Системный подход",
-          title: "Курсы в контексте и DELE",
+          title: "Курсы в контексте",
           desc: "Структурированные программы, которые складывают разрозненные знания в единую, понятную систему для реального общения.",
-          meta: ["Уроки + живые Q&A", "B1–B2 и DELE", "Доступ навсегда"],
+          meta: ["Уроки + живые Q&A", "B1–B2", "Доступ навсегда"],
           bullets: [
             "«Живой испанский B1–B2»: прошедшие времена, возвратные глаголы и subjuntivo",
             "Практика перевода пассивного словаря в активную речь",
@@ -411,7 +411,7 @@ window.INSIDE_LANGUAGES_I18N = {
         programOptions: {
           "1-on-1": "Индивидуальные занятия 1-на-1",
           club: "Разговорный клуб B1–B2",
-          course: "Курсы в контексте и подготовка к DELE",
+          course: "Курсы в контексте (B1–B2)",
           unsure: "Пока не уверен(а) — помоги выбрать",
         },
         levelLabel: "Твой текущий уровень испанского",
@@ -419,10 +419,10 @@ window.INSIDE_LANGUAGES_I18N = {
           "A1-A2": "Начальный / Базовый (A1–A2)",
           B1: "Средний (B1)",
           B2: "Выше среднего (B2)",
-          "C1-DELE": "Продвинутый / Подготовка к DELE",
+          unsure: "Пока не знаю свой точный уровень",
         },
         goalLabel: "Какая у тебя главная цель в испанском?",
-        goalPlaceholder: "Например: говорить свободнее, разобраться с subjuntivo, сдать DELE B2...",
+        goalPlaceholder: "Например: свободно говорить в жизни, разобраться с subjuntivo, уверенно общаться на работе...",
         submit: "Записаться на встречу",
         successTitle: "Спасибо! Заявка отправлена.",
         successBody:
@@ -442,7 +442,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           q: "Обязательно ли уже иметь уровень B1–B2?",
-          a: "Совсем нет! Лиана специализируется на уровнях от A1 до B2. На индивидуальных занятиях 1-на-1 начинающие (A1–A2) с первых уроков выстраивают прочную и спокойную базу, а на B1–B2 к этому добавляются разговорный клуб, разборы живых текстов и подготовка к DELE.",
+          a: "Совсем нет! Лиана специализируется на уровнях от A1 до B2. На индивидуальных занятиях 1-на-1 начинающие (A1–A2) с первых уроков выстраивают прочную и спокойную базу, а на B1–B2 к этому добавляются разговорный клуб и курсы в контексте.",
         },
         {
           q: "Чем разговорный клуб отличается от обычных болталок?",
@@ -453,8 +453,8 @@ window.INSIDE_LANGUAGES_I18N = {
           a: "Это спокойное знакомство без навязчивых продаж и сложного тестирования. Ты расскажешь о своих целях и сложностях, а Лиана подскажет лучший формат и темп обучения.",
         },
         {
-          q: "Помогает ли Лиана готовиться к экзамену DELE?",
-          a: "Да! Как лингвист и обладатель международного сертификата DELE C1, Лиана готовит к DELE B1 и B2: от структуры аргументации и устойчивых связок («lo cierto es que») до уверенной устной части.",
+          q: "Нужно ли отдельно покупать учебники или искать дополнительные сайты?",
+          a: "Нет — всё нужное уже собрано в одном месте. Лиана подбирает аутентичные испанские материалы, разборы текстов и личные конспекты под твой уровень, чтобы не приходилось метаться по десяткам источников.",
         },
       ],
     },
@@ -511,18 +511,18 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     programs: {
       eyebrow: "Estudia con Liana",
-      title: "Elige el formato que encaja con tu ritmo",
-      lead: "Tanto si buscas clases individuales, un club de conversación cercano o un curso estructurado, cada programa prioriza la calma y el español auténtico.",
+      title: "Elige el formato que mejor encaja contigo",
+      lead: "Acompañamiento 1 a 1, grupos acogedores de conversación o un curso estructurado — cada programa se apoya en el progreso sereno y el español real en contexto.",
       cards: {
         oneOnOne: {
           badge: "Más popular",
           title: "Clases individuales 1 a 1",
-          desc: "Un plan totalmente adaptado a tus metas, tu trabajo o tu vida en España — sin ejercicios mecánicos ni prisas.",
+          desc: "Un plan totalmente adaptado a tus metas, tu trabajo o tu vida en España — con un sistema claro, materiales auténticos y sin prisas.",
           meta: ["60 min · Online", "Niveles A1 – B2", "Horario flexible"],
           bullets: [
             "Análisis profundos de textos reales, podcasts y habla cotidiana",
             "Explicaciones claras de gramática compleja (subjuntivo, pasados, pronombres)",
-            "Preparación específica para los exámenes DELE B1 / B2",
+            "Práctica oral para situaciones reales: llamadas, citas, trabajo y vida diaria",
             "Cuaderno personal con tus nuevas expresiones tras cada clase",
           ],
           cta: "Solicitar clases 1 a 1",
@@ -542,9 +542,9 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         course: {
           badge: "Sistema claro",
-          title: "Cursos en contexto y DELE",
+          title: "Cursos en contexto",
           desc: "Programas paso a paso para ordenar todo lo que ya sabes en un sistema sólido y listo para usar al hablar.",
-          meta: ["A tu ritmo + Q&A", "B1–B2 y DELE", "Acceso permanente"],
+          meta: ["A tu ritmo + Q&A", "B1–B2", "Acceso permanente"],
           bullets: [
             "Español real B1–B2: tiempos del pasado, verbos reflexivos y subjuntivo",
             "Ejercicios prácticos para pasar del vocabulario pasivo al activo",
@@ -642,7 +642,7 @@ window.INSIDE_LANGUAGES_I18N = {
         programOptions: {
           "1-on-1": "Clases individuales 1 a 1",
           club: "Club de conversación B1–B2",
-          course: "Cursos en contexto y DELE",
+          course: "Cursos en contexto (B1–B2)",
           unsure: "Aún no lo sé — ayúdame a elegir",
         },
         levelLabel: "Tu nivel actual de español",
@@ -650,10 +650,10 @@ window.INSIDE_LANGUAGES_I18N = {
           "A1-A2": "Principiante / Básico (A1–A2)",
           B1: "Intermedio (B1)",
           B2: "Intermedio alto (B2)",
-          "C1-DELE": "Avanzado / Preparación DELE",
+          unsure: "Aún no sé mi nivel exacto",
         },
         goalLabel: "¿Qué te gustaría lograr con tu español?",
-        goalPlaceholder: "Ej. Hablar con más naturalidad, dominar el subjuntivo, aprobar el DELE B2...",
+        goalPlaceholder: "Ej. Hablar con más naturalidad en España, dominar el subjuntivo, desenvolverme en el trabajo...",
         submit: "Solicitar charla gratuita",
         successTitle: "¡Gracias! Tu solicitud está lista.",
         successBody:
@@ -673,7 +673,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
         {
           q: "¿Necesito tener ya nivel B1–B2 para estudiar con Liana?",
-          a: "¡Para nada! Liana es especialista en los niveles A1 a B2. En las clases 1 a 1, los principiantes (A1–A2) construyen una base sólida y clara desde el primer día, y en B1–B2 se suman el club de conversación, los análisis de textos reales y la preparación DELE.",
+          a: "¡Para nada! Liana es especialista en los niveles A1 a B2. En las clases 1 a 1, los principiantes (A1–A2) construyen una base sólida y clara desde el primer día, y en B1–B2 se suman el club de conversación y los cursos en contexto.",
         },
         {
           q: "¿En qué se diferencia el Club de conversación de un intercambio normal?",
@@ -684,8 +684,8 @@ window.INSIDE_LANGUAGES_I18N = {
           a: "Es un encuentro cercano y sin exámenes estresantes. Hablamos de tus objetivos, evaluamos de forma natural tu nivel y elegimos el formato ideal para ti.",
         },
         {
-          q: "¿Liana prepara para el examen oficial DELE?",
-          a: "Sí. Como lingüista con certificado DELE C1, prepara DELE B1 y B2 trabajando conectores argumentativos («lo cierto es que»), expresión oral y estrategia real de examen.",
+          q: "¿Necesito comprar manuales aparte o buscar materiales por mi cuenta?",
+          a: "No: todo lo que necesitas está en un mismo lugar. Liana prepara materiales auténticos, análisis de textos reales y apuntes adaptados a tu nivel para que no pierdas tiempo saltando entre decenas de páginas.",
         },
       ],
     },
