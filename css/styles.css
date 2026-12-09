@@ -423,7 +423,7 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .hero {
   position: relative;
-  padding-block: clamp(3.2rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6.2rem);
+  padding-block: clamp(1.4rem, 2.8vw, 2.25rem) clamp(3.5rem, 6vw, 5rem);
   overflow: hidden;
 }
 
@@ -435,10 +435,10 @@ h1, h2, h3, h4 {
 }
 
 .hero__wave--tl {
-  top: -70px;
-  left: -90px;
-  width: 340px;
-  opacity: 0.92;
+  top: -105px;
+  left: -100px;
+  width: 310px;
+  opacity: 0.9;
 }
 
 .hero__wave--tr {
@@ -461,7 +461,7 @@ h1, h2, h3, h4 {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(2.2rem, 5vw, 4.2rem);
-  align-items: center;
+  align-items: start;
 }
 
 .hero__title {
@@ -528,6 +528,7 @@ h1, h2, h3, h4 {
 /* Hero Visual Column */
 .hero__visual {
   position: relative;
+  margin-top: 0.35rem;
 }
 
 .hero__frame {
