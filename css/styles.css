@@ -411,7 +411,8 @@ h1, h2, h3, h4 {
   color: var(--teal-dark);
 }
 
-.lang-switch__btn[aria-pressed="true"] {
+.lang-switch__btn[aria-pressed="true"],
+.lang-switch__btn[aria-current="page"] {
   background: var(--teal);
   color: #FFFFFF;
 }
@@ -808,6 +809,168 @@ h1, h2, h3, h4 {
   font-size: 1.05rem;
   color: #FFFFFF;
   margin-bottom: 0.3rem !important;
+}
+
+/* ==========================================================================
+   Free Interactive Practice Hub (Verb Trainer + 8-Step Video Lessons)
+   ========================================================================== */
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+.practice-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  border: 1px solid var(--teal-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.practice-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--teal);
+}
+
+.practice-card--accent {
+  background: linear-gradient(155deg, var(--teal-deep) 0%, #0E5558 100%);
+  color: #FAF5EE;
+  border-color: rgba(250, 245, 238, 0.14);
+}
+
+.practice-card--accent:hover {
+  border-color: var(--coral);
+}
+
+.practice-card__badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--coral-soft);
+  color: #B4482E;
+  width: fit-content;
+  margin-bottom: 0.9rem;
+}
+
+.practice-card--accent .practice-card__badge {
+  background: rgba(238, 124, 98, 0.22);
+  color: #FFD1C5;
+}
+
+.practice-card__title {
+  font-size: clamp(1.38rem, 2.2vw, 1.75rem);
+  color: var(--teal-dark);
+  margin-bottom: 0.6rem;
+}
+
+.practice-card--accent .practice-card__title {
+  color: #FFFFFF;
+}
+
+.practice-card__desc {
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.2rem;
+}
+
+.practice-card--accent .practice-card__desc {
+  color: rgba(250, 245, 238, 0.86);
+}
+
+.practice-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.practice-card--accent .meta-chip {
+  background: rgba(250, 245, 238, 0.12);
+  border-color: rgba(250, 245, 238, 0.2);
+  color: #FAF5EE;
+}
+
+.video-feature__actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Student Voices / Reviews (auto-shown when real reviews are added in js/config.js) */
+.reviews-section[hidden] {
+  display: none;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.3rem, 2.3vw, 1.75rem);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.review-card__text {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.review-card__meta {
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.review-card__name {
+  font-weight: 700;
+  color: var(--teal-dark);
+  font-size: 0.94rem;
+}
+
+.review-card__result {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.about-brand-card__img--portrait {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* ==========================================================================
@@ -1636,7 +1799,7 @@ h1, h2, h3, h4 {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .nav-links {
     position: absolute;
     top: 100%;
@@ -1672,13 +1835,20 @@ h1, h2, h3, h4 {
   .nav-cta-desktop {
     display: none;
   }
+}
 
+@media (max-width: 1024px) {
   .hero__grid,
   .context-lab,
+  .practice-grid,
   .youtube-layout,
   .about-grid,
   .booking-grid {
     grid-template-columns: 1fr;
+  }
+
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero__visual,
@@ -1703,7 +1873,8 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 720px) {
-  .programs-grid {
+  .programs-grid,
+  .reviews-grid {
     grid-template-columns: 1fr;
   }
 }

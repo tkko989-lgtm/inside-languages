@@ -12,8 +12,9 @@
   const I18N = window.INSIDE_LANGUAGES_I18N;
   const PHRASES = window.INSIDE_LANGUAGES_PHRASES;
 
+  const pageLang = (document.documentElement.dataset.pageLang || "").trim();
   const state = {
-    lang: localStorage.getItem("il_lang") || CONFIG.defaultLanguage || "en",
+    lang: pageLang || localStorage.getItem("il_lang") || CONFIG.defaultLanguage || "en",
     heroPhraseIdx: 0,
     activePhraseId: PHRASES[0].id,
   };
@@ -96,10 +97,18 @@
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", dict.meta.description);
 
-    // Update language toggle buttons
+    // Update language toggle buttons & route links
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
       const isCurrent = btn.getAttribute("data-lang-btn") === lang;
       btn.setAttribute("aria-pressed", String(isCurrent));
+    });
+    document.querySelectorAll("[data-lang-link]").forEach((link) => {
+      const isCurrent = link.getAttribute("data-lang-link") === lang;
+      if (isCurrent) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
 
     // Update plain text nodes
@@ -129,16 +138,74 @@
       }
     });
 
-    // Re-render dynamic lists (programs, pillars, shorts, creds, steps, faq)
+    // Re-render dynamic lists (practice, programs, pillars, shorts, creds, reviews, steps, faq)
+    renderPracticeChips(dict);
     renderProgramLists(dict);
     renderPillars(dict);
     renderYouTubeSection(dict);
     renderCredentials(dict);
+    renderTeacherPortrait();
+    renderReviews(dict);
     renderBookingSteps(dict);
     renderSelectOptions(dict);
     renderFaq(dict);
     renderHeroPhrase();
     renderBreakdown(state.activePhraseId);
+  }
+
+  function renderPracticeChips(dict) {
+    if (!dict.practice) return;
+    const trainerChips = document.getElementById("practice-trainer-chips");
+    if (trainerChips && dict.practice.trainer?.chips) {
+      trainerChips.innerHTML = dict.practice.trainer.chips
+        .map((c) => `<span class="meta-chip">${c}</span>`)
+        .join("");
+    }
+    const lessonChips = document.getElementById("practice-lesson-chips");
+    if (lessonChips && dict.practice.lesson?.chips) {
+      lessonChips.innerHTML = dict.practice.lesson.chips
+        .map((c) => `<span class="meta-chip">${c}</span>`)
+        .join("");
+    }
+  }
+
+  function renderTeacherPortrait() {
+    const portrait = CONFIG.teacherPortrait;
+    const img = document.getElementById("about-brand-img");
+    if (!img || !portrait || !portrait.enabled || !portrait.src) return;
+    img.src = portrait.src;
+    img.alt = (portrait.alt && portrait.alt[state.lang]) || "Liana — Inside Languages";
+    img.classList.add("about-brand-card__img--portrait");
+  }
+
+  function renderReviews(dict) {
+    const section = document.getElementById("reviews");
+    const grid = document.getElementById("reviews-grid");
+    const list = Array.isArray(CONFIG.reviews) ? CONFIG.reviews : [];
+    if (!section || !grid) return;
+    if (list.length === 0) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    grid.innerHTML = list
+      .map((item) => {
+        const text = typeof item.text === "string" ? item.text : item.text?.[state.lang] || item.text?.en || "";
+        const result =
+          typeof item.result === "string" ? item.result : item.result?.[state.lang] || item.result?.en || "";
+        return `
+      <article class="review-card">
+        <p class="review-card__text">“${text}”</p>
+        <div class="review-card__meta">
+          <div>
+            <span class="review-card__name">${item.name || ""}</span>
+            ${result ? `<span class="review-card__result">${result}</span>` : ""}
+          </div>
+          ${item.level ? `<span class="level-badge">${item.level}</span>` : ""}
+        </div>
+      </article>`;
+      })
+      .join("");
   }
 
   function renderProgramLists(dict) {
@@ -331,7 +398,7 @@
       const videoId = CONFIG.youtube.featuredVideoId;
       player.innerHTML = `<iframe
         src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
-        title="Inside Languages — Living Spanish B1-B2"
+        title="Inside Languages — Everyday Spanish B1-B2"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen></iframe>`;
     };
@@ -527,12 +594,22 @@
     initVideoPlayer();
     initBookingFlow();
 
-    // Language switcher events
+    // Language switcher events (buttons on single-URL pages + crawlable links on /, /ru/, /es/)
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.getAttribute("data-lang-btn");
         applyLanguage(nextLang);
         trackEvent("language_switch", { language: nextLang });
+      });
+    });
+
+    document.querySelectorAll("[data-lang-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const nextLang = link.getAttribute("data-lang-link");
+        if (nextLang) {
+          localStorage.setItem("il_lang", nextLang);
+          trackEvent("language_switch", { language: nextLang, mode: "route" });
+        }
       });
     });
 

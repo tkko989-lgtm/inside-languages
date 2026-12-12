@@ -1,8 +1,8 @@
 /**
  * Inside Languages — Easy Site Configuration
  * ------------------------------------------
- * Update Liana's contact details, social links, and booking settings here.
- * Every button and link on the website automatically uses these values.
+ * Update Liana's contact details, portrait photo, student reviews, and analytics here.
+ * Every page (/, /ru/, /es/, /trainer/, /lessons/...) automatically uses these values.
  */
 window.INSIDE_LANGUAGES_CONFIG = {
   brandName: "Inside Languages",
@@ -37,11 +37,11 @@ window.INSIDE_LANGUAGES_CONFIG = {
     ],
   },
 
-  // Placeholders — replace with Liana's real links whenever ready
+  // Contact & social links — replace Telegram and Instagram when Liana's final handles are ready
   socials: {
     telegram: {
       label: "Telegram",
-      handle: "@insidelanguages_placeholder",
+      handle: "@insidelanguages",
       url: "https://t.me/insidelanguages",
       isPlaceholder: true,
     },
@@ -55,15 +55,38 @@ window.INSIDE_LANGUAGES_CONFIG = {
       label: "Email",
       address: "hello@inside-languages.com",
       url: "mailto:hello@inside-languages.com",
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
   },
+
+  // Teacher Portrait Photo (Step 3 plug-and-play)
+  // Drop Liana's photo at /assets/liana-portrait.jpg and set enabled: true
+  teacherPortrait: {
+    enabled: false,
+    src: "/assets/liana-portrait.jpg",
+    alt: {
+      en: "Liana — Linguist and Spanish teacher at Inside Languages",
+      ru: "Лиана — лингвист и преподаватель испанского Inside Languages",
+      es: "Liana — Lingüista y profesora de español en Inside Languages",
+    },
+  },
+
+  // Real Student Reviews (Step 3 plug-and-play)
+  // Add 3–5 verified student quotes below and the Student Voices section appears automatically.
+  // Example entry:
+  // {
+  //   name: "Anna K.",
+  //   level: "A2 → B1",
+  //   result: { en: "Booked a doctor's appointment on her own", ru: "Сама записалась на приём (cita)", es: "Pidió cita médica sola" },
+  //   text: { en: "...", ru: "...", es: "..." }
+  // }
+  reviews: [],
 
   // Google Analytics 4 (GA4) — active with EU Consent Mode v2
   analytics: {
     gaMeasurementId: "G-CWRDSS1QDK",
   },
 
-  // Optional: paste a Formspree / Web3Forms endpoint here to receive booking forms directly by email
+  // Optional: external form endpoint (leave empty to use Cloudflare Worker /api/contact)
   formEndpoint: "",
 };

@@ -11,6 +11,7 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     nav: {
       method: "Method",
+      practice: "Practice",
       programs: "Programs",
       lessons: "Watch Liana",
       about: "About",
@@ -46,6 +47,30 @@ window.INSIDE_LANGUAGES_I18N = {
       inspectorLabel: "Liana's Linguist Breakdown",
       grammarTitle: "Grammar & Nuance",
       exampleTitle: "Use it in real speech",
+    },
+    practice: {
+      eyebrow: "Free Interactive Practice",
+      title: "Practice Spanish right here — no downloads",
+      lead: "Try Liana's method actively in your browser: train Spanish verbs from A1 to B2 or complete a full 8-step interactive video lesson.",
+      trainer: {
+        badge: "Interactive Trainer · A1–B2",
+        title: "Spanish Verb Trainer",
+        desc: "Switch between pure verb forms and real everyday sentences across A1–B2 — with instant checking, Spanish accent keys, and calm linguist explanations.",
+        chips: ["Verb Forms", "Real Context", "A1 · A2 · B1 · B2"],
+        cta: "Open Verb Trainer →",
+      },
+      lesson: {
+        badge: "Free 8-Step Video Lesson · B1–B2",
+        title: "Productivity & Rest: Full Lesson",
+        desc: "Built around Liana's 41-minute YouTube breakdown: watch, unpack 8 real expressions, practice vocabulary, listening, grammar, speaking & save your own phrase bank.",
+        chips: ["45–60 min", "8 Interactive Steps", "My Vocabulary"],
+        cta: "Start Interactive Lesson →",
+      },
+    },
+    reviews: {
+      eyebrow: "Student Voices",
+      title: "Real progress from real students",
+      lead: "Warm feedback from learners building calm, confident everyday Spanish with Liana.",
     },
     programs: {
       eyebrow: "Learn With Liana",
@@ -136,6 +161,7 @@ window.INSIDE_LANGUAGES_I18N = {
         "What «darle vueltas a algo» really means in speech",
       ],
       visitChannel: "Visit @InsideLanguages on YouTube",
+      openLesson: "Do the 8-step interactive lesson →",
     },
     about: {
       eyebrow: "Meet Your Teacher",
@@ -252,6 +278,7 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     nav: {
       method: "Методика",
+      practice: "Практика",
       programs: "Программы",
       lessons: "Видеоуроки",
       about: "О Лиане",
@@ -287,6 +314,30 @@ window.INSIDE_LANGUAGES_I18N = {
       inspectorLabel: "Разбор от лингвиста Лианы",
       grammarTitle: "Грамматика и нюанс",
       exampleTitle: "Пример в живой речи",
+    },
+    practice: {
+      eyebrow: "Бесплатная интерактивная практика",
+      title: "Тренируй испанский прямо на сайте — без скачивания",
+      lead: "Попробуй методику Лианы в действии прямо в браузере: тренажёр испанских глаголов A1–B2 и полноценный интерактивный видеоурок из 8 шагов.",
+      trainer: {
+        badge: "Тренажёр глаголов · A1–B2",
+        title: "Тренажёр испанских глаголов",
+        desc: "Выбирай режим — формы глаголов или те же глаголы в живом контексте на уровнях A1–B2. Мгновенная проверка, кнопки испанских букв и понятные объяснения нюансов.",
+        chips: ["Формы глаголов", "В контексте", "A1 · A2 · B1 · B2"],
+        cta: "Открыть тренажёр →",
+      },
+      lesson: {
+        badge: "Бесплатный урок · 8 шагов · B1–B2",
+        title: "Продуктивность и отдых: полный урок",
+        desc: "Полноценный урок к 41-минутному видео Лианы: 8 живых выражений, практика лексики, аудирования, грамматики, речи, онлайн-тетрадь и твой личный словарик.",
+        chips: ["45–60 мин", "8 шагов онлайн", "Мой словарик"],
+        cta: "Начать интерактивный урок →",
+      },
+    },
+    reviews: {
+      eyebrow: "Отзывы учеников",
+      title: "Живые истории и реальные результаты",
+      lead: "Что говорят ученики, которые учат испанский спокойно и системно вместе с Лианой.",
     },
     programs: {
       eyebrow: "Форматы обучения",
@@ -377,6 +428,7 @@ window.INSIDE_LANGUAGES_I18N = {
         "Что на самом деле значит «darle vueltas a algo»",
       ],
       visitChannel: "Перейти на канал @InsideLanguages",
+      openLesson: "Пройти интерактивный урок (8 шагов) →",
     },
     about: {
       eyebrow: "О преподавателе",
@@ -493,6 +545,7 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     nav: {
       method: "Método",
+      practice: "Práctica",
       programs: "Programas",
       lessons: "Ver a Liana",
       about: "Sobre mí",
@@ -528,6 +581,30 @@ window.INSIDE_LANGUAGES_I18N = {
       inspectorLabel: "Análisis lingüístico de Liana",
       grammarTitle: "Gramática y matiz",
       exampleTitle: "Úsalo en conversación real",
+    },
+    practice: {
+      eyebrow: "Práctica interactiva gratuita",
+      title: "Practica español aquí mismo, sin descargar nada",
+      lead: "Prueba el método de Liana directamente en tu navegador: entrena verbos españoles de A1 a B2 o completa una lección interactiva de 8 pasos.",
+      trainer: {
+        badge: "Entrenador · A1–B2",
+        title: "Entrenador de verbos en español",
+        desc: "Alterna entre formas verbales y frases reales en contexto de A1 a B2 — con corrección al instante, teclas con tildes y explicaciones claras de cada matiz.",
+        chips: ["Formas verbales", "En contexto", "A1 · A2 · B1 · B2"],
+        cta: "Abrir entrenador →",
+      },
+      lesson: {
+        badge: "Lección gratuita · 8 pasos · B1–B2",
+        title: "Productividad y descanso: lección completa",
+        desc: "Basada en la clase de 41 min de Liana en YouTube: 8 expresiones reales, práctica de vocabulario, escucha, gramática, habla, cuaderno online y tu vocabulario personal.",
+        chips: ["45–60 min", "8 pasos online", "Mi vocabulario"],
+        cta: "Empezar lección interactiva →",
+      },
+    },
+    reviews: {
+      eyebrow: "Voces de estudiantes",
+      title: "Resultados reales de alumnos reales",
+      lead: "Opiniones de personas que aprenden español real con calma y claridad junto a Liana.",
     },
     programs: {
       eyebrow: "Estudia con Liana",
@@ -578,7 +655,7 @@ window.INSIDE_LANGUAGES_I18N = {
     },
     pillars: {
       eyebrow: "Por qué Inside Languages",
-      title: "Estructura tranquila frente a la memorización",
+      title: "Estructura tranquila frente al caos",
       lead: "Liana combina la lingüística con la vida cotidiana en España para que entiendas no solo qué decir, sino por qué los nativos se expresan así.",
       items: [
         {
@@ -618,6 +695,7 @@ window.INSIDE_LANGUAGES_I18N = {
         "Qué significa realmente «darle vueltas a algo»",
       ],
       visitChannel: "Visitar @InsideLanguages en YouTube",
+      openLesson: "Hacer la lección interactiva (8 pasos) →",
     },
     about: {
       eyebrow: "Conoce a tu profesora",
@@ -784,9 +862,9 @@ window.INSIDE_LANGUAGES_PHRASES = [
       es: "Traer consecuencias negativas con el tiempo, acabar cobrándose un precio.",
     },
     grammar: {
-      en: "Literally «to hand over the bill». Very common in B2/C1 Spanish and DELE essays alongside «tarde o temprano» (sooner or later) and reflexive verbs like «sobrecargarse» (get overloaded).",
-      ru: "Дословно — «выставить счёт». Очень ценное выражение для уровня B2 и экзамена DELE, часто идёт в паре с «tarde o temprano» (рано или поздно).",
-      es: "Literalmente «entregar la cuenta». Muy habitual en nivel B2 y en ensayos del DELE junto a «tarde o temprano».",
+      en: "Literally «to hand over the bill». Very common in B2/C1 everyday speech and essays alongside «tarde o temprano» (sooner or later) and reflexive verbs like «sobrecargarse» (get overloaded).",
+      ru: "Дословно — «выставить счёт». Очень ценное выражение для уровня B2 и уверенной живой речи, часто идёт в паре с «tarde o temprano» (рано или поздно).",
+      es: "Literalmente «entregar la cuenta». Muy habitual en nivel B2 y en conversaciones naturales junto a «tarde o temprano».",
     },
     exampleEs: "Dormir poco acaba pasando factura.",
     exampleTrans: {

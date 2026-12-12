@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,8 +13,12 @@
   <meta name="business-profile-verification" content="g4gBrDGKx7u_Lr2hOQiFtZwluOm80K-Dk4w65L0I7Ko" />
   <meta name="theme-color" content="#12696C" />
   <link rel="canonical" href="https://inside-languages.com/" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preload" as="image" href="assets/hero-illustration.jpg" fetchpriority="high" />
+  <link rel="alternate" hreflang="en" href="https://inside-languages.com/" />
+  <link rel="alternate" hreflang="ru" href="https://inside-languages.com/ru/" />
+  <link rel="alternate" hreflang="es" href="https://inside-languages.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://inside-languages.com/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preload" as="image" href="/assets/hero-illustration.jpg" fetchpriority="high" />
 
   <!-- Open Graph / Social Share Preview (WhatsApp, Telegram, LinkedIn, Facebook) -->
   <meta property="og:type" content="website" />
@@ -126,7 +130,7 @@
         "name": "Everyday Spanish B1–B2: Text Breakdown on Productivity & Rest",
         "description": "41-minute Spanish text breakdown lesson by linguist Liana covering past tenses, reflexive verbs, subjuntivo, and idioms like dar vueltas en la cabeza, bajar el ritmo, and pasar factura.",
         "thumbnailUrl": "https://i.ytimg.com/vi/l_4Qw5Oyvog/maxresdefault.jpg",
-        "uploadDate": "2026-12-03",
+        "uploadDate": "2026-12-03T12:00:00+01:00",
         "duration": "PT41M45S",
         "embedUrl": "https://www.youtube-nocookie.com/embed/l_4Qw5Oyvog",
         "contentUrl": "https://www.youtube.com/watch?v=l_4Qw5Oyvog",
@@ -189,7 +193,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261212b" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261212d" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -218,6 +222,7 @@
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="nav-links">
           <li><a href="#method" data-i18n="nav.method">Method</a></li>
+          <li><a href="#practice" data-i18n="nav.practice">Practice</a></li>
           <li><a href="#programs" data-i18n="nav.programs">Programs</a></li>
           <li><a href="#youtube" data-i18n="nav.lessons">Watch Liana</a></li>
           <li><a href="#about" data-i18n="nav.about">About</a></li>
@@ -226,10 +231,10 @@
       </nav>
 
       <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
-          <button class="lang-switch__btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
-          <button class="lang-switch__btn" type="button" data-lang-btn="es" aria-pressed="false">ES</button>
+        <div class="lang-switch" role="navigation" aria-label="Language switcher">
+          <a class="lang-switch__btn" href="/" hreflang="en" data-lang-link="en" aria-current="page">EN</a>
+          <a class="lang-switch__btn" href="/ru/" hreflang="ru" data-lang-link="ru">RU</a>
+          <a class="lang-switch__btn" href="/es/" hreflang="es" data-lang-link="es">ES</a>
         </div>
 
         <a class="btn btn--coral btn--sm nav-cta-desktop" href="#book" data-i18n="nav.cta">Book Intro Call</a>
@@ -314,7 +319,7 @@
           <div class="hero__frame">
             <img
               class="hero__image"
-              src="assets/hero-illustration.jpg"
+              src="/assets/hero-illustration.jpg"
               alt="Sunlit Mediterranean café table with an open Spanish notebook and coffee"
               width="960"
               height="717"
@@ -424,9 +429,58 @@
     </section>
 
     <!-- ================================================================
+         Free Interactive Practice Hub (Verb Trainer + 8-Step Video Lesson)
+    ================================================================ -->
+    <section class="section" id="practice">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow" data-i18n="practice.eyebrow">Free Interactive Practice</span>
+          <h2 class="section-title" data-i18n="practice.title">Practice Spanish right here — no downloads</h2>
+          <p class="section-lead" data-i18n="practice.lead">
+            Try Liana's method actively in your browser: train Spanish verbs from A1 to B2 or complete a full 8-step interactive video lesson.
+          </p>
+        </div>
+
+        <div class="practice-grid reveal">
+          <article class="practice-card">
+            <div>
+              <span class="practice-card__badge" data-i18n="practice.trainer.badge">Interactive Trainer · A1–B2</span>
+              <h3 class="practice-card__title" data-i18n="practice.trainer.title">Spanish Verb Trainer</h3>
+              <p class="practice-card__desc" data-i18n="practice.trainer.desc">
+                Switch between pure verb forms and real everyday sentences across A1–B2 — with instant checking, Spanish accent keys, and calm linguist explanations.
+              </p>
+              <div class="practice-card__chips" id="practice-trainer-chips">
+                <span class="meta-chip">Verb Forms</span>
+                <span class="meta-chip">Real Context</span>
+                <span class="meta-chip">A1 · A2 · B1 · B2</span>
+              </div>
+            </div>
+            <a class="btn btn--primary" href="/trainer/" data-i18n="practice.trainer.cta">Open Verb Trainer →</a>
+          </article>
+
+          <article class="practice-card practice-card--accent">
+            <div>
+              <span class="practice-card__badge" data-i18n="practice.lesson.badge">Free 8-Step Video Lesson · B1–B2</span>
+              <h3 class="practice-card__title" data-i18n="practice.lesson.title">Productivity &amp; Rest: Full Lesson</h3>
+              <p class="practice-card__desc" data-i18n="practice.lesson.desc">
+                Built around Liana's 41-minute YouTube breakdown: watch, unpack 8 real expressions, practice vocabulary, listening, grammar, speaking &amp; save your own phrase bank.
+              </p>
+              <div class="practice-card__chips" id="practice-lesson-chips">
+                <span class="meta-chip">45–60 min</span>
+                <span class="meta-chip">8 Interactive Steps</span>
+                <span class="meta-chip">My Vocabulary</span>
+              </div>
+            </div>
+            <a class="btn btn--coral" href="/lessons/productividad-y-descanso/" data-i18n="practice.lesson.cta">Start Interactive Lesson →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
          Programs (1-on-1 Coaching, Speaking Club, Courses)
     ================================================================ -->
-    <section class="section" id="programs">
+    <section class="section section--alt" id="programs">
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow" data-i18n="programs.eyebrow">Learn With Liana</span>
@@ -522,7 +576,7 @@
     <!-- ================================================================
          4 Pillars of Inside Languages
     ================================================================ -->
-    <section class="section section--alt">
+    <section class="section">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow" data-i18n="pillars.eyebrow">Why Inside Languages</span>
@@ -560,7 +614,7 @@
     <!-- ================================================================
          Watch Liana Teach (Real YouTube Lesson & Shorts)
     ================================================================ -->
-    <section class="section" id="youtube">
+    <section class="section section--alt" id="youtube">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow eyebrow--coral" data-i18n="youtube.eyebrow">Watch Liana Teach</span>
@@ -611,6 +665,11 @@
                 <span class="tag-pill">Natural Idioms</span>
                 <span class="tag-pill">41:45 Full Lesson</span>
               </div>
+              <div class="video-feature__actions">
+                <a class="btn btn--outline btn--sm" href="/lessons/productividad-y-descanso/" data-i18n="youtube.openLesson">
+                  Do the 8-step interactive lesson →
+                </a>
+              </div>
             </div>
           </article>
 
@@ -660,13 +719,14 @@
     <!-- ================================================================
          About Liana
     ================================================================ -->
-    <section class="section section--alt" id="about">
+    <section class="section" id="about">
       <div class="container about-grid reveal">
         <div>
           <div class="about-brand-card">
             <img
               class="about-brand-card__img"
-              src="assets/brand-logo.jpg"
+              id="about-brand-img"
+              src="/assets/brand-logo.jpg"
               alt="Inside Languages community official brand artwork"
               width="1024"
               height="576"
@@ -721,6 +781,22 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Student Voices (auto-shown once real reviews are added in js/config.js)
+    ================================================================ -->
+    <section class="section section--alt reviews-section" id="reviews" hidden>
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow eyebrow--coral" data-i18n="reviews.eyebrow">Student Voices</span>
+          <h2 class="section-title" data-i18n="reviews.title">Real progress from real students</h2>
+          <p class="section-lead" data-i18n="reviews.lead">
+            Warm feedback from learners building calm, confident everyday Spanish with Liana.
+          </p>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
       </div>
     </section>
 
@@ -995,8 +1071,8 @@
     </div>
   </aside>
 
-  <script defer src="js/config.js?v=20261212c"></script>
-  <script defer src="js/translations.js?v=20261212c"></script>
-  <script defer src="js/app.js?v=20261212c"></script>
+  <script defer src="/js/config.js?v=20261212d"></script>
+  <script defer src="/js/translations.js?v=20261212d"></script>
+  <script defer src="/js/app.js?v=20261212d"></script>
 </body>
 </html>
