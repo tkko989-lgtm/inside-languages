@@ -482,6 +482,22 @@
       });
     }
 
+    // Ensure clicking the header/footer logo always returns cleanly to the very top
+    document.querySelectorAll('a.brand[href="#top"]').forEach((logoLink) => {
+      logoLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        if (window.location.hash) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        if (navLinks && menuBtn) {
+          navLinks.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
     // Scroll reveal
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
