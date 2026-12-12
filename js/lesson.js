@@ -1,0 +1,608 @@
+/**
+ * Inside Languages — 8-Step Interactive Video Lesson Engine
+ * Renders all 8 steps directly in the browser with saved progress, online notebook,
+ * 6 interactive Practica sub-tabs, speaking timer, live expression detector, and Mi vocabulario.
+ */
+(() => {
+  const DATA = window.IL_LESSON_DATA;
+  const PROGRESS_KEY = `il_lesson_progress_${DATA.lessonId}`;
+  const NOTES_KEY = `il_lesson_notes_${DATA.lessonId}`;
+
+  const state = {
+    lang: "en",
+    activeSubtab: "vocab",
+    completedSteps: new Set(),
+    notes: { warmup: "", writing: "" },
+    timerSeconds: 60,
+    timerId: null,
+  };
+
+  function loadLocalState() {
+    try {
+      const done = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]");
+      if (Array.isArray(done)) state.completedSteps = new Set(done);
+      const savedNotes = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}");
+      if (savedNotes && typeof savedNotes === "object") {
+        state.notes.warmup = savedNotes.warmup || "";
+        state.notes.writing = savedNotes.writing || "";
+      }
+    } catch (_) {}
+  }
+
+  function saveProgress() {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify([...state.completedSteps]));
+  }
+
+  function saveNotes() {
+    localStorage.setItem(NOTES_KEY, JSON.stringify(state.notes));
+  }
+
+  function ui() {
+    return DATA.ui[state.lang] || DATA.ui.en;
+  }
+
+  function stripAccents(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function initVideoPlayer() {
+    const player = document.getElementById("lesson-video-player");
+    if (!player || player.dataset.bound) return;
+    player.dataset.bound = "1";
+
+    const loadIframe = () => {
+      window.IL_SHELL?.trackEvent("youtube_lesson_play", {
+        video_id: DATA.videoId,
+        lesson_id: DATA.lessonId,
+      });
+      player.innerHTML = `<iframe
+        src="https://www.youtube-nocookie.com/embed/${DATA.videoId}?autoplay=1&rel=0"
+        title="Inside Languages — Productividad y descanso (B1–B2)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>`;
+    };
+
+    player.addEventListener("click", loadIframe, { once: true });
+    player.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        loadIframe();
+      }
+    });
+  }
+
+  function renderTextNodes() {
+    const t = ui();
+    document.querySelectorAll("[data-l-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-l-i18n");
+      if (typeof t[key] === "string") el.textContent = t[key];
+    });
+
+    const outcomesEl = document.getElementById("lesson-outcomes");
+    if (outcomesEl) {
+      outcomesEl.innerHTML = t.outcomes.map((o) => `<li>${o}</li>`).join("");
+    }
+  }
+
+  function renderVistaRapida() {
+    const t = ui();
+    const container = document.getElementById("vista-grid");
+    if (!container) return;
+    container.innerHTML = DATA.expressions
+      .map((expr) => {
+        const saved = window.IL_SHELL ? window.IL_SHELL.hasVocabItem(expr.id) : false;
+        return `
+        <div class="vista-item">
+          <div class="vista-item__left">
+            <span class="vista-item__num">${expr.num}</span>
+            <span class="vista-item__phrase">${expr.es}</span>
+          </div>
+          <button class="save-star-btn" type="button" data-save-expr="${expr.id}" aria-pressed="${String(saved)}">
+            ${saved ? "★" : "☆"}
+          </button>
+        </div>`;
+      })
+      .join("");
+
+    bindSaveExprButtons(container);
+  }
+
+  function bindSaveExprButtons(scope) {
+    scope.querySelectorAll("[data-save-expr]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-save-expr");
+        const expr = DATA.expressions.find((e) => e.id === id);
+        if (!expr || !window.IL_SHELL) return;
+        window.IL_SHELL.toggleVocabItem({
+          id: expr.id,
+          es: expr.es,
+          meaning: expr.meaning,
+        });
+        renderVistaRapida();
+        renderStep3Expressions();
+        renderStep6Workbook();
+        renderStep8Vocab();
+      });
+    });
+  }
+
+  function renderSidebar() {
+    const t = ui();
+    const list = document.getElementById("lesson-index-list");
+    const pctEl = document.getElementById("lesson-progress-text");
+    const barEl = document.getElementById("lesson-progress-fill");
+    const doneCount = state.completedSteps.size;
+    if (pctEl) pctEl.textContent = `${doneCount} / 8 ${t.progressLabel}`;
+    if (barEl) barEl.style.width = `${Math.round((doneCount / 8) * 100)}%`;
+
+    if (!list) return;
+    list.innerHTML = t.stepTitles
+      .map((s) => {
+        const done = state.completedSteps.has(s.num);
+        return `<li>
+          <a href="#step-${s.num}" class="${done ? "is-done" : ""}" data-index-step="${s.num}">
+            <span class="lesson-index__num">${done ? "✓" : s.num}</span>
+            <span>${s.title}</span>
+          </a>
+        </li>`;
+      })
+      .join("");
+
+    list.querySelectorAll("[data-index-step]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const num = link.getAttribute("data-index-step");
+        const details = document.getElementById(`step-${num}`);
+        if (details) details.open = true;
+      });
+    });
+  }
+
+  function renderStepHeaders() {
+    const t = ui();
+    t.stepTitles.forEach((s) => {
+      const card = document.getElementById(`step-${s.num}`);
+      if (!card) return;
+      const done = state.completedSteps.has(s.num);
+      card.classList.toggle("is-completed", done);
+      const badge = card.querySelector(".step-num-badge");
+      if (badge) badge.textContent = done ? "✓" : String(s.num);
+      const titleEl = card.querySelector(".step-card__title");
+      const subEl = card.querySelector(".step-card__sub");
+      const durEl = card.querySelector(".step-duration");
+      if (titleEl) titleEl.textContent = s.title;
+      if (subEl) subEl.textContent = s.sub;
+      if (durEl) durEl.textContent = s.dur;
+
+      const doneBtn = card.querySelector(`[data-toggle-done="${s.num}"]`);
+      if (doneBtn) {
+        doneBtn.setAttribute("aria-pressed", String(done));
+        doneBtn.textContent = done ? t.markedDone : t.markDone;
+      }
+    });
+  }
+
+  function renderStep1Warmup() {
+    const container = document.getElementById("step-1-content");
+    if (!container) return;
+    const t = ui();
+    const qs = DATA.warmupQuestions[state.lang] || DATA.warmupQuestions.en;
+    container.innerHTML = `
+      <p style="margin:0 0 0.85rem; color:var(--ink-muted); font-size:0.95rem;">${t.step1Intro}</p>
+      <ul class="outcomes-list" style="margin-bottom:1rem;">
+        ${qs.map((q) => `<li>${q}</li>`).join("")}
+      </ul>
+      <textarea class="note-textarea" id="warmup-notes" placeholder="${t.step1Placeholder}">${state.notes.warmup}</textarea>
+    `;
+    const ta = document.getElementById("warmup-notes");
+    if (ta) {
+      ta.addEventListener("input", () => {
+        state.notes.warmup = ta.value;
+        saveNotes();
+        renderStep6Workbook();
+      });
+    }
+  }
+
+  function renderStep2Video() {
+    const container = document.getElementById("step-2-content");
+    if (!container) return;
+    const t = ui();
+    container.innerHTML = `
+      <p style="margin:0 0 0.9rem; color:var(--ink-muted); font-size:0.95rem;">${t.step2Intro}</p>
+      <div style="display:flex; flex-direction:column; gap:0.65rem; margin-bottom:1rem;">
+        ${t.step2Checks
+          .map(
+            (item, i) => `
+          <label style="display:flex; align-items:flex-start; gap:0.6rem; background:var(--bg-cream); padding:0.75rem 0.95rem; border-radius:12px; cursor:pointer; font-size:0.93rem;">
+            <input type="checkbox" style="margin-top:4px; accent-color:var(--teal);" data-watch-chk="${i}" />
+            <span>${item}</span>
+          </label>`
+          )
+          .join("")}
+      </div>
+      <a class="btn btn--outline btn--sm" href="#lesson-video-player">${t.step2JumpBtn}</a>
+    `;
+  }
+
+  function renderStep3Expressions() {
+    const container = document.getElementById("step-3-content");
+    if (!container) return;
+    const t = ui();
+    container.innerHTML = `
+      <div class="expr-cards-grid">
+        ${DATA.expressions
+          .map((expr) => {
+            const saved = window.IL_SHELL ? window.IL_SHELL.hasVocabItem(expr.id) : false;
+            return `
+            <article class="expr-card">
+              <div>
+                <div class="expr-card__top">
+                  <span class="expr-card__es">${expr.num} · «${expr.es}»</span>
+                  <button class="save-star-btn" type="button" data-save-expr="${expr.id}" aria-pressed="${String(saved)}">
+                    ${saved ? t.savedWord : `★ ${t.saveWord}`}
+                  </button>
+                </div>
+                <p class="expr-card__meaning">${expr.meaning[state.lang] || expr.meaning.en}</p>
+              </div>
+              <p class="expr-card__example">“${expr.example}”</p>
+            </article>`;
+          })
+          .join("")}
+      </div>
+    `;
+    bindSaveExprButtons(container);
+  }
+
+  function renderQuizList(containerId, items, kind) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = `<div class="quiz-list">
+      ${items
+        .map((item, idx) => {
+          const qText = typeof item.q === "string" ? item.q : item.q[state.lang] || item.q.en;
+          const opts = Array.isArray(item.options) ? item.options : item.options[state.lang] || item.options.en;
+          return `
+          <div class="quiz-item" data-quiz-idx="${idx}">
+            <p class="quiz-item__q">${idx + 1}. ${qText}</p>
+            <div class="quiz-choices">
+              ${opts
+                .map(
+                  (opt, oIdx) => `
+                <button class="quiz-choice" type="button" data-q-kind="${kind}" data-q-idx="${idx}" data-o-idx="${oIdx}" data-o-val="${opt}">
+                  ${opt}
+                </button>`
+                )
+                .join("")}
+            </div>
+            <div class="quiz-note" id="${kind}-note-${idx}" hidden></div>
+          </div>`;
+        })
+        .join("")}
+    </div>`;
+
+    container.querySelectorAll(".quiz-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-q-idx"));
+        const oIdx = Number(btn.getAttribute("data-o-idx"));
+        const oVal = btn.getAttribute("data-o-val");
+        const item = items[idx];
+        const parent = btn.closest(".quiz-item");
+        const isCorrect =
+          typeof item.answerIdx === "number" ? oIdx === item.answerIdx : oVal === item.answer;
+
+        parent.querySelectorAll(".quiz-choice").forEach((b, bIdx) => {
+          b.classList.remove("is-correct", "is-wrong");
+          const bCorrect =
+            typeof item.answerIdx === "number"
+              ? bIdx === item.answerIdx
+              : b.getAttribute("data-o-val") === item.answer;
+          if (b === btn) {
+            b.classList.add(isCorrect ? "is-correct" : "is-wrong");
+          } else if (!isCorrect && bCorrect) {
+            b.classList.add("is-correct");
+          }
+        });
+
+        const noteEl = document.getElementById(`${kind}-note-${idx}`);
+        if (noteEl && item.note) {
+          noteEl.textContent = item.note[state.lang] || item.note.en;
+          noteEl.hidden = false;
+        }
+      });
+    });
+  }
+
+  function renderStep4Practica() {
+    const t = ui();
+    // Subtab labels
+    document.querySelectorAll("[data-subtab-btn]").forEach((btn) => {
+      const id = btn.getAttribute("data-subtab-btn");
+      if (t.subtabs[id]) btn.textContent = t.subtabs[id];
+      btn.setAttribute("aria-selected", String(id === state.activeSubtab));
+    });
+    document.querySelectorAll("[data-subtab-panel]").forEach((panel) => {
+      panel.hidden = panel.getAttribute("data-subtab-panel") !== state.activeSubtab;
+    });
+
+    renderQuizList("subtab-vocab-body", DATA.vocabQuiz, "vocab");
+    renderQuizList("subtab-comp-body", DATA.compQuiz, "comp");
+    renderQuizList("subtab-listen-body", DATA.listenQuiz, "listen");
+    renderQuizList("subtab-grammar-body", DATA.grammarQuiz, "grammar");
+
+    // 4.5 Habla (Speaking Prompts + 60s Timer)
+    const speakEl = document.getElementById("subtab-speak-body");
+    if (speakEl) {
+      const prompts = DATA.speakingPrompts[state.lang] || DATA.speakingPrompts.en;
+      speakEl.innerHTML = `
+        <p style="margin:0 0 0.85rem; color:var(--ink-muted); font-size:0.94rem;">${t.speakPromptIntro}</p>
+        <div class="timer-bar">
+          <span class="timer-display" id="speak-timer-display">01:00</span>
+          <button class="btn btn--primary btn--sm" type="button" id="speak-timer-start">${t.speakTimerStart}</button>
+          <button class="btn btn--outline btn--sm" type="button" id="speak-timer-reset">${t.speakTimerReset}</button>
+        </div>
+        <ul class="outcomes-list">
+          ${prompts.map((p) => `<li>${p}</li>`).join("")}
+        </ul>
+      `;
+
+      const display = document.getElementById("speak-timer-display");
+      const startBtn = document.getElementById("speak-timer-start");
+      const resetBtn = document.getElementById("speak-timer-reset");
+
+      const fmt = (sec) => `0${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+      if (display) display.textContent = fmt(state.timerSeconds);
+
+      if (startBtn) {
+        startBtn.addEventListener("click", () => {
+          if (state.timerId) {
+            clearInterval(state.timerId);
+            state.timerId = null;
+            startBtn.textContent = t.speakTimerStart;
+            return;
+          }
+          if (state.timerSeconds <= 0) state.timerSeconds = 60;
+          startBtn.textContent = t.speakTimerPause;
+          state.timerId = setInterval(() => {
+            state.timerSeconds -= 1;
+            if (display) display.textContent = fmt(Math.max(0, state.timerSeconds));
+            if (state.timerSeconds <= 0) {
+              clearInterval(state.timerId);
+              state.timerId = null;
+              startBtn.textContent = t.speakTimerStart;
+            }
+          }, 1000);
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (state.timerId) {
+            clearInterval(state.timerId);
+            state.timerId = null;
+          }
+          state.timerSeconds = 60;
+          if (display) display.textContent = fmt(60);
+          if (startBtn) startBtn.textContent = t.speakTimerStart;
+        });
+      }
+    }
+
+    // 4.6 Escribe (Live Expression Detector)
+    const writeEl = document.getElementById("subtab-write-body");
+    if (writeEl) {
+      writeEl.innerHTML = `
+        <p style="margin:0 0 0.65rem; color:var(--ink-muted); font-size:0.94rem;">${t.writeIntro}</p>
+        <div class="target-pills-row" id="write-target-pills"></div>
+        <textarea class="note-textarea" id="lesson-writing-area" placeholder="${t.writePlaceholder}">${state.notes.writing}</textarea>
+        <p style="margin:0.5rem 0 0; font-size:0.84rem; font-weight:700; color:var(--teal);" id="write-used-counter"></p>
+      `;
+
+      const ta = document.getElementById("lesson-writing-area");
+      const updateWritingBadges = () => {
+        const clean = stripAccents(ta ? ta.value : "");
+        const pillsEl = document.getElementById("write-target-pills");
+        const counterEl = document.getElementById("write-used-counter");
+        let used = 0;
+        if (pillsEl) {
+          pillsEl.innerHTML = DATA.expressions
+            .map((e) => {
+              const hit = e.detect.some((kw) => clean.includes(stripAccents(kw)));
+              if (hit) used += 1;
+              return `<span class="target-pill ${hit ? "is-used" : ""}">${hit ? "✓ " : ""}${e.es}</span>`;
+            })
+            .join("");
+        }
+        if (counterEl) counterEl.textContent = `${used} / ${DATA.expressions.length} ${t.writeUsedCount}`;
+      };
+
+      if (ta) {
+        ta.addEventListener("input", () => {
+          state.notes.writing = ta.value;
+          saveNotes();
+          updateWritingBadges();
+          renderStep6Workbook();
+        });
+      }
+      updateWritingBadges();
+    }
+  }
+
+  function renderStep5Scenarios() {
+    const container = document.getElementById("step-5-content");
+    if (!container) return;
+    const t = ui();
+    container.innerHTML = `<div class="quiz-list">
+      ${DATA.scenarios
+        .map(
+          (sc, idx) => `
+        <article class="quiz-item">
+          <p class="quiz-item__q">${sc.title[state.lang] || sc.title.en}</p>
+          <p style="margin:0 0 0.75rem; font-size:0.92rem; color:var(--ink-muted);">${sc.prompt[state.lang] || sc.prompt.en}</p>
+          <button class="btn btn--outline btn--sm" type="button" data-model-btn="${idx}">${t.showModel}</button>
+          <p class="expr-card__example" id="scenario-model-${idx}" hidden style="margin-top:0.75rem;">${sc.model}</p>
+        </article>`
+        )
+        .join("")}
+    </div>`;
+
+    container.querySelectorAll("[data-model-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = btn.getAttribute("data-model-btn");
+        const model = document.getElementById(`scenario-model-${idx}`);
+        if (!model) return;
+        model.hidden = !model.hidden;
+        btn.textContent = model.hidden ? t.showModel : t.hideModel;
+      });
+    });
+  }
+
+  function renderStep6Workbook() {
+    const container = document.getElementById("step-6-content");
+    if (!container) return;
+    const t = ui();
+    const vocab = window.IL_SHELL ? window.IL_SHELL.loadVocab() : [];
+    container.innerHTML = `
+      <p style="margin:0 0 1rem; color:var(--ink-muted); font-size:0.94rem;">${t.workbookIntro}</p>
+      <div class="quiz-list" style="margin-bottom:1.1rem;">
+        <div class="quiz-item">
+          <p class="quiz-item__q">1 · Antes de ver</p>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); white-space:pre-wrap;">${state.notes.warmup || "—"}</p>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-item__q">4.6 · Escribe</p>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); white-space:pre-wrap;">${state.notes.writing || "—"}</p>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-item__q">8 · Mi vocabulario (${vocab.length})</p>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">${
+            vocab.length ? vocab.map((v) => v.es).join(" · ") : "—"
+          }</p>
+        </div>
+      </div>
+      <button class="btn btn--primary btn--sm" type="button" id="btn-print-workbook">${t.printBtn}</button>
+    `;
+
+    const printBtn = document.getElementById("btn-print-workbook");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+  }
+
+  function renderStep7Recall() {
+    const introEl = document.getElementById("step-7-intro");
+    if (introEl) introEl.textContent = ui().recallIntro;
+    renderQuizList("step-7-quiz", DATA.recallQuiz, "recall");
+  }
+
+  function renderStep8Vocab() {
+    const container = document.getElementById("step-8-content");
+    if (!container || !window.IL_SHELL) return;
+    const t = ui();
+    const vocab = window.IL_SHELL.loadVocab();
+    if (vocab.length === 0) {
+      container.innerHTML = `<p style="margin:0; color:var(--ink-muted); font-size:0.94rem;">${t.vocabEmpty}</p>`;
+      return;
+    }
+
+    container.innerHTML = `
+      <ul class="vocab-mini-list" style="max-height:none; margin-bottom:1rem;">
+        ${vocab
+          .map(
+            (v) => `
+          <li class="vocab-mini-item">
+            <div>
+              <strong>${v.es}</strong>
+              <span>${v.meaning[state.lang] || v.meaning.en || ""}</span>
+            </div>
+            <button class="icon-remove-btn" type="button" data-remove-v="${v.id}" aria-label="Remove">×</button>
+          </li>`
+          )
+          .join("")}
+      </ul>
+      <button class="btn btn--outline btn--sm" type="button" id="btn-copy-vocab">${t.copyVocabBtn}</button>
+    `;
+
+    container.querySelectorAll("[data-remove-v]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-remove-v");
+        window.IL_SHELL.saveVocab(window.IL_SHELL.loadVocab().filter((x) => x.id !== id));
+        renderVistaRapida();
+        renderStep3Expressions();
+        renderStep6Workbook();
+        renderStep8Vocab();
+      });
+    });
+
+    const copyBtn = document.getElementById("btn-copy-vocab");
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.addEventListener("click", async () => {
+        const text = vocab.map((v) => `${v.es} — ${v.meaning[state.lang] || v.meaning.en || ""}`).join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = t.copiedNotice;
+          setTimeout(() => {
+            copyBtn.textContent = t.copyVocabBtn;
+          }, 1800);
+        } catch (_) {}
+      });
+    }
+  }
+
+  function renderAll() {
+    renderTextNodes();
+    renderVistaRapida();
+    renderSidebar();
+    renderStepHeaders();
+    renderStep1Warmup();
+    renderStep2Video();
+    renderStep3Expressions();
+    renderStep4Practica();
+    renderStep5Scenarios();
+    renderStep6Workbook();
+    renderStep7Recall();
+    renderStep8Vocab();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadLocalState();
+    initVideoPlayer();
+
+    if (window.IL_SHELL) {
+      state.lang = window.IL_SHELL.getLang();
+      window.IL_SHELL.onLangChange((nextLang) => {
+        state.lang = nextLang;
+        renderAll();
+      });
+    }
+
+    document.querySelectorAll("[data-subtab-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeSubtab = btn.getAttribute("data-subtab-btn");
+        renderStep4Practica();
+      });
+    });
+
+    document.querySelectorAll("[data-toggle-done]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stepNum = Number(btn.getAttribute("data-toggle-done"));
+        if (state.completedSteps.has(stepNum)) {
+          state.completedSteps.delete(stepNum);
+        } else {
+          state.completedSteps.add(stepNum);
+          window.IL_SHELL?.trackEvent("lesson_step_complete", {
+            lesson_id: DATA.lessonId,
+            step: stepNum,
+            language: state.lang,
+          });
+        }
+        saveProgress();
+        renderSidebar();
+        renderStepHeaders();
+      });
+    });
+
+    renderAll();
+  });
+})();
