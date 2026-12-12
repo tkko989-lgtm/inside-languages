@@ -189,7 +189,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261212b" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -257,12 +257,24 @@
          Hero Section
     ================================================================ -->
     <section class="hero">
-      <!-- Organic waves echoing Liana's brand banner -->
+      <!-- Organic brand shapes echoing Liana's visual identity -->
       <svg class="hero__wave hero__wave--tl" viewBox="0 0 360 220" fill="none" aria-hidden="true">
         <path d="M-20 180C20 80 110 90 190 50C250 20 310 -10 350 -40L-40 -40Z" fill="#12696C" />
       </svg>
-      <svg class="hero__wave hero__wave--tr" viewBox="0 0 260 240" fill="none" aria-hidden="true">
-        <path d="M40 -20C50 90 130 185 260 215L260 -20Z" fill="#EE7C62" />
+      <svg class="hero__wave hero__wave--tr" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroOrbMain" cx="34%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#F8C29B" />
+            <stop offset="46%" stop-color="#EE7C62" />
+            <stop offset="100%" stop-color="#D85F47" />
+          </radialGradient>
+          <radialGradient id="heroOrbHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#12696C" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#12696C" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="132" cy="186" r="118" fill="url(#heroOrbHalo)" />
+        <circle cx="174" cy="146" r="134" fill="url(#heroOrbMain)" />
       </svg>
 
       <div class="container hero__grid">
@@ -983,8 +995,8 @@
     </div>
   </aside>
 
-  <script defer src="js/config.js"></script>
-  <script defer src="js/translations.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/config.js?v=20261212b"></script>
+  <script defer src="js/translations.js?v=20261212b"></script>
+  <script defer src="js/app.js?v=20261212b"></script>
 </body>
 </html>
