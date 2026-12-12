@@ -21,6 +21,61 @@
   if (!I18N[state.lang]) state.lang = "en";
 
   /* ------------------------------------------------------------------
+     Analytics: Google Analytics 4 + EU Consent Mode v2
+  ------------------------------------------------------------------ */
+  function trackEvent(eventName, params = {}) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params);
+    }
+  }
+
+  function initAnalytics() {
+    const measurementId = (CONFIG.analytics?.gaMeasurementId || "").trim();
+    if (!measurementId) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+
+    const savedConsent = localStorage.getItem("il_analytics_consent");
+    const analyticsState = savedConsent === "granted" ? "granted" : "denied";
+
+    window.gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: analyticsState,
+      wait_for_update: 500,
+    });
+
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, { anonymize_ip: true });
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    document.head.appendChild(script);
+
+    const banner = document.getElementById("cookie-banner");
+    const acceptBtn = document.getElementById("cookie-accept");
+    const declineBtn = document.getElementById("cookie-decline");
+
+    const setConsent = (choice) => {
+      localStorage.setItem("il_analytics_consent", choice);
+      window.gtag("consent", "update", { analytics_storage: choice });
+      if (banner) banner.hidden = true;
+    };
+
+    if (banner && !savedConsent) {
+      banner.hidden = false;
+    }
+
+    if (acceptBtn) acceptBtn.addEventListener("click", () => setConsent("granted"));
+    if (declineBtn) declineBtn.addEventListener("click", () => setConsent("denied"));
+  }
+
+  /* ------------------------------------------------------------------
      Helper: Resolve dot-path in translation dictionary
   ------------------------------------------------------------------ */
   function getText(dict, path) {
@@ -272,6 +327,7 @@
     if (!player) return;
 
     const loadIframe = () => {
+      trackEvent("youtube_lesson_play", { video_id: CONFIG.youtube.featuredVideoId });
       const videoId = CONFIG.youtube.featuredVideoId;
       player.innerHTML = `<iframe
         src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
@@ -297,6 +353,7 @@
     document.querySelectorAll("[data-select-program]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const program = btn.getAttribute("data-select-program");
+        trackEvent("program_select", { program: program || "unknown", language: state.lang });
         const select = document.getElementById("booking-program");
         if (select && program) {
           select.value = program;
@@ -378,6 +435,11 @@
         if (bodyEl) bodyEl.textContent = dict.successBody;
         feedback.classList.add("is-visible");
         feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        trackEvent("booking_form_submit", {
+          program: String(formData.get("program") || ""),
+          level: String(formData.get("level") || ""),
+          language: state.lang,
+        });
         form.reset();
       } catch (_) {
         feedback.classList.add("is-visible", "is-error");
@@ -444,6 +506,7 @@
   ------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     hydrateConfigLinks();
+    initAnalytics();
     initChrome();
     initVideoPlayer();
     initBookingFlow();
@@ -451,7 +514,9 @@
     // Language switcher events
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        applyLanguage(btn.getAttribute("data-lang-btn"));
+        const nextLang = btn.getAttribute("data-lang-btn");
+        applyLanguage(nextLang);
+        trackEvent("language_switch", { language: nextLang });
       });
     });
 
@@ -467,17 +532,24 @@
     // Context Lab clickable Spanish phrases
     document.querySelectorAll("[data-phrase-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        renderBreakdown(btn.getAttribute("data-phrase-id"));
+        const id = btn.getAttribute("data-phrase-id");
+        renderBreakdown(id);
+        trackEvent("phrase_inspect", { phrase_id: id, language: state.lang });
       });
     });
 
-    // EU Legal document links (graceful notice until legal pages are attached)
+    // EU Legal document links (reopens cookie banner for Política de Cookies when GA4 is active)
     const legalNotice = document.getElementById("legal-notice");
     document.querySelectorAll("[data-legal-doc]").forEach((link) => {
       link.addEventListener("click", (e) => {
         e.preventDefault();
-        if (!legalNotice) return;
         const docName = link.getAttribute("data-legal-doc") || "";
+        const banner = document.getElementById("cookie-banner");
+        if (docName === "Política de Cookies" && CONFIG.analytics?.gaMeasurementId && banner) {
+          banner.hidden = false;
+          return;
+        }
+        if (!legalNotice) return;
         const soonText = I18N[state.lang]?.footer?.legalSoon || "coming soon.";
         legalNotice.textContent = `${docName} ${soonText}`;
       });

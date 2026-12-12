@@ -1518,6 +1518,56 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
+   EU Cookie Consent Banner (Google Consent Mode v2)
+   ========================================================================== */
+.cookie-banner {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem 1.25rem;
+  max-width: 680px;
+  margin-inline: auto;
+  z-index: 200;
+  background: var(--surface);
+  border: 1px solid var(--teal-border);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.3rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.25rem;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner__copy {
+  flex: 1 1 260px;
+}
+
+.cookie-banner__copy strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--teal-dark);
+  margin-bottom: 0.15rem;
+}
+
+.cookie-banner__copy p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+/* ==========================================================================
    Scroll Reveal Animation (respects reduced motion)
    ========================================================================== */
 .reveal {

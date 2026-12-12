@@ -236,6 +236,12 @@ window.INSIDE_LANGUAGES_I18N = {
       legalSoon: "document coming soon — contact hello@inside-languages.com for details.",
       editHint: "Social links & contact details are easily editable in js/config.js",
     },
+    cookies: {
+      title: "Privacy & analytics cookies",
+      text: "We use optional Google Analytics cookies to understand which lessons help visitors most. No advertising trackers.",
+      essential: "Essential only",
+      accept: "Accept analytics",
+    },
   },
 
   ru: {
@@ -471,6 +477,12 @@ window.INSIDE_LANGUAGES_I18N = {
       legalSoon: "— документ скоро будет опубликован. По вопросам: hello@inside-languages.com.",
       editHint: "Ссылки на Telegram, Instagram и email легко меняются в js/config.js",
     },
+    cookies: {
+      title: "Конфиденциальность и файлы cookie",
+      text: "Мы используем необязательные cookie Google Analytics, чтобы понимать, какие материалы полезнее всего. Без рекламных трекеров.",
+      essential: "Только необходимые",
+      accept: "Принять аналитику",
+    },
   },
 
   es: {
@@ -705,6 +717,12 @@ window.INSIDE_LANGUAGES_I18N = {
       euLabel: "Para residentes de la UE:",
       legalSoon: "— documento próximamente disponible. Consultas: hello@inside-languages.com.",
       editHint: "Puedes editar los enlaces de Telegram, Instagram y email en js/config.js",
+    },
+    cookies: {
+      title: "Privacidad y cookies de analítica",
+      text: "Usamos cookies opcionales de Google Analytics para saber qué lecciones ayudan más. Sin rastreadores publicitarios.",
+      essential: "Solo esenciales",
+      accept: "Aceptar analítica",
     },
   },
 };

@@ -14,6 +14,7 @@
   <meta name="theme-color" content="#12696C" />
   <link rel="canonical" href="https://inside-languages.com/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preload" as="image" href="assets/hero-illustration.jpg" fetchpriority="high" />
 
   <!-- Open Graph / Social Share Preview (WhatsApp, Telegram, LinkedIn, Facebook) -->
   <meta property="og:type" content="website" />
@@ -303,9 +304,10 @@
               class="hero__image"
               src="assets/hero-illustration.jpg"
               alt="Sunlit Mediterranean café table with an open Spanish notebook and coffee"
-              width="800"
-              height="600"
+              width="960"
+              height="717"
               fetchpriority="high"
+              decoding="async"
             />
           </div>
 
@@ -569,7 +571,10 @@
                 src="https://i.ytimg.com/vi/l_4Qw5Oyvog/maxresdefault.jpg"
                 onerror="this.src='https://i.ytimg.com/vi/l_4Qw5Oyvog/hqdefault.jpg'"
                 alt="Thumbnail of Liana's Everyday Spanish B1-B2 YouTube lesson"
+                width="1280"
+                height="720"
                 loading="lazy"
+                decoding="async"
               />
               <div class="video-player__overlay">
                 <span class="play-btn" aria-hidden="true">
@@ -651,7 +656,10 @@
               class="about-brand-card__img"
               src="assets/brand-logo.jpg"
               alt="Inside Languages community official brand artwork"
+              width="1024"
+              height="576"
               loading="lazy"
+              decoding="async"
             />
             <blockquote class="about-quote">
               <p data-i18n="about.quote">
@@ -950,8 +958,33 @@
     </div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/translations.js"></script>
-  <script src="js/app.js"></script>
+  <!-- EU Cookie Consent Banner (shown only when GA4 is active and consent has not been chosen yet) -->
+  <aside
+    class="cookie-banner"
+    id="cookie-banner"
+    role="dialog"
+    aria-live="polite"
+    aria-label="Cookie preferences"
+    hidden
+  >
+    <div class="cookie-banner__copy">
+      <strong data-i18n="cookies.title">Privacy &amp; analytics cookies</strong>
+      <p data-i18n="cookies.text">
+        We use optional Google Analytics cookies to understand which lessons help visitors most. No advertising trackers.
+      </p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button class="btn btn--outline btn--sm" type="button" id="cookie-decline" data-i18n="cookies.essential">
+        Essential only
+      </button>
+      <button class="btn btn--primary btn--sm" type="button" id="cookie-accept" data-i18n="cookies.accept">
+        Accept analytics
+      </button>
+    </div>
+  </aside>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>

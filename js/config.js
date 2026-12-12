@@ -59,6 +59,11 @@ window.INSIDE_LANGUAGES_CONFIG = {
     },
   },
 
+  // Google Analytics 4 (GA4) — paste your Measurement ID (e.g. "G-XXXXXXXXXX") to enable GA4 + EU Consent Mode v2
+  analytics: {
+    gaMeasurementId: "",
+  },
+
   // Optional: paste a Formspree / Web3Forms endpoint here to receive booking forms directly by email
   formEndpoint: "",
 };
