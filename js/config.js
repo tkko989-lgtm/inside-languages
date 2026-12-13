@@ -18,20 +18,56 @@ window.INSIDE_LANGUAGES_CONFIG = {
     channelUrl: "https://www.youtube.com/@InsideLanguages",
     handle: "@InsideLanguages",
     featuredVideoId: "l_4Qw5Oyvog",
+    videos: [
+      {
+        id: "Pxc5zT5t38k",
+        key: "driving",
+        url: "https://www.youtube.com/watch?v=Pxc5zT5t38k",
+        phraseSheetUrl: "https://drive.google.com/file/d/1nUmrRJ0acaKHKIqKCKGVNdzbzXpGfMuW/view?usp=sharing",
+      },
+      {
+        id: "l_4Qw5Oyvog",
+        key: "productivity",
+        url: "https://www.youtube.com/watch?v=l_4Qw5Oyvog",
+        lessonUrl: "/lessons/productividad-y-descanso/",
+      },
+    ],
     shorts: [
+      {
+        id: "3z5MbllyxPQ",
+        expression: "¡Frena! ¡Acelera!",
+        badgeKey: "newDriving",
+        url: "https://www.youtube.com/shorts/3z5MbllyxPQ",
+        isNew: true,
+      },
+      {
+        id: "vleFQgq9hLg",
+        expression: "Cambio de dirección vs. sentido",
+        badgeKey: "driving",
+        url: "https://www.youtube.com/shorts/vleFQgq9hLg",
+      },
+      {
+        id: "zPWmWq66ewQ",
+        expression: "Cuando puedas, gira a la derecha",
+        badgeKey: "drivingSubj",
+        url: "https://www.youtube.com/shorts/zPWmWq66ewQ",
+      },
       {
         id: "SVlwf4oaSRY",
         expression: "Bajar el ritmo",
+        badgeKey: "b1b2",
         url: "https://www.youtube.com/shorts/SVlwf4oaSRY",
       },
       {
         id: "elJh61AugtY",
         expression: "Tener algo claro",
+        badgeKey: "b1b2",
         url: "https://www.youtube.com/shorts/elJh61AugtY",
       },
       {
         id: "cEze8f-yybk",
         expression: "Darle vueltas a algo",
+        badgeKey: "b1b2",
         url: "https://www.youtube.com/shorts/cEze8f-yybk",
       },
     ],

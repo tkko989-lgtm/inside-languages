@@ -911,8 +911,7 @@ h1, h2, h3, h4 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 /* Student Voices / Reviews (auto-shown when real reviews are added in js/config.js) */
@@ -1146,7 +1145,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   YouTube Showcase (Featured Lesson + Shorts)
+   YouTube Showcase (2 Featured Lessons + 6 Shorts Grid)
    ========================================================================== */
 .youtube-layout {
   display: grid;
@@ -1155,12 +1154,42 @@ h1, h2, h3, h4 {
   align-items: start;
 }
 
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  align-items: stretch;
+  margin-bottom: 2.25rem;
+}
+
 .video-feature {
   background: var(--surface);
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.28rem 0.76rem;
+  border-radius: var(--radius-pill);
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  width: fit-content;
+  margin-bottom: 0.75rem;
+}
+
+.video-badge--new {
+  background: var(--coral);
+  color: #FFFFFF;
 }
 
 .video-player {
@@ -1217,6 +1246,10 @@ h1, h2, h3, h4 {
 
 .video-feature__body {
   padding: clamp(1.15rem, 2.4vw, 1.8rem);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .video-feature__title {
@@ -1246,7 +1279,22 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-pill);
 }
 
-/* Shorts Sidebar */
+/* Shorts Block */
+.shorts-block__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.shorts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .shorts-stack {
   display: flex;
   flex-direction: column;
@@ -1256,7 +1304,7 @@ h1, h2, h3, h4 {
 .shorts-stack__heading {
   font-size: 1.15rem;
   color: var(--teal-dark);
-  margin-bottom: 0.2rem;
+  margin: 0;
 }
 
 .short-card {
@@ -1269,6 +1317,11 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-md);
   padding: 1.15rem 1.3rem;
   transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.short-card--new {
+  border-color: var(--coral-border);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F7 100%);
 }
 
 .short-card:hover {
@@ -1847,7 +1900,8 @@ h1, h2, h3, h4 {
     grid-template-columns: 1fr;
   }
 
-  .reviews-grid {
+  .reviews-grid,
+  .shorts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1872,6 +1926,12 @@ h1, h2, h3, h4 {
   }
 }
 
+@media (max-width: 960px) {
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 720px) {
   .programs-grid,
   .reviews-grid {
@@ -1885,6 +1945,7 @@ h1, h2, h3, h4 {
   }
 
   .pillars-grid,
+  .shorts-grid,
   .form-grid,
   .credentials-grid {
     grid-template-columns: 1fr;

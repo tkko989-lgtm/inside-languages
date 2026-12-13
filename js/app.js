@@ -243,25 +243,33 @@
   }
 
   function renderYouTubeSection(dict) {
+    const drivingTagsEl = document.getElementById("video-tags-driving");
+    if (drivingTagsEl && Array.isArray(dict.youtube.drivingTags)) {
+      drivingTagsEl.innerHTML = dict.youtube.drivingTags.map((t) => `<span class="tag-pill">${t}</span>`).join("");
+    }
+
     const tagsEl = document.getElementById("video-tags");
-    if (tagsEl) {
+    if (tagsEl && Array.isArray(dict.youtube.tags)) {
       tagsEl.innerHTML = dict.youtube.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("");
     }
 
     const shortsEl = document.getElementById("shorts-list");
     if (shortsEl) {
+      const badges = dict.youtube.shortBadges || {};
       shortsEl.innerHTML = CONFIG.youtube.shorts
-        .map(
-          (short, idx) => `
-        <a class="short-card" href="${short.url}" target="_blank" rel="noopener noreferrer">
+        .map((short, idx) => {
+          const badge = badges[short.badgeKey] || "YouTube Short · B1–B2";
+          const cardCls = short.isNew ? "short-card short-card--new" : "short-card";
+          return `
+        <a class="${cardCls}" href="${short.url}" target="_blank" rel="noopener noreferrer">
           <div>
-            <span class="short-card__badge">YouTube Short · B1–B2</span>
+            <span class="short-card__badge">${badge}</span>
             <h4 class="short-card__title">«${short.expression}»</h4>
             <p class="short-card__sub">${dict.youtube.shortsSub[idx] || ""}</p>
           </div>
           <span class="short-card__arrow" aria-hidden="true">↗</span>
-        </a>`
-        )
+        </a>`;
+        })
         .join("");
     }
   }
@@ -387,28 +395,30 @@
   }
 
   /* ------------------------------------------------------------------
-     4. Click-to-Play YouTube Embed (Fast initial load, privacy-enhanced)
+     4. Click-to-Play YouTube Embeds (Fast initial load, privacy-enhanced)
   ------------------------------------------------------------------ */
   function initVideoPlayer() {
-    const player = document.getElementById("featured-video-player");
-    if (!player) return;
+    const players = document.querySelectorAll(".video-player[data-video-id]");
+    players.forEach((player) => {
+      const videoId = player.getAttribute("data-video-id") || CONFIG.youtube.featuredVideoId;
+      const videoTitle = player.getAttribute("data-video-title") || "Inside Languages — Everyday Spanish Lesson";
 
-    const loadIframe = () => {
-      trackEvent("youtube_lesson_play", { video_id: CONFIG.youtube.featuredVideoId });
-      const videoId = CONFIG.youtube.featuredVideoId;
-      player.innerHTML = `<iframe
-        src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
-        title="Inside Languages — Everyday Spanish B1-B2"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen></iframe>`;
-    };
+      const loadIframe = () => {
+        trackEvent("youtube_lesson_play", { video_id: videoId });
+        player.innerHTML = `<iframe
+          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
+          title="${videoTitle}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>`;
+      };
 
-    player.addEventListener("click", loadIframe, { once: true });
-    player.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        loadIframe();
-      }
+      player.addEventListener("click", loadIframe, { once: true });
+      player.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          loadIframe();
+        }
+      });
     });
   }
 
