@@ -73,7 +73,7 @@ window.INSIDE_LANGUAGES_CONFIG = {
     ],
   },
 
-  // Contact & social links — replace Telegram and Instagram when Liana's final handles are ready
+  // Contact & social links — Instagram & Email live; replace Telegram when Liana's handle is ready
   socials: {
     telegram: {
       label: "Telegram",
@@ -84,8 +84,8 @@ window.INSIDE_LANGUAGES_CONFIG = {
     instagram: {
       label: "Instagram",
       handle: "@insidelanguages",
-      url: "https://instagram.com/insidelanguages",
-      isPlaceholder: true,
+      url: "https://www.instagram.com/insidelanguages/",
+      isPlaceholder: false,
     },
     email: {
       label: "Email",
