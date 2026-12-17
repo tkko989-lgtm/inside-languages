@@ -197,8 +197,8 @@
   </script>
 
   <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
-  <link rel="stylesheet" href="/css/fonts.css?v=20261217c" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261217c" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261217d" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261217d" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -334,7 +334,7 @@
           </div>
 
           <!-- Interactive Living-Spanish Phrase Card -->
-          <div class="phrase-pill-card" aria-live="polite">
+          <div class="phrase-pill-card" id="hero-phrase-card">
             <div>
               <div class="phrase-pill-card__tag" data-i18n="hero.phraseTag">From Liana's YouTube Lesson</div>
               <div class="phrase-pill-card__es" id="hero-phrase-es">«dar vueltas en la cabeza»</div>
@@ -342,19 +342,33 @@
                 It stayed running through my mind / I couldn't stop thinking about it.
               </div>
             </div>
-            <button
-              class="phrase-pill-card__next"
-              id="hero-phrase-next"
-              type="button"
-              data-i18n-aria="hero.phraseNextLabel"
-              aria-label="Next expression"
-              title="Next expression"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </button>
+            <div class="phrase-pill-card__actions">
+              <button
+                class="phrase-pill-card__toggle"
+                id="hero-phrase-toggle"
+                type="button"
+                aria-label="Pause automatic expressions"
+                title="Pause automatic expressions"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+              </button>
+              <button
+                class="phrase-pill-card__next"
+                id="hero-phrase-next"
+                type="button"
+                data-i18n-aria="hero.phraseNextLabel"
+                aria-label="Next expression"
+                title="Next expression"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1181,8 +1195,8 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261217c"></script>
-  <script defer src="/js/translations.js?v=20261217c"></script>
-  <script defer src="/js/app.js?v=20261217c"></script>
+  <script defer src="/js/config.js?v=20261217d"></script>
+  <script defer src="/js/translations.js?v=20261217d"></script>
+  <script defer src="/js/app.js?v=20261217d"></script>
 </body>
 </html>

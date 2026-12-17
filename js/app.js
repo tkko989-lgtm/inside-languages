@@ -663,16 +663,43 @@
       });
     });
 
-    // Hero phrase cycler with calm editorial cross-transition
+    // Hero phrase auto-rotator + manual cycler with calm editorial cross-transition
+    const phraseCard = document.getElementById("hero-phrase-card") || document.querySelector(".phrase-pill-card");
     const nextBtn = document.getElementById("hero-phrase-next");
+    const toggleBtn = document.getElementById("hero-phrase-toggle");
     if (nextBtn) {
       let swapTimer = null;
-      nextBtn.addEventListener("click", () => {
+      let autoTimer = null;
+      let isHovering = false;
+      let isFocused = false;
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let userPaused = reducedMotionQuery.matches;
+
+      const PAUSE_SVG =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>';
+      const PLAY_SVG =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" /></svg>';
+
+      const toggleLabels = {
+        en: { pause: "Pause automatic expressions", play: "Resume automatic expressions" },
+        ru: { pause: "Приостановить смену выражений", play: "Возобновить смену выражений" },
+        es: { pause: "Pausar cambio automático", play: "Reanudar cambio automático" },
+      };
+
+      const syncToggleUi = () => {
+        if (!toggleBtn) return;
+        const labels = toggleLabels[state.lang] || toggleLabels.en;
+        const label = userPaused ? labels.play : labels.pause;
+        toggleBtn.setAttribute("aria-label", label);
+        toggleBtn.setAttribute("title", label);
+        toggleBtn.innerHTML = userPaused ? PLAY_SVG : PAUSE_SVG;
+      };
+
+      const advanceHeroPhrase = () => {
         state.heroPhraseIdx = (state.heroPhraseIdx + 1) % PHRASES.length;
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const esEl = document.getElementById("hero-phrase-es");
         const meanEl = document.getElementById("hero-phrase-meaning");
-        if (reduced || !esEl || !meanEl) {
+        if (reducedMotionQuery.matches || !esEl || !meanEl) {
           renderHeroPhrase();
           return;
         }
@@ -684,7 +711,55 @@
           esEl.classList.remove("is-swapping");
           meanEl.classList.remove("is-swapping");
         }, 160);
+      };
+
+      const startAutoRotate = () => {
+        if (autoTimer) clearInterval(autoTimer);
+        if (userPaused || reducedMotionQuery.matches) return;
+        autoTimer = setInterval(() => {
+          if (userPaused || isHovering || isFocused || document.hidden || reducedMotionQuery.matches) return;
+          advanceHeroPhrase();
+        }, 5500);
+      };
+
+      nextBtn.addEventListener("click", () => {
+        advanceHeroPhrase();
+        startAutoRotate();
       });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          userPaused = !userPaused;
+          syncToggleUi();
+          if (userPaused) {
+            if (autoTimer) clearInterval(autoTimer);
+          } else {
+            startAutoRotate();
+          }
+        });
+      }
+
+      if (phraseCard) {
+        phraseCard.addEventListener("mouseenter", () => {
+          isHovering = true;
+        });
+        phraseCard.addEventListener("mouseleave", () => {
+          isHovering = false;
+        });
+        phraseCard.addEventListener("focusin", () => {
+          isFocused = true;
+        });
+        phraseCard.addEventListener("focusout", (e) => {
+          if (!phraseCard.contains(e.relatedTarget)) isFocused = false;
+        });
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !userPaused) startAutoRotate();
+      });
+
+      syncToggleUi();
+      startAutoRotate();
     }
 
     // Context Lab clickable Spanish phrases
