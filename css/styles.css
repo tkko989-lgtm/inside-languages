@@ -2064,10 +2064,14 @@ h1, h2, h3, h4 {
 }
 
 .legal-shell {
+  position: relative;
+  overflow: clip;
   padding: clamp(2.4rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem);
 }
 
 .legal-card {
+  position: relative;
+  z-index: 1;
   max-width: 860px;
   margin: 0 auto;
   background: var(--surface);
