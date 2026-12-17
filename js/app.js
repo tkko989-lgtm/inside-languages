@@ -30,33 +30,51 @@
     }
   }
 
+  function expireGaCookies() {
+    const host = window.location.hostname;
+    const domains = [host, "." + host, ".inside-languages.com", ""];
+    document.cookie.split(";").forEach((c) => {
+      const name = c.split("=")[0].trim();
+      if (!name || (!name.startsWith("_ga") && !name.startsWith("_gid"))) return;
+      domains.forEach((d) => {
+        const dom = d ? `; domain=${d}` : "";
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dom}; SameSite=Lax`;
+      });
+    });
+  }
+
   function initAnalytics() {
     const measurementId = (CONFIG.analytics?.gaMeasurementId || "").trim();
     if (!measurementId) return;
 
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments);
+    let gtagLoaded = false;
+
+    const loadGtagScript = () => {
+      if (gtagLoaded) return;
+      gtagLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, { anonymize_ip: true });
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.appendChild(script);
     };
 
     const savedConsent = localStorage.getItem("il_analytics_consent");
-    const analyticsState = savedConsent === "granted" ? "granted" : "denied";
-
-    window.gtag("consent", "default", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: analyticsState,
-      wait_for_update: 500,
-    });
-
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId, { anonymize_ip: true });
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-    document.head.appendChild(script);
+    if (savedConsent === "granted") {
+      loadGtagScript();
+    }
 
     const banner = document.getElementById("cookie-banner");
     const acceptBtn = document.getElementById("cookie-accept");
@@ -64,8 +82,22 @@
 
     const setConsent = (choice) => {
       localStorage.setItem("il_analytics_consent", choice);
-      window.gtag("consent", "update", { analytics_storage: choice });
+      if (choice === "granted") {
+        loadGtagScript();
+        if (typeof window.gtag === "function") {
+          window.gtag("consent", "update", { analytics_storage: "granted" });
+        }
+      } else {
+        if (typeof window.gtag === "function") {
+          window.gtag("consent", "update", { analytics_storage: "denied" });
+        }
+        expireGaCookies();
+      }
       if (banner) banner.hidden = true;
+    };
+
+    window.IL_OPEN_COOKIE_SETTINGS = () => {
+      if (banner) banner.hidden = false;
     };
 
     if (banner && !savedConsent) {
@@ -74,6 +106,13 @@
 
     if (acceptBtn) acceptBtn.addEventListener("click", () => setConsent("granted"));
     if (declineBtn) declineBtn.addEventListener("click", () => setConsent("denied"));
+
+    document.querySelectorAll("[data-open-cookies]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (banner) banner.hidden = false;
+      });
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -490,6 +529,7 @@
             level: String(formData.get("level") || "").trim(),
             goal: String(formData.get("goal") || "").trim(),
             botField: String(formData.get("bot-field") || "").trim(),
+            privacyAccepted: Boolean(formData.get("privacyConsent")),
             lang: state.lang,
           };
           const res = await fetch("/api/contact", {
@@ -641,20 +681,10 @@
       });
     });
 
-    // EU Legal document links (reopens cookie banner for Política de Cookies when GA4 is active)
-    const legalNotice = document.getElementById("legal-notice");
-    document.querySelectorAll("[data-legal-doc]").forEach((link) => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        const docName = link.getAttribute("data-legal-doc") || "";
-        const banner = document.getElementById("cookie-banner");
-        if (docName === "Política de Cookies" && CONFIG.analytics?.gaMeasurementId && banner) {
-          banner.hidden = false;
-          return;
-        }
-        if (!legalNotice) return;
-        const soonText = I18N[state.lang]?.footer?.legalSoon || "coming soon.";
-        legalNotice.textContent = `${docName} ${soonText}`;
+    // Keep legal links in sync with the active language query parameter when switching languages
+    document.querySelectorAll("a.footer-legal__link[href^='/legal/'], a[data-legal-href]").forEach((a) => {
+      a.addEventListener("click", () => {
+        localStorage.setItem("il_lang", state.lang);
       });
     });
 

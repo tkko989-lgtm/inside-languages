@@ -231,15 +231,9 @@
   }
   </script>
 
-  <!-- Fonts with full Latin + Cyrillic + Spanish accent support -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap"
-    rel="stylesheet"
-  />
-
-  <link rel="stylesheet" href="/css/styles.css?v=20261213b" />
+  <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
+  <link rel="stylesheet" href="/css/fonts.css?v=20261217a" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261217a" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -827,6 +821,13 @@
                   placeholder="Например: свободно говорить в жизни, разобраться с subjuntivo, уверенно общаться на работе..."
                 ></textarea>
               </div>
+              <div class="form-field form-field--full">
+                <label class="form-consent" for="booking-consent">
+                  <input id="booking-consent" name="privacyConsent" type="checkbox" required />
+                  <span><span data-i18n="booking.form.consentPrefix">Я прочитал(а) и принимаю </span><a href="/legal/privacidad/" target="_blank" rel="noopener noreferrer" data-legal-href data-i18n="booking.form.consentLink">Политику конфиденциальности</a><span data-i18n="booking.form.consentSuffix">, чтобы Inside Languages ответил на мою заявку.</span></span>
+                </label>
+                <p class="form-gdpr-note" data-i18n="booking.form.gdprNotice">Оператор: Inside Languages (Нидерланды) · Цель: ответ на заявку о встрече · Основание: согласие и преддоговорной запрос · Права GDPR/AVG: hello@inside-languages.com.</p>
+              </div>
             </div>
 
             <button class="btn btn--coral form-submit" type="submit" data-i18n="booking.form.submit">Записаться на встречу</button>
@@ -894,18 +895,19 @@
         <span>YouTube @InsideLanguages · Instagram @insidelanguages</span>
       </div>
 
-      <div class="footer-legal" aria-label="EU legal information">
-        <span class="footer-legal__label" data-i18n="footer.euLabel">Для клиентов из ЕС (para residentes de la UE):</span>
+      <div class="footer-legal" aria-label="Legal and privacy information">
+        <span class="footer-legal__label" data-i18n="footer.euLabel">Правовая информация (Нидерланды / ЕС):</span>
         <nav class="footer-legal__links" aria-label="Legal documents">
-          <a href="#aviso-legal" class="footer-legal__link" data-legal-doc="Aviso Legal">Aviso Legal</a>
+          <a href="/legal/aviso-legal/" class="footer-legal__link" data-i18n="footer.legalNotice">Правовая информация</a>
           <span class="footer-legal__sep" aria-hidden="true">·</span>
-          <a href="#politica-de-privacidad" class="footer-legal__link" data-legal-doc="Política de Privacidad">Política de Privacidad</a>
+          <a href="/legal/privacidad/" class="footer-legal__link" data-i18n="footer.privacy">Конфиденциальность</a>
           <span class="footer-legal__sep" aria-hidden="true">·</span>
-          <a href="#politica-de-cookies" class="footer-legal__link" data-legal-doc="Política de Cookies">Política de Cookies</a>
+          <a href="/legal/cookies/" class="footer-legal__link" data-i18n="footer.cookies">Политика cookie</a>
           <span class="footer-legal__sep" aria-hidden="true">·</span>
-          <a href="#condiciones-generales" class="footer-legal__link" data-legal-doc="Condiciones Generales">Condiciones Generales</a>
+          <a href="/legal/condiciones/" class="footer-legal__link" data-i18n="footer.terms">Общие условия</a>
+          <span class="footer-legal__sep" aria-hidden="true">·</span>
+          <button type="button" class="footer-legal__link footer-legal__btn" data-open-cookies data-i18n="footer.cookieSettings">Настройки cookie</button>
         </nav>
-        <span class="footer-legal__notice" id="legal-notice" role="status" aria-live="polite"></span>
       </div>
     </div>
   </footer>
@@ -921,7 +923,7 @@
   >
     <div class="cookie-banner__copy">
       <strong data-i18n="cookies.title">Конфиденциальность и файлы cookie</strong>
-      <p data-i18n="cookies.text">Мы используем необязательные cookie Google Analytics, чтобы понимать, какие материалы полезнее всего. Без рекламных трекеров.</p>
+      <p data-i18n="cookies.text">Аналитика не загружается без твоего согласия. Необязательный Google Analytics помогает улучшать уроки (без рекламы).</p>
     </div>
     <div class="cookie-banner__actions">
       <button class="btn btn--outline btn--sm" type="button" id="cookie-decline" data-i18n="cookies.essential">Только необходимые</button>
@@ -929,8 +931,8 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261213b"></script>
-  <script defer src="/js/translations.js?v=20261213b"></script>
-  <script defer src="/js/app.js?v=20261213b"></script>
+  <script defer src="/js/config.js?v=20261217a"></script>
+  <script defer src="/js/translations.js?v=20261217a"></script>
+  <script defer src="/js/app.js?v=20261217a"></script>
 </body>
 </html>

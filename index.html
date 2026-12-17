@@ -196,15 +196,9 @@
   }
   </script>
 
-  <!-- Fonts with full Latin + Cyrillic + Spanish accent support -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap"
-    rel="stylesheet"
-  />
-
-  <link rel="stylesheet" href="/css/styles.css?v=20261213b" />
+  <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
+  <link rel="stylesheet" href="/css/fonts.css?v=20261217a" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261217a" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -1034,6 +1028,15 @@
                   placeholder="e.g. Speak naturally in everyday life in Spain, master subjuntivo, feel confident at work..."
                 ></textarea>
               </div>
+              <div class="form-field form-field--full">
+                <label class="form-consent" for="booking-consent">
+                  <input id="booking-consent" name="privacyConsent" type="checkbox" required />
+                  <span><span data-i18n="booking.form.consentPrefix">I have read and accept the </span><a href="/legal/privacidad/" target="_blank" rel="noopener noreferrer" data-legal-href data-i18n="booking.form.consentLink">Privacy Policy</a><span data-i18n="booking.form.consentSuffix"> so Inside Languages can respond to my request.</span></span>
+                </label>
+                <p class="form-gdpr-note" data-i18n="booking.form.gdprNotice">
+                  Controller: Inside Languages (The Netherlands) · Purpose: replying to your intro call request · Basis: consent &amp; pre-contractual steps · Exercise GDPR/AVG rights anytime at hello@inside-languages.com.
+                </p>
+              </div>
             </div>
 
             <button class="btn btn--coral form-submit" type="submit" data-i18n="booking.form.submit">
@@ -1136,18 +1139,19 @@
         <span>YouTube @InsideLanguages · Instagram @insidelanguages</span>
       </div>
 
-      <div class="footer-legal" aria-label="EU legal information">
-        <span class="footer-legal__label" data-i18n="footer.euLabel">For EU residents (para residentes de la UE):</span>
+      <div class="footer-legal" aria-label="Legal and privacy information">
+        <span class="footer-legal__label" data-i18n="footer.euLabel">Legal &amp; Privacy (Netherlands / EU):</span>
         <nav class="footer-legal__links" aria-label="Legal documents">
-          <a href="#aviso-legal" class="footer-legal__link" data-legal-doc="Aviso Legal">Aviso Legal</a>
+          <a href="/legal/aviso-legal/" class="footer-legal__link" data-i18n="footer.legalNotice">Legal Notice</a>
           <span class="footer-legal__sep" aria-hidden="true">·</span>
-          <a href="#politica-de-privacidad" class="footer-legal__link" data-legal-doc="Política de Privacidad">Política de Privacidad</a>
+          <a href="/legal/privacidad/" class="footer-legal__link" data-i18n="footer.privacy">Privacy Policy</a>
           <span class="footer-legal__sep" aria-hidden="true">·</span>
-          <a href="#politica-de-cookies" class="footer-legal__link" data-legal-doc="Política de Cookies">Política de Cookies</a>
+          <a href="/legal/cookies/" class="footer-legal__link" data-i18n="footer.cookies">Cookie Policy</a>
           <span class="footer-legal__sep" aria-hidden="true">·</span>
-          <a href="#condiciones-generales" class="footer-legal__link" data-legal-doc="Condiciones Generales">Condiciones Generales</a>
+          <a href="/legal/condiciones/" class="footer-legal__link" data-i18n="footer.terms">Terms &amp; Conditions</a>
+          <span class="footer-legal__sep" aria-hidden="true">·</span>
+          <button type="button" class="footer-legal__link footer-legal__btn" data-open-cookies data-i18n="footer.cookieSettings">Cookie Settings</button>
         </nav>
-        <span class="footer-legal__notice" id="legal-notice" role="status" aria-live="polite"></span>
       </div>
     </div>
   </footer>
@@ -1164,7 +1168,7 @@
     <div class="cookie-banner__copy">
       <strong data-i18n="cookies.title">Privacy &amp; analytics cookies</strong>
       <p data-i18n="cookies.text">
-        We use optional Google Analytics cookies to understand which lessons help visitors most. No advertising trackers.
+        No tracking scripts load unless you accept. Optional Google Analytics helps us improve lessons (no ad trackers).
       </p>
     </div>
     <div class="cookie-banner__actions">
@@ -1177,8 +1181,8 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261213b"></script>
-  <script defer src="/js/translations.js?v=20261213b"></script>
-  <script defer src="/js/app.js?v=20261213b"></script>
+  <script defer src="/js/config.js?v=20261217a"></script>
+  <script defer src="/js/translations.js?v=20261217a"></script>
+  <script defer src="/js/app.js?v=20261217a"></script>
 </body>
 </html>

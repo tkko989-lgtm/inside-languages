@@ -2,7 +2,7 @@ import { EmailMessage } from "cloudflare:email";
 
 const SENDER = "hello@inside-languages.com";
 const RECIPIENTS = ["tkko989@gmail.com", "lianacorazon515@gmail.com"];
-const MAINTENANCE_MODE = true;
+const MAINTENANCE_MODE = false;
 
 const OFFLINE_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -140,18 +140,22 @@ export default {
         const lang = cleanHeader(body?.lang || "en");
         const goal = String(body?.goal || "").trim().slice(0, 2000);
 
-        if (!name || !contact) {
-          return Response.json({ ok: false, error: "Name and contact are required." }, { status: 400 });
+        if (!name || !contact || body?.privacyAccepted !== true) {
+          return Response.json(
+            { ok: false, error: "Name, contact, and privacy consent are required." },
+            { status: 400 }
+          );
         }
 
         const textBody = [
           "New Intro Call Request — Inside Languages",
           "-----------------------------------------",
-          `Name:      ${name}`,
-          `Contact:   ${contact}`,
-          `Program:   ${program}`,
-          `Level:     ${level}`,
-          `Site Lang: ${lang}`,
+          `Name:            ${name}`,
+          `Contact:         ${contact}`,
+          `Program:         ${program}`,
+          `Level:           ${level}`,
+          `Site Lang:       ${lang}`,
+          `Privacy Consent: Accepted (GDPR/AVG)`,
           "",
           "Goal / Message:",
           goal || "(none provided)",

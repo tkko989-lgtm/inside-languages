@@ -95,6 +95,18 @@ window.INSIDE_LANGUAGES_CONFIG = {
     },
   },
 
+  // Legal & Company Details (Netherlands / EU — update once to hydrate all 4 legal pages in EN / RU / ES)
+  legal: {
+    companyName: "[Legal Company Name — Inside Languages]",
+    tradeName: "Inside Languages",
+    kvkNumber: "[KvK Number — Netherlands]",
+    btwNumber: "[BTW / VAT ID — or KOR exempt]",
+    address: "[Registered Business Address, Netherlands]",
+    country: "The Netherlands",
+    email: "hello@inside-languages.com",
+    lastUpdated: "2026-12-17",
+  },
+
   // Teacher Portrait Photo (Step 3 plug-and-play)
   // Drop Liana's photo at /assets/liana-portrait.jpg and set enabled: true
   teacherPortrait: {

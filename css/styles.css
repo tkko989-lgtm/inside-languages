@@ -2017,3 +2017,151 @@ h1, h2, h3, h4 {
     padding: 10px;
   }
 }
+
+
+/* ==========================================================================
+   GDPR / AVG Form Consent, Footer Cookie Button & Legal Document Pages
+   ========================================================================== */
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.form-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  margin-top: 0.15rem;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.form-consent a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-gdpr-note {
+  margin: 0.15rem 0 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-subtle);
+}
+
+.footer-legal__btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.legal-shell {
+  padding: clamp(2.4rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.legal-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 4vw, 3rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin: 0.75rem 0 1.6rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.legal-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+}
+
+.legal-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--teal-border);
+  background: var(--surface-tint);
+  color: var(--teal);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-nav-pill[aria-current="page"] {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-color: var(--teal);
+}
+
+.legal-body h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 2.2vw, 1.5rem);
+  color: var(--teal-dark);
+  margin: 1.8rem 0 0.65rem;
+}
+
+.legal-body p,
+.legal-body li {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink);
+  margin-bottom: 0.7rem;
+}
+
+.legal-body ul {
+  padding-left: 1.25rem;
+  margin: 0.4rem 0 1rem;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.9rem;
+}
+
+.legal-table th,
+.legal-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.legal-table th {
+  background: var(--surface-tint);
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+.legal-consent-box {
+  margin-top: 1.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}

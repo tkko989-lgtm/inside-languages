@@ -19,10 +19,14 @@
       cta: "Book Intro Call",
       tagline: "Everyday Spanish — in a warm space, with a clear system and real results.",
       rights: "© 2025–2026 Inside Languages. All rights reserved.",
-      euLabel: "For EU residents (para residentes de la UE):",
-      legalSoon: "document coming soon — contact hello@inside-languages.com for details.",
+      euLabel: "Legal & Privacy (Netherlands / EU):",
+      legalNotice: "Legal Notice",
+      privacy: "Privacy Policy",
+      cookies: "Cookie Policy",
+      terms: "Terms & Conditions",
+      cookieSettings: "Cookie Settings",
       cookiesTitle: "Privacy & analytics cookies",
-      cookiesText: "We use optional Google Analytics cookies to understand which lessons help visitors most. No advertising trackers.",
+      cookiesText: "No tracking scripts load unless you accept. Optional Google Analytics helps us improve lessons (no ad trackers).",
       cookiesEssential: "Essential only",
       cookiesAccept: "Accept analytics",
     },
@@ -34,10 +38,14 @@
       cta: "Записаться",
       tagline: "Живой испанский — в тёплой атмосфере, с ясной системой и настоящими результатами.",
       rights: "© 2025–2026 Inside Languages. Все права защищены.",
-      euLabel: "Для клиентов из ЕС (para residentes de la UE):",
-      legalSoon: "— документ скоро будет опубликован. По вопросам: hello@inside-languages.com.",
+      euLabel: "Правовая информация (Нидерланды / ЕС):",
+      legalNotice: "Правовая информация",
+      privacy: "Конфиденциальность",
+      cookies: "Политика cookie",
+      terms: "Общие условия",
+      cookieSettings: "Настройки cookie",
       cookiesTitle: "Конфиденциальность и файлы cookie",
-      cookiesText: "Мы используем необязательные cookie Google Analytics, чтобы понимать, какие материалы полезнее всего. Без рекламных трекеров.",
+      cookiesText: "Аналитика не загружается без твоего согласия. Необязательный Google Analytics помогает улучшать уроки (без рекламы).",
       cookiesEssential: "Только необходимые",
       cookiesAccept: "Принять аналитику",
     },
@@ -49,10 +57,14 @@
       cta: "Reservar cita",
       tagline: "Español real — en un ambiente cercano, con un sistema claro y resultados reales.",
       rights: "© 2025–2026 Inside Languages. Todos los derechos reservados.",
-      euLabel: "Para residentes de la UE:",
-      legalSoon: "— documento próximamente disponible. Consultas: hello@inside-languages.com.",
+      euLabel: "Información legal (Países Bajos / UE):",
+      legalNotice: "Aviso Legal",
+      privacy: "Política de Privacidad",
+      cookies: "Política de Cookies",
+      terms: "Condiciones Generales",
+      cookieSettings: "Configurar cookies",
       cookiesTitle: "Privacidad y cookies de analítica",
-      cookiesText: "Usamos cookies opcionales de Google Analytics para saber qué lecciones ayudan más. Sin rastreadores publicitarios.",
+      cookiesText: "No cargamos analítica sin tu consentimiento. Google Analytics es opcional y ayuda a mejorar las lecciones (sin publicidad).",
       cookiesEssential: "Solo esenciales",
       cookiesAccept: "Aceptar analítica",
     },
@@ -76,32 +88,51 @@
     }
   }
 
+  function expireGaCookies() {
+    const host = window.location.hostname;
+    const domains = [host, "." + host, ".inside-languages.com", ""];
+    document.cookie.split(";").forEach((c) => {
+      const name = c.split("=")[0].trim();
+      if (!name || (!name.startsWith("_ga") && !name.startsWith("_gid"))) return;
+      domains.forEach((d) => {
+        const dom = d ? `; domain=${d}` : "";
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dom}; SameSite=Lax`;
+      });
+    });
+  }
+
   function initAnalytics() {
     const measurementId = (CONFIG.analytics?.gaMeasurementId || "").trim();
     if (!measurementId) return;
 
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments);
+    let gtagLoaded = false;
+
+    const loadGtagScript = () => {
+      if (gtagLoaded) return;
+      gtagLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, { anonymize_ip: true });
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.appendChild(script);
     };
 
     const savedConsent = localStorage.getItem("il_analytics_consent");
-    const analyticsState = savedConsent === "granted" ? "granted" : "denied";
-
-    window.gtag("consent", "default", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: analyticsState,
-      wait_for_update: 500,
-    });
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId, { anonymize_ip: true });
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-    document.head.appendChild(script);
+    if (savedConsent === "granted") {
+      loadGtagScript();
+    }
 
     const banner = document.getElementById("cookie-banner");
     const acceptBtn = document.getElementById("cookie-accept");
@@ -109,13 +140,35 @@
 
     const setConsent = (choice) => {
       localStorage.setItem("il_analytics_consent", choice);
-      window.gtag("consent", "update", { analytics_storage: choice });
+      if (choice === "granted") {
+        loadGtagScript();
+        if (typeof window.gtag === "function") {
+          window.gtag("consent", "update", { analytics_storage: "granted" });
+        }
+      } else {
+        if (typeof window.gtag === "function") {
+          window.gtag("consent", "update", { analytics_storage: "denied" });
+        }
+        expireGaCookies();
+      }
       if (banner) banner.hidden = true;
+      window.dispatchEvent(new CustomEvent("il-consent-changed", { detail: { choice } }));
+    };
+
+    window.IL_OPEN_COOKIE_SETTINGS = () => {
+      if (banner) banner.hidden = false;
     };
 
     if (banner && !savedConsent) banner.hidden = false;
     if (acceptBtn) acceptBtn.addEventListener("click", () => setConsent("granted"));
     if (declineBtn) declineBtn.addEventListener("click", () => setConsent("denied"));
+
+    document.querySelectorAll("[data-open-cookies]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (banner) banner.hidden = false;
+      });
+    });
   }
 
   function applyShellLanguage(lang) {
@@ -199,22 +252,6 @@
         });
       });
     }
-
-    const legalNotice = document.getElementById("legal-notice");
-    document.querySelectorAll("[data-legal-doc]").forEach((link) => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        const docName = link.getAttribute("data-legal-doc") || "";
-        const banner = document.getElementById("cookie-banner");
-        if (docName === "Política de Cookies" && CONFIG.analytics?.gaMeasurementId && banner) {
-          banner.hidden = false;
-          return;
-        }
-        if (legalNotice) {
-          legalNotice.textContent = `${docName} ${SHELL_TEXT[currentLang].legalSoon}`;
-        }
-      });
-    });
 
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {

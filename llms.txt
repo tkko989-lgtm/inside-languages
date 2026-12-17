@@ -47,3 +47,9 @@
 - **Email:** hello@inside-languages.com
 - **YouTube:** https://www.youtube.com/@InsideLanguages
 - **Instagram:** https://www.instagram.com/insidelanguages/
+
+## Legal & Privacy (Netherlands / EU)
+- **Legal Notice (Bedrijfsgegevens / Aviso Legal):** https://inside-languages.com/legal/aviso-legal/
+- **Privacy Policy (EU GDPR / Dutch AVG):** https://inside-languages.com/legal/privacidad/
+- **Cookie Policy (Strict Opt-In / Dutch Art. 11.7a Tw):** https://inside-languages.com/legal/cookies/
+- **General Terms & Conditions (Netherlands & EU):** https://inside-languages.com/legal/condiciones/
