@@ -461,8 +461,33 @@ h1, h2, h3, h4 {
   height: auto;
   opacity: 0.92;
   transform-origin: center;
-  will-change: transform;
-  animation: heroOrbFloat 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__wave--tl {
+    transform-origin: center;
+    animation: heroWaveDriftTL 18s ease-in-out infinite;
+  }
+
+  .hero__wave--tr {
+    will-change: transform;
+    animation: heroOrbFloat 14s ease-in-out infinite;
+  }
+
+  .hero__wave--br {
+    transform-origin: center;
+    animation: heroWaveDriftBR 20s ease-in-out infinite;
+  }
+}
+
+@keyframes heroWaveDriftTL {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, 14px, 0) scale(1.035);
+  }
 }
 
 @keyframes heroOrbFloat {
@@ -475,6 +500,16 @@ h1, h2, h3, h4 {
   }
   66% {
     transform: translate3d(-8px, 28px, 0) scale(0.97) rotate(-6deg);
+  }
+}
+
+@keyframes heroWaveDriftBR {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, -12px, 0) scale(1.04);
   }
 }
 
@@ -1816,36 +1851,155 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   Scroll Reveal Animation (respects reduced motion)
+   Calm Editorial Motion, Scroll Reveals, Floating Phrase Card & Button Sheen
+   (Opt-in via prefers-reduced-motion: no-preference; compositor-only)
    ========================================================================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Gentle first-load rise on supporting Hero elements (Hero title & LCP image stay opacity: 1) */
+  .hero__lead--result,
+  .hero__cta,
+  .hero__trust {
+    animation: heroSoftRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero__lead--result { animation-delay: 60ms; }
+  .hero__cta { animation-delay: 130ms; }
+  .hero__trust { animation-delay: 200ms; }
+
+  @keyframes heroSoftRise {
+    from {
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* Calm levitating Spanish expression card (pauses smoothly on hover/focus) */
+  .phrase-pill-card {
+    animation: phraseCardFloat 7.5s ease-in-out infinite;
+    transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+  }
+
+  .phrase-pill-card:hover,
+  .phrase-pill-card:focus-within {
+    animation-play-state: paused;
+    box-shadow: 0 18px 40px rgba(18, 105, 108, 0.14);
+  }
+
+  @keyframes phraseCardFloat {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+
+  .phrase-pill-card__es,
+  .phrase-pill-card__meaning {
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  .phrase-pill-card__es.is-swapping,
+  .phrase-pill-card__meaning.is-swapping {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+
+  .phrase-pill-card__next {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .phrase-pill-card__next:hover {
+    transform: rotate(18deg) scale(1.06);
+  }
+
+  /* Soft editorial button sheen (compositor-only transform) */
+  .btn--coral,
+  .btn--primary {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn--coral::after,
+  .btn--primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+    transform: translate3d(-130%, 0, 0);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn--coral:hover::after,
+  .btn--primary:hover::after {
+    transform: translate3d(130%, 0, 0);
+  }
+
+  /* Silky editorial card lifts */
+  .program-card,
+  .pillar-card,
+  .practice-card,
+  .short-card,
+  .video-card,
+  .credential-box {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  }
+
+  .program-card:hover,
+  .pillar-card:hover,
+  .practice-card:hover,
+  .short-card:hover,
+  .video-card:hover,
+  .credential-box:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  /* Subtle staggered entrance for cards inside revealed grids */
+  .programs-grid > *,
+  .pillars-grid > *,
+  .videos-grid > *,
+  .shorts-grid > * {
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal:not(.is-visible) .program-card,
+  .reveal:not(.is-visible) .pillar-card,
+  .reveal:not(.is-visible) .video-card,
+  .reveal:not(.is-visible) .short-card {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+
+  .reveal.is-visible .program-card:nth-child(2),
+  .reveal.is-visible .pillar-card:nth-child(2),
+  .reveal.is-visible .video-card:nth-child(2),
+  .reveal.is-visible .short-card:nth-child(2) { transition-delay: 70ms; }
+  .reveal.is-visible .program-card:nth-child(3),
+  .reveal.is-visible .pillar-card:nth-child(3),
+  .reveal.is-visible .short-card:nth-child(3) { transition-delay: 140ms; }
+  .reveal.is-visible .pillar-card:nth-child(4),
+  .reveal.is-visible .short-card:nth-child(4) { transition-delay: 210ms; }
+  .reveal.is-visible .short-card:nth-child(5) { transition-delay: 260ms; }
+  .reveal.is-visible .short-card:nth-child(6) { transition-delay: 310ms; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .hero__wave--tr {
-    animation: none;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .btn,
-  .program-card,
-  .pillar-card,
-  .short-card {
-    transition: none;
   }
 }
 

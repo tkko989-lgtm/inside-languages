@@ -663,12 +663,27 @@
       });
     });
 
-    // Hero phrase cycler
+    // Hero phrase cycler with calm editorial cross-transition
     const nextBtn = document.getElementById("hero-phrase-next");
     if (nextBtn) {
+      let swapTimer = null;
       nextBtn.addEventListener("click", () => {
         state.heroPhraseIdx = (state.heroPhraseIdx + 1) % PHRASES.length;
-        renderHeroPhrase();
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const esEl = document.getElementById("hero-phrase-es");
+        const meanEl = document.getElementById("hero-phrase-meaning");
+        if (reduced || !esEl || !meanEl) {
+          renderHeroPhrase();
+          return;
+        }
+        if (swapTimer) clearTimeout(swapTimer);
+        esEl.classList.add("is-swapping");
+        meanEl.classList.add("is-swapping");
+        swapTimer = setTimeout(() => {
+          renderHeroPhrase();
+          esEl.classList.remove("is-swapping");
+          meanEl.classList.remove("is-swapping");
+        }, 160);
       });
     }
 
