@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Stripe Checkout Preview (Sandbox Test) — Inside Languages</title>
+  <title>Inside Languages — Plans &amp; Checkout (Sandbox Preview)</title>
   <meta name="theme-color" content="#12696C" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/css/fonts.css?v=20261220a" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261220a" />
-  <link rel="stylesheet" href="/css/practice.css?v=20261220a" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261220b" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261220b" />
+  <link rel="stylesheet" href="/css/practice.css?v=20261220b" />
 </head>
 <body id="top">
   <header class="site-header" id="site-header">
@@ -62,7 +62,7 @@
     </div>
   </header>
 
-  <main class="legal-shell">
+  <main class="legal-shell checkout-shell">
     <svg class="hero__wave hero__wave--tr" viewBox="0 0 320 320" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="heroOrbMain" cx="34%" cy="30%" r="72%">
@@ -79,31 +79,125 @@
       <circle cx="240" cy="70" r="190" fill="url(#heroOrbMain)" />
     </svg>
 
-    <div class="container">
-      <section class="legal-card checkout-card">
+    <div class="container checkout-page">
+      <!-- Centered Editorial Header -->
+      <header class="checkout-hero">
         <span class="eyebrow eyebrow--coral" id="checkout-eyebrow">Stripe Sandbox · Test Mode</span>
-        <h1 id="checkout-title" style="font-family: var(--font-display); font-size: clamp(1.75rem, 3.2vw, 2.4rem); color: var(--teal-dark); margin: 0 0 0.55rem;">Test checkout for all 6 options</h1>
-        <p id="checkout-lead" style="margin: 0; font-size: 1rem; color: var(--ink-muted); line-height: 1.6;">These links connect directly to your Stripe Sandbox (test mode). No real money is charged.</p>
+        <h1 class="checkout-hero__title" id="checkout-title">Choose your way to learn Spanish</h1>
+        <p class="checkout-hero__lead" id="checkout-lead">Pick any plan below — we'll ask for your details and Terms acceptance in a quick step right before Stripe opens. No real money is charged in Sandbox mode.</p>
 
-        <div class="sandbox-banner" id="sandbox-banner" role="note">
-          <strong id="sandbox-title">Sandbox Test Mode — No real charges.</strong>
-          <span id="sandbox-body">Use Stripe's official test card</span>
-          <code>4242 4242 4242 4242</code>
-          <span id="sandbox-tail">with any future expiry date and any 3-digit CVC.</span>
+        <div class="sandbox-strip" id="sandbox-banner" role="note">
+          <div class="sandbox-strip__text">
+            <strong id="sandbox-title">Sandbox Test Mode</strong>
+            <span id="sandbox-body">Use test card</span>
+            <code class="sandbox-card-code">4242 4242 4242 4242</code>
+            <span id="sandbox-tail">· any future date &amp; CVC</span>
+          </div>
+          <button class="sandbox-copy-btn" type="button" id="copy-test-card">Copy card</button>
         </div>
+      </header>
 
-        <div class="checkout-consent-box" id="checkout-consent-box">
-          <label class="form-consent" for="checkout-eu-consent" style="margin-top: 0;">
-            <input id="checkout-eu-consent" type="checkbox" />
-            <span><span id="consent-prefix">I accept the </span><a href="/legal/condiciones/" target="_blank" rel="noopener noreferrer" id="consent-link">Terms &amp; Conditions</a><span id="consent-suffix">. For instant digital access (Premium), I consent to immediate performance and acknowledge losing the 14-day EU withdrawal right once accessed.</span></span>
-          </label>
-          <p class="checkout-consent-msg" id="checkout-consent-msg" hidden>Please tick the Terms &amp; EU withdrawal checkbox first to open Stripe Checkout.</p>
+      <!-- Group 1: Personal 1-on-1 Coaching & Lesson Packs -->
+      <section class="checkout-section" aria-labelledby="checkout-group-1-title">
+        <div class="checkout-section__head">
+          <h2 class="checkout-section__label" id="checkout-group-1-title">Personal 1-on-1 Coaching &amp; Packs</h2>
+          <p class="checkout-section__sub" id="checkout-group-1-sub">One-time payments with automatic VAT invoice</p>
         </div>
-
-        <div class="checkout-grid" id="checkout-grid"></div>
+        <div class="checkout-grid checkout-grid--3" id="checkout-grid-coaching"></div>
       </section>
+
+      <!-- Group 2: Community & Online Library -->
+      <section class="checkout-section" aria-labelledby="checkout-group-2-title">
+        <div class="checkout-section__head">
+          <h2 class="checkout-section__label" id="checkout-group-2-title">Community &amp; Online Library</h2>
+          <p class="checkout-section__sub" id="checkout-group-2-sub">Flexible subscriptions — cancel anytime</p>
+        </div>
+        <div class="checkout-grid checkout-grid--2" id="checkout-grid-memberships"></div>
+      </section>
+
+      <!-- Trust & Protection Bar -->
+      <div class="checkout-trust" id="checkout-trust"></div>
     </div>
   </main>
+
+  <!-- Accessible Pre-Checkout Details & Terms Modal -->
+  <div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="co-modal-title" hidden>
+    <div class="checkout-modal__backdrop" data-close-modal></div>
+    <div class="checkout-modal__panel">
+      <div class="checkout-modal__head">
+        <div>
+          <span class="eyebrow" id="co-modal-eyebrow" style="margin-bottom: 0.45rem;">Almost there</span>
+          <h2 class="checkout-modal__title" id="co-modal-title">Your details &amp; agreement</h2>
+        </div>
+        <button class="checkout-modal__close" id="co-modal-close" type="button" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="checkout-modal__summary">
+        <div>
+          <span class="checkout-modal__badge" id="co-summary-badge">1-on-1</span>
+          <strong class="checkout-modal__plan" id="co-summary-title">5-Lesson Pack (1-on-1)</strong>
+          <span class="checkout-modal__meta" id="co-summary-meta">One-time payment · VAT (BTW) incl.</span>
+        </div>
+        <div class="checkout-modal__price" id="co-summary-price">€205</div>
+      </div>
+
+      <form id="co-modal-form" class="checkout-modal__form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="co-name" id="co-name-label">Full name *</label>
+            <input id="co-name" name="name" type="text" required autocomplete="name" placeholder="e.g. Anna Petrova" />
+          </div>
+
+          <div class="form-field">
+            <label for="co-email" id="co-email-label">Email address *</label>
+            <input id="co-email" name="email" type="email" required autocomplete="email" placeholder="name@email.com" />
+          </div>
+
+          <div class="form-field">
+            <label for="co-level" id="co-level-label">Current Spanish level</label>
+            <select id="co-level" name="level">
+              <option value="A1-A2">Beginner / Elementary (A1–A2)</option>
+              <option value="B1" selected>Intermediate (B1)</option>
+              <option value="B2">Upper-Intermediate (B2)</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="co-contact" id="co-contact-label">Telegram or WhatsApp</label>
+            <input id="co-contact" name="contact" type="text" placeholder="@handle or +34..." />
+          </div>
+
+          <div class="form-field form-field--full">
+            <label for="co-note" id="co-note-label">Preferred days or learning goal (optional)</label>
+            <textarea id="co-note" name="note" rows="2" placeholder="e.g. Weekday mornings, speaking confidence in Spain..."></textarea>
+          </div>
+
+          <div class="form-field form-field--full">
+            <p class="checkout-modal__hint" id="co-email-hint">Your email is prefilled in Stripe Checkout for your receipt and access.</p>
+            <div class="checkout-modal__consent">
+              <label class="form-consent" for="co-consent" style="margin-top: 0;">
+                <input id="co-consent" type="checkbox" required />
+                <span>
+                  <span id="co-consent-p1">I accept the </span><a href="/legal/condiciones/" target="_blank" rel="noopener noreferrer" id="co-terms-link">Terms &amp; Conditions</a><span id="co-consent-p2"> and </span><a href="/legal/privacidad/" target="_blank" rel="noopener noreferrer" id="co-privacy-link">Privacy Policy</a><span id="co-consent-p3">. For instant digital access, I consent to immediate performance and acknowledge losing the 14-day EU withdrawal right once accessed.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <p class="checkout-modal__error" id="co-modal-error" role="alert" hidden></p>
+
+        <button class="btn btn--coral form-submit" type="submit" id="co-modal-submit">Proceed to Sandbox Checkout →</button>
+        <p class="checkout-modal__secure" id="co-modal-secure">Encrypted payment powered by Stripe · VAT (BTW) included</p>
+      </form>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -160,8 +254,8 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261220a"></script>
-  <script defer src="/js/site-shell.js?v=20261220a"></script>
-  <script defer src="/js/checkout.js?v=20261220a"></script>
+  <script defer src="/js/config.js?v=20261220b"></script>
+  <script defer src="/js/site-shell.js?v=20261220b"></script>
+  <script defer src="/js/checkout.js?v=20261220b"></script>
 </body>
 </html>
