@@ -77,6 +77,7 @@ window.INSIDE_LANGUAGES_I18N = {
       inviteTitle: "Studied with Liana?",
       inviteText: "Share your story — your review helps the next student take the first calm step.",
       inviteCta: "Send your review →",
+      note: "Real words shared by Liana's students after lessons (anonymized) — named student stories are added as learners give permission.",
     },
     programs: {
       eyebrow: "Learn With Liana",
@@ -87,6 +88,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Most Popular",
           title: "1-on-1 Personal Coaching",
           desc: "A completely personalized Spanish roadmap built around your goals, career, or life in Spain — with a clear structure, authentic materials, and zero rush.",
+          priceAmount: "€45",
+          priceUnit: "/ 60 min · VAT incl.",
+          pricePacks: ["5-pack: €205 (€41/hr)", "10-pack: €390 (€39/hr)"],
           meta: ["60 min · Online", "Levels A1 – B2", "Flexible schedule"],
           bullets: [
             "Deep breakdowns of real Spanish texts, podcasts, and everyday speech",
@@ -100,6 +104,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Community Favorite",
           title: "Speaking Club (B1–B2)",
           desc: "A warm, low-pressure small group where you actively use the natural phrases you usually only recognize passively.",
+          priceAmount: "€65",
+          priceUnit: "/ month · VAT incl.",
+          priceSub: "4 weekly 75-min small-group sessions (max 6)",
           meta: ["75 min · Weekly", "Max 6 students", "Prep sheet included"],
           bullets: [
             "Curated short Spanish article or video sent before each session",
@@ -113,6 +120,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Structured System",
           title: "Context-Based Courses",
           desc: "Step-by-step programs that organize everything you half-know into a clear, usable system you can rely on in real conversations.",
+          priceAmount: "€19",
+          priceUnit: "/ month · VAT incl.",
+          priceSub: "Included in Inside Languages Premium · or €189/year",
           meta: ["Self-paced + Live Q&A", "B1–B2", "Lifetime access"],
           bullets: [
             "Everyday Spanish B1–B2: past tenses, reflexive verbs & subjuntivo in context",
@@ -124,6 +134,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
       },
       note: "Not sure which format suits your current level? Book a free 20-minute intro call and Liana will help you choose.",
+      vatNote: "All prices are total EUR consumer prices including VAT (BTW).",
     },
     waitlist: {
       eyebrow: "Coming Soon",
@@ -135,6 +146,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Membership",
           title: "Inside Languages Premium",
           desc: "Your full online Spanish library: every interactive 8-step video lesson and the complete verb trainer, all in one calm place.",
+          priceAmount: "€19",
+          priceUnit: "/ month · VAT incl.",
+          priceSub: "Or €189 / year — 2 months free",
           bullets: [
             "All interactive video lessons (A1–B2)",
             "Complete Spanish verb trainer",
@@ -146,6 +160,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Best value",
           title: "1-on-1 Lesson Packs",
           desc: "Prepaid packs of 5 or 10 personal lessons with Liana at a better rate — booked and paid easily online.",
+          priceAmount: "€205",
+          priceUnit: "5 lessons (€41/hr) · VAT incl.",
+          priceSub: "10-lesson pack: €390 (€39/hr — save €60)",
           bullets: [
             "5- or 10-lesson packs",
             "Better price than single lessons",
@@ -427,6 +444,7 @@ window.INSIDE_LANGUAGES_I18N = {
       inviteTitle: "Ты учился(-ась) с Лианой?",
       inviteText: "Поделись своей историей — твой отзыв поможет следующему ученику сделать первый спокойный шаг.",
       inviteCta: "Оставить отзыв →",
+      note: "Реальные слова учеников после уроков Лианы (анонимно) — именные отзывы с фото и результатами добавляются по мере согласия учеников.",
     },
     programs: {
       eyebrow: "Форматы обучения",
@@ -437,6 +455,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Самый популярный",
           title: "Индивидуальные занятия 1-на-1",
           desc: "Персональная программа под твои задачи, работу или переезд — с ясной системой, аутентичными материалами и без спешки.",
+          priceAmount: "€45",
+          priceUnit: "/ 60 мин · с НДС",
+          pricePacks: ["5 уроков: €205 (€41/урок)", "10 уроков: €390 (€39/урок)"],
           meta: ["60 мин · Онлайн", "Уровни A1 – B2", "Гибкий график"],
           bullets: [
             "Глубокие разборы живых текстов, подкастов и разговорных ситуаций",
@@ -450,6 +471,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Выбор сообщества",
           title: "Разговорный клуб (B1–B2)",
           desc: "Тёплая мини-группа, где ты начинаешь свободно использовать выражения, которые раньше только узнавал(а) в текстах.",
+          priceAmount: "€65",
+          priceUnit: "/ месяц · с НДС",
+          priceSub: "4 еженедельные встречи по 75 мин (до 6 участников)",
           meta: ["75 мин · Раз в неделю", "До 6 участников", "Материалы заранее"],
           bullets: [
             "Интересный испанский текст или видео для подготовки перед встречей",
@@ -463,6 +487,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Системный подход",
           title: "Курсы в контексте",
           desc: "Структурированные программы, которые складывают разрозненные знания в единую, понятную систему для реального общения.",
+          priceAmount: "€19",
+          priceUnit: "/ месяц · с НДС",
+          priceSub: "Входит в Inside Languages Premium · или €189/год",
           meta: ["Уроки + живые Q&A", "B1–B2", "Доступ навсегда"],
           bullets: [
             "«Живой испанский B1–B2»: прошедшие времена, возвратные глаголы и subjuntivo",
@@ -474,6 +501,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
       },
       note: "Не уверен(а), какой формат подойдёт твоему уровню? Запишись на бесплатную 20-минутную встречу-знакомство, и Лиана поможет выбрать.",
+      vatNote: "Все цены указаны в евро (EUR) с учётом НДС (BTW).",
     },
     waitlist: {
       eyebrow: "Скоро запуск",
@@ -485,6 +513,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Подписка",
           title: "Inside Languages Premium",
           desc: "Твоя полная онлайн-библиотека испанского: все интерактивные 8-шаговые видеоуроки и полный тренажёр глаголов в одном уютном месте.",
+          priceAmount: "€19",
+          priceUnit: "/ месяц · с НДС",
+          priceSub: "Или €189 / год — 2 месяца в подарок",
           bullets: [
             "Все интерактивные видеоуроки (A1–B2)",
             "Полный тренажёр испанских глаголов",
@@ -496,6 +527,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Выгодный формат",
           title: "Пакеты уроков 1-на-1",
           desc: "Пакеты на 5 или 10 личных занятий с Лианой по более выгодной цене — с удобной онлайн-записью и оплатой.",
+          priceAmount: "€205",
+          priceUnit: "5 уроков (€41/урок) · с НДС",
+          priceSub: "Пакет на 10 уроков: €390 (€39/урок — экономия €60)",
           bullets: [
             "Пакеты на 5 или 10 занятий",
             "Выгоднее, чем разовые уроки",
@@ -515,7 +549,7 @@ window.INSIDE_LANGUAGES_I18N = {
         levelLabel: "Твой уровень испанского",
         messageLabel: "Что бы ты хотел(а) видеть в Premium?",
         messagePlaceholder: "По желанию: темы, функции или цели, которые тебе важны...",
-        consentPrefix: "Я хочу, чтобы Inside Languages написал(а) мне о запуске (несколько писем, отписаться можно в любой момент), и принимаю ",
+        consentPrefix: "Я хочу получать письма от Inside Languages о запуске (несколько писем, отписаться можно в любой момент) и принимаю ",
         consentLink: "Политику конфиденциальности",
         consentSuffix: ".",
         gdprNotice: "Оператор: Inside Languages (Нидерланды) · Цель: уведомление о запуске и предложение раннего доступа для выбранных форматов · Основание: согласие · Отозвать можно в любой момент через hello@inside-languages.com.",
@@ -777,6 +811,7 @@ window.INSIDE_LANGUAGES_I18N = {
       inviteTitle: "¿Has estudiado con Liana?",
       inviteText: "Comparte tu historia: tu reseña ayuda al próximo alumno a dar el primer paso con calma.",
       inviteCta: "Enviar tu reseña →",
+      note: "Palabras reales de alumnos tras las clases con Liana (de forma anónima) — añadimos historias con nombre a medida que dan su permiso.",
     },
     programs: {
       eyebrow: "Estudia con Liana",
@@ -787,6 +822,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Más popular",
           title: "Clases individuales 1 a 1",
           desc: "Un plan totalmente adaptado a tus metas, tu trabajo o tu vida en España — con un sistema claro, materiales auténticos y sin prisas.",
+          priceAmount: "€45",
+          priceUnit: "/ 60 min · IVA incl.",
+          pricePacks: ["Bono de 5: €205 (€41/h)", "Bono de 10: €390 (€39/h)"],
           meta: ["60 min · Online", "Niveles A1 – B2", "Horario flexible"],
           bullets: [
             "Análisis profundos de textos reales, podcasts y habla cotidiana",
@@ -800,6 +838,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Favorito de la comunidad",
           title: "Club de conversación (B1–B2)",
           desc: "Un grupo reducido y acogedor donde activas de verdad las expresiones que normalmente solo reconoces al leer.",
+          priceAmount: "€65",
+          priceUnit: "/ mes · IVA incl.",
+          priceSub: "4 sesiones semanales de 75 min (máx. 6 personas)",
           meta: ["75 min · Semanal", "Máx. 6 personas", "Guía previa incluida"],
           bullets: [
             "Artículo o vídeo breve en español antes de cada sesión",
@@ -813,6 +854,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Sistema claro",
           title: "Cursos en contexto",
           desc: "Programas paso a paso para ordenar todo lo que ya sabes en un sistema sólido y listo para usar al hablar.",
+          priceAmount: "€19",
+          priceUnit: "/ mes · IVA incl.",
+          priceSub: "Incluido en Inside Languages Premium · o €189/año",
           meta: ["A tu ritmo + Q&A", "B1–B2", "Acceso permanente"],
           bullets: [
             "Español real B1–B2: tiempos del pasado, verbos reflexivos y subjuntivo",
@@ -824,6 +868,7 @@ window.INSIDE_LANGUAGES_I18N = {
         },
       },
       note: "¿No sabes qué formato encaja mejor con tu nivel? Reserva una charla gratuita de 20 minutos y Liana te orientará.",
+      vatNote: "Todos los precios son totales en EUR con IVA (BTW) incluido.",
     },
     waitlist: {
       eyebrow: "Próximamente",
@@ -835,6 +880,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Membresía",
           title: "Inside Languages Premium",
           desc: "Tu biblioteca completa de español online: todas las lecciones interactivas de 8 pasos y el entrenador de verbos completo en un solo lugar.",
+          priceAmount: "€19",
+          priceUnit: "/ mes · IVA incl.",
+          priceSub: "O €189 / año — 2 meses gratis",
           bullets: [
             "Todas las videolecciones interactivas (A1–B2)",
             "Entrenador completo de verbos en español",
@@ -846,6 +894,9 @@ window.INSIDE_LANGUAGES_I18N = {
           badge: "Mejor precio",
           title: "Bonos de clases 1 a 1",
           desc: "Bonos prepago de 5 o 10 clases personales con Liana a un mejor precio, con reserva y pago cómodos online.",
+          priceAmount: "€205",
+          priceUnit: "5 clases (€41/h) · IVA incl.",
+          priceSub: "Bono de 10 clases: €390 (€39/h — ahorras €60)",
           bullets: [
             "Bonos de 5 o 10 clases",
             "Mejor tarifa que las clases sueltas",

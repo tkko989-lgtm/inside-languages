@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Stripe Checkout Preview (Sandbox Test) — Inside Languages</title>
+  <meta name="theme-color" content="#12696C" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261220a" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261220a" />
+  <link rel="stylesheet" href="/css/practice.css?v=20261220a" />
+</head>
+<body id="top">
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/" data-home-link aria-label="Inside Languages Home">
+        <svg class="brand__mark" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="17" cy="11" r="6.2" fill="#EE7C62" />
+          <path
+            d="M15.5 23.5C13 31 11 40.5 16.5 43.5C22 46.5 27.5 34.5 31.5 28C35.5 21.5 41.5 20.5 42.5 27.5C43.5 34.5 41.5 43.5 48 43.5C52.5 43.5 56 39.5 59 35.5"
+            stroke="#12696C"
+            stroke-width="7.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Inside Languages</span>
+          <span class="brand__sub">community</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#method" data-home-link data-home-hash="#method" data-shell-i18n="method">Method</a></li>
+          <li><a href="/#practice" data-home-link data-home-hash="#practice" data-shell-i18n="practice">Practice</a></li>
+          <li><a href="/#programs" data-home-link data-home-hash="#programs" data-shell-i18n="programs">Programs</a></li>
+          <li><a href="/#youtube" data-home-link data-home-hash="#youtube" data-shell-i18n="lessons">Watch Liana</a></li>
+          <li><a href="/#about" data-home-link data-home-hash="#about" data-shell-i18n="about">About</a></li>
+          <li><a href="/#faq" data-home-link data-home-hash="#faq" data-shell-i18n="faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button class="lang-switch__btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+          <button class="lang-switch__btn" type="button" data-lang-btn="es" aria-pressed="false">ES</button>
+        </div>
+
+        <a class="btn btn--coral btn--sm nav-cta-desktop" href="/#book" data-home-link data-home-hash="#book" data-shell-i18n="cta">Book Intro Call</a>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-shell">
+    <svg class="hero__wave hero__wave--tr" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="heroOrbMain" cx="34%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#F8C29B" />
+          <stop offset="46%" stop-color="#EE7C62" />
+          <stop offset="100%" stop-color="#D85F47" />
+        </radialGradient>
+        <radialGradient id="heroOrbHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#12696C" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#12696C" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="132" cy="186" r="118" fill="url(#heroOrbHalo)" />
+      <circle cx="240" cy="70" r="190" fill="url(#heroOrbMain)" />
+    </svg>
+
+    <div class="container">
+      <section class="legal-card checkout-card">
+        <span class="eyebrow eyebrow--coral" id="checkout-eyebrow">Stripe Sandbox · Test Mode</span>
+        <h1 id="checkout-title" style="font-family: var(--font-display); font-size: clamp(1.75rem, 3.2vw, 2.4rem); color: var(--teal-dark); margin: 0 0 0.55rem;">Test checkout for all 6 options</h1>
+        <p id="checkout-lead" style="margin: 0; font-size: 1rem; color: var(--ink-muted); line-height: 1.6;">These links connect directly to your Stripe Sandbox (test mode). No real money is charged.</p>
+
+        <div class="sandbox-banner" id="sandbox-banner" role="note">
+          <strong id="sandbox-title">Sandbox Test Mode — No real charges.</strong>
+          <span id="sandbox-body">Use Stripe's official test card</span>
+          <code>4242 4242 4242 4242</code>
+          <span id="sandbox-tail">with any future expiry date and any 3-digit CVC.</span>
+        </div>
+
+        <div class="checkout-consent-box" id="checkout-consent-box">
+          <label class="form-consent" for="checkout-eu-consent" style="margin-top: 0;">
+            <input id="checkout-eu-consent" type="checkbox" />
+            <span><span id="consent-prefix">I accept the </span><a href="/legal/condiciones/" target="_blank" rel="noopener noreferrer" id="consent-link">Terms &amp; Conditions</a><span id="consent-suffix">. For instant digital access (Premium), I consent to immediate performance and acknowledge losing the 14-day EU withdrawal right once accessed.</span></span>
+          </label>
+          <p class="checkout-consent-msg" id="checkout-consent-msg" hidden>Please tick the Terms &amp; EU withdrawal checkbox first to open Stripe Checkout.</p>
+        </div>
+
+        <div class="checkout-grid" id="checkout-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/" data-home-link>
+            <svg class="brand__mark" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="17" cy="11" r="6.2" fill="#EE7C62" />
+              <path d="M15.5 23.5C13 31 11 40.5 16.5 43.5C22 46.5 27.5 34.5 31.5 28C35.5 21.5 41.5 20.5 42.5 27.5C43.5 34.5 41.5 43.5 48 43.5C52.5 43.5 56 39.5 59 35.5" stroke="#12696C" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">Inside Languages</span>
+              <span class="brand__sub">community</span>
+            </span>
+          </a>
+          <p style="margin: 0.7rem 0 0; font-size: 0.9rem; color: var(--ink-muted);" data-shell-i18n="tagline">Everyday Spanish — in a warm space, with a clear system and real results.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.youtube.com/@InsideLanguages" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://t.me/insidelanguages" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://www.instagram.com/insidelanguages/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:hello@inside-languages.com">Email</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-shell-i18n="rights">© 2025–2026 Inside Languages. All rights reserved.</span>
+        <span>YouTube @InsideLanguages · Instagram @insidelanguages</span>
+      </div>
+      <div class="footer-legal" aria-label="Legal and privacy information">
+        <span class="footer-legal__label" data-shell-i18n="euLabel">Legal &amp; Privacy (Netherlands / EU):</span>
+        <nav class="footer-legal__links" aria-label="Legal documents">
+          <a href="/legal/aviso-legal/" class="footer-legal__link" data-shell-i18n="legalNotice">Legal Notice</a>
+          <span class="footer-legal__sep" aria-hidden="true">·</span>
+          <a href="/legal/privacidad/" class="footer-legal__link" data-shell-i18n="privacy">Privacy Policy</a>
+          <span class="footer-legal__sep" aria-hidden="true">·</span>
+          <a href="/legal/cookies/" class="footer-legal__link" data-shell-i18n="cookies">Cookie Policy</a>
+          <span class="footer-legal__sep" aria-hidden="true">·</span>
+          <a href="/legal/condiciones/" class="footer-legal__link" data-shell-i18n="terms">Terms &amp; Conditions</a>
+          <span class="footer-legal__sep" aria-hidden="true">·</span>
+          <button type="button" class="footer-legal__link footer-legal__btn" data-open-cookies data-shell-i18n="cookieSettings">Cookie Settings</button>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie preferences" hidden>
+    <div class="cookie-banner__copy">
+      <strong data-shell-i18n="cookiesTitle">Privacy &amp; analytics cookies</strong>
+      <p data-shell-i18n="cookiesText">No tracking scripts load unless you accept. Optional Google Analytics helps us improve lessons (no ad trackers).</p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button class="btn btn--outline btn--sm" type="button" id="cookie-decline" data-shell-i18n="cookiesEssential">Essential only</button>
+      <button class="btn btn--primary btn--sm" type="button" id="cookie-accept" data-shell-i18n="cookiesAccept">Accept analytics</button>
+    </div>
+  </aside>
+
+  <script defer src="/js/config.js?v=20261220a"></script>
+  <script defer src="/js/site-shell.js?v=20261220a"></script>
+  <script defer src="/js/checkout.js?v=20261220a"></script>
+</body>
+</html>

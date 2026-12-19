@@ -253,14 +253,15 @@
     }
 
     grid.classList.toggle("reviews-grid--empty", list.length === 0);
+    grid.classList.toggle("reviews-grid--has-reviews", list.length > 0);
 
     const reviewCards = list
       .map((item) => {
         const rawText = typeof item.text === "string" ? item.text : item.text?.[state.lang] || item.text?.en || "";
         const rawResult =
           typeof item.result === "string" ? item.result : item.result?.[state.lang] || item.result?.en || "";
-        const rawName = String(item.name || "").trim();
-        const initials = getInitials(rawName);
+        const rawName = typeof item.name === "string" ? item.name : item.name?.[state.lang] || item.name?.en || "";
+        const initials = item.avatar ? String(item.avatar) : getInitials(rawName);
         const ratingVal = Number(item.rating);
         const hasRating = Number.isInteger(ratingVal) && ratingVal >= 1 && ratingVal <= 5;
         const stars = hasRating ? "★".repeat(ratingVal) + "☆".repeat(5 - ratingVal) : "";
@@ -317,6 +318,10 @@
       const listEl = document.querySelector(`[data-program-list="${id}"]`);
       if (listEl) {
         listEl.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
+      }
+      const packsEl = document.querySelector(`[data-program-packs="${id}"]`);
+      if (packsEl && Array.isArray(data.pricePacks)) {
+        packsEl.innerHTML = data.pricePacks.map((p) => `<span class="price-pill">${escapeHtml(p)}</span>`).join("");
       }
     });
   }

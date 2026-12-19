@@ -232,8 +232,8 @@
   </script>
 
   <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
-  <link rel="stylesheet" href="/css/fonts.css?v=20261219c" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261219c" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261220a" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261220a" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -506,9 +506,31 @@
     </section>
 
     <!-- ================================================================
+         Student Voices — 100+ stat banner + real anonymized student quotes
+    ================================================================ -->
+    <section class="section section--alt reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow eyebrow--coral" data-i18n="reviews.eyebrow">Voces de estudiantes</span>
+          <h2 class="section-title" data-i18n="reviews.title">Resultados reales de alumnos reales</h2>
+          <p class="section-lead" data-i18n="reviews.lead">Opiniones de personas que aprenden español real con calma y claridad junto a Liana.</p>
+        </div>
+        <div class="reviews-stat reveal">
+          <div class="reviews-stat__number" data-i18n="reviews.statNumber">100+</div>
+          <div class="reviews-stat__body">
+            <p class="reviews-stat__label" data-i18n="reviews.statLabel">alumnos ya han aprendido español con este método — cada uno con clases personales de Liana.</p>
+            <div class="reviews-stat__chips" id="reviews-stat-chips"><span class="meta-chip">7 años enseñando</span><span class="meta-chip">Alumnos de 3 a 65 años</span><span class="meta-chip">De A1 a B2</span></div>
+          </div>
+        </div>
+        <div class="reviews-grid reviews-grid--has-reviews" id="reviews-grid"></div>
+        <p class="reviews-note" data-i18n="reviews.note">Palabras reales de alumnos tras las clases con Liana (de forma anónima) — añadimos historias con nombre a medida que dan su permiso.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
          Programs (1-on-1 Coaching, Speaking Club, Courses)
     ================================================================ -->
-    <section class="section section--alt" id="programs">
+    <section class="section" id="programs">
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow" data-i18n="programs.eyebrow">Estudia con Liana</span>
@@ -523,6 +545,13 @@
               <span class="program-card__badge" data-i18n="programs.cards.oneOnOne.badge">Más popular</span>
               <h3 class="program-card__title" data-i18n="programs.cards.oneOnOne.title">Clases individuales 1 a 1</h3>
               <p class="program-card__desc" data-i18n="programs.cards.oneOnOne.desc">Un plan totalmente adaptado a tus metas, tu trabajo o tu vida en España — con un sistema claro, materiales auténticos y sin prisas.</p>
+              <div class="program-price">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="programs.cards.oneOnOne.priceAmount">€45</span>
+                  <span class="program-price__unit" data-i18n="programs.cards.oneOnOne.priceUnit">/ 60 min · IVA incl.</span>
+                </div>
+                <div class="program-price__packs" data-program-packs="oneOnOne"><span class="price-pill">Bono de 5: €205 (€41/h)</span><span class="price-pill">Bono de 10: €390 (€39/h)</span></div>
+              </div>
               <div class="program-card__meta" data-program-meta="oneOnOne"><span class="meta-chip">60 min · Online</span><span class="meta-chip">Niveles A1 – B2</span><span class="meta-chip">Horario flexible</span></div>
               <ul class="program-list" data-program-list="oneOnOne"><li>Análisis profundos de textos reales, podcasts y habla cotidiana</li><li>Explicaciones claras de gramática compleja (subjuntivo, pasados, pronombres)</li><li>Práctica oral para situaciones reales: llamadas, citas, trabajo y vida diaria</li><li>Cuaderno personal con tus nuevas expresiones tras cada clase</li></ul>
             </div>
@@ -535,6 +564,13 @@
               <span class="program-card__badge" data-i18n="programs.cards.club.badge">Favorito de la comunidad</span>
               <h3 class="program-card__title" data-i18n="programs.cards.club.title">Club de conversación (B1–B2)</h3>
               <p class="program-card__desc" data-i18n="programs.cards.club.desc">Un grupo reducido y acogedor donde activas de verdad las expresiones que normalmente solo reconoces al leer.</p>
+              <div class="program-price">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="programs.cards.club.priceAmount">€65</span>
+                  <span class="program-price__unit" data-i18n="programs.cards.club.priceUnit">/ mes · IVA incl.</span>
+                </div>
+                <p class="program-price__sub" data-i18n="programs.cards.club.priceSub">4 sesiones semanales de 75 min (máx. 6 personas)</p>
+              </div>
               <div class="program-card__meta" data-program-meta="club"><span class="meta-chip">75 min · Semanal</span><span class="meta-chip">Máx. 6 personas</span><span class="meta-chip">Guía previa incluida</span></div>
               <ul class="program-list" data-program-list="club"><li>Artículo o vídeo breve en español antes de cada sesión</li><li>Conversación guiada practicando modismos y conectores naturales</li><li>Corrección respetuosa sin cortar tu fluidez al hablar</li><li>Comunidad cercana de estudiantes adultos motivados</li></ul>
             </div>
@@ -547,6 +583,13 @@
               <span class="program-card__badge" data-i18n="programs.cards.course.badge">Sistema claro</span>
               <h3 class="program-card__title" data-i18n="programs.cards.course.title">Cursos en contexto</h3>
               <p class="program-card__desc" data-i18n="programs.cards.course.desc">Programas paso a paso para ordenar todo lo que ya sabes en un sistema sólido y listo para usar al hablar.</p>
+              <div class="program-price">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="programs.cards.course.priceAmount">€19</span>
+                  <span class="program-price__unit" data-i18n="programs.cards.course.priceUnit">/ mes · IVA incl.</span>
+                </div>
+                <p class="program-price__sub" data-i18n="programs.cards.course.priceSub">Incluido en Inside Languages Premium · o €189/año</p>
+              </div>
               <div class="program-card__meta" data-program-meta="course"><span class="meta-chip">A tu ritmo + Q&amp;A</span><span class="meta-chip">B1–B2</span><span class="meta-chip">Acceso permanente</span></div>
               <ul class="program-list" data-program-list="course"><li>Español real B1–B2: tiempos del pasado, verbos reflexivos y subjuntivo</li><li>Ejercicios prácticos para pasar del vocabulario pasivo al activo</li><li>Cuadernos descargables con expresiones cotidianas</li><li>Feedback directo de Liana en tus tareas escritas y orales</li></ul>
             </div>
@@ -555,13 +598,14 @@
         </div>
 
         <p class="programs-note reveal" data-i18n="programs.note">¿No sabes qué formato encaja mejor con tu nivel? Reserva una charla gratuita de 20 minutos y Liana te orientará.</p>
+        <p class="programs-vat-note reveal" data-i18n="programs.vatNote">Todos los precios son totales en EUR con IVA (BTW) incluido.</p>
       </div>
     </section>
 
     <!-- ================================================================
          Waitlist (Inside Languages Premium & 1-on-1 Lesson Packs)
     ================================================================ -->
-    <section class="section" id="waitlist">
+    <section class="section section--alt" id="waitlist">
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow eyebrow--coral" data-i18n="waitlist.eyebrow">Próximamente</span>
@@ -575,11 +619,14 @@
               <span class="program-card__badge" data-i18n="waitlist.cards.premium.badge">Membresía</span>
               <h3 class="program-card__title" data-i18n="waitlist.cards.premium.title">Inside Languages Premium</h3>
               <p class="program-card__desc" data-i18n="waitlist.cards.premium.desc">Tu biblioteca completa de español online: todas las lecciones interactivas de 8 pasos y el entrenador de verbos completo en un solo lugar.</p>
-              <ul class="program-list" data-waitlist-list="premium">
-                <li>Todas las videolecciones interactivas (A1–B2)</li>
-                <li>Entrenador completo de verbos en español</li>
-                <li>Una nueva lección por cada vídeo largo de YouTube</li>
-              </ul>
+              <div class="program-price program-price--compact">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="waitlist.cards.premium.priceAmount">€19</span>
+                  <span class="program-price__unit" data-i18n="waitlist.cards.premium.priceUnit">/ mes · IVA incl.</span>
+                </div>
+                <p class="program-price__sub" data-i18n="waitlist.cards.premium.priceSub">O €189 / año — 2 meses gratis</p>
+              </div>
+              <ul class="program-list" data-waitlist-list="premium"><li>Todas las videolecciones interactivas (A1–B2)</li><li>Entrenador completo de verbos en español</li><li>Una nueva lección por cada vídeo largo de YouTube</li></ul>
             </div>
             <button class="btn btn--outline program-card__cta" type="button" data-waitlist-interest="premium" data-i18n="waitlist.cards.premium.cta">Apuntarme a Premium</button>
           </article>
@@ -589,11 +636,14 @@
               <span class="program-card__badge" data-i18n="waitlist.cards.packs.badge">Mejor precio</span>
               <h3 class="program-card__title" data-i18n="waitlist.cards.packs.title">Bonos de clases 1 a 1</h3>
               <p class="program-card__desc" data-i18n="waitlist.cards.packs.desc">Bonos prepago de 5 o 10 clases personales con Liana a un mejor precio, con reserva y pago cómodos online.</p>
-              <ul class="program-list" data-waitlist-list="packs">
-                <li>Bonos de 5 o 10 clases</li>
-                <li>Mejor tarifa que las clases sueltas</li>
-                <li>Reserva y pago online</li>
-              </ul>
+              <div class="program-price program-price--compact">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="waitlist.cards.packs.priceAmount">€205</span>
+                  <span class="program-price__unit" data-i18n="waitlist.cards.packs.priceUnit">5 clases (€41/h) · IVA incl.</span>
+                </div>
+                <p class="program-price__sub" data-i18n="waitlist.cards.packs.priceSub">Bono de 10 clases: €390 (€39/h — ahorras €60)</p>
+              </div>
+              <ul class="program-list" data-waitlist-list="packs"><li>Bonos de 5 o 10 clases</li><li>Mejor tarifa que las clases sueltas</li><li>Reserva y pago online</li></ul>
             </div>
             <button class="btn btn--outline program-card__cta" type="button" data-waitlist-interest="packs" data-i18n="waitlist.cards.packs.cta">Apuntarme a los bonos de clases</button>
           </article>
@@ -649,12 +699,7 @@
 
             <div class="form-field form-field--full">
               <label for="waitlist-level" data-i18n="waitlist.form.levelLabel">Nivel actual de español</label>
-              <select id="waitlist-level" name="level">
-                <option value="A1-A2">Beginner / Elementary (A1–A2)</option>
-                <option value="B1" selected>Intermediate (B1)</option>
-                <option value="B2">Upper-Intermediate (B2)</option>
-                <option value="unsure">Not sure of my level yet</option>
-              </select>
+              <select id="waitlist-level" name="level"><option value="A1-A2">Principiante / Básico (A1–A2)</option><option value="B1" selected>Intermedio (B1)</option><option value="B2">Intermedio alto (B2)</option><option value="unsure">Aún no sé mi nivel exacto</option></select>
             </div>
 
             <div class="form-field form-field--full">
@@ -854,27 +899,6 @@
 
           <div class="credentials-grid" id="credentials-grid"><div class="credential-box"><strong>Graduada por la MSLU</strong><span>Formación universitaria en lingüística (МГЛУ)</span></div><div class="credential-box"><strong>Certificado DELE C1</strong><span>Acreditación internacional oficial</span></div><div class="credential-box"><strong>7 años enseñando español</strong><span>Experiencia sólida y método estructurado</span></div><div class="credential-box"><strong>Más de 100 estudiantes</strong><span>De 3 a 65 años — de A1 hasta B2</span></div><div class="credential-box"><strong>Viviendo en España</strong><span>Inmersión diaria en el español real</span></div><div class="credential-box"><strong>Políglota · RU · ES · EN</strong><span>Explicaciones claras adaptadas a tu idioma</span></div></div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         Student Voices — stat banner + real reviews from js/config.js
-    ================================================================ -->
-    <section class="section section--alt reviews-section" id="reviews">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow eyebrow--coral" data-i18n="reviews.eyebrow">Voces de estudiantes</span>
-          <h2 class="section-title" data-i18n="reviews.title">Resultados reales de alumnos reales</h2>
-          <p class="section-lead" data-i18n="reviews.lead">Opiniones de personas que aprenden español real con calma y claridad junto a Liana.</p>
-        </div>
-        <div class="reviews-stat reveal">
-          <div class="reviews-stat__number" data-i18n="reviews.statNumber">100+</div>
-          <div class="reviews-stat__body">
-            <p class="reviews-stat__label" data-i18n="reviews.statLabel">alumnos ya han aprendido español con este método — cada uno con clases personales de Liana.</p>
-            <div class="reviews-stat__chips" id="reviews-stat-chips"><span class="meta-chip">7 años enseñando</span><span class="meta-chip">Alumnos de 3 a 65 años</span><span class="meta-chip">De A1 a B2</span></div>
-          </div>
-        </div>
-        <div class="reviews-grid" id="reviews-grid"></div>
       </div>
     </section>
 
@@ -1081,8 +1105,8 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261219c"></script>
-  <script defer src="/js/translations.js?v=20261219c"></script>
-  <script defer src="/js/app.js?v=20261219c"></script>
+  <script defer src="/js/config.js?v=20261220a"></script>
+  <script defer src="/js/translations.js?v=20261220a"></script>
+  <script defer src="/js/app.js?v=20261220a"></script>
 </body>
 </html>

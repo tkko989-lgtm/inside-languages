@@ -119,23 +119,112 @@ window.INSIDE_LANGUAGES_CONFIG = {
     },
   },
 
-  // Real Student Reviews (add one by one as students send feedback)
-  // RULE: Only publish real reviews shared with the student's permission. No placeholder quotes.
+  // Real Student Reviews — starts with Liana's 3 real anonymized student reactions (EU Omnibus/ACM compliant: zero fake names or scores).
+  // Named student reviews can be added or swapped in one by one with each student's permission.
   // Fields:
-  //   name   — e.g. "Anna K." (initials shown in avatar circle)
+  //   avatar — optional symbol (defaults to initials of name)
+  //   name   — string or localized { en, ru, es }
   //   level  — optional, e.g. "A2 → B1"
-  //   rating — optional integer 1–5 (shown as ★ only when provided)
+  //   rating — optional integer 1–5 (shown as ★ only when a real student provided one)
   //   result — optional localized outcome { en, ru, es }
   //   text   — required localized quote { en, ru, es }
-  // Example entry:
-  // {
-  //   name: "Anna K.",
-  //   level: "A2 → B1",
-  //   rating: 5,
-  //   result: { en: "Booked a doctor's appointment on her own", ru: "Сама записалась на приём (cita)", es: "Pidió cita médica sola" },
-  //   text: { en: "...", ru: "...", es: "..." }
-  // }
-  reviews: [],
+  reviews: [
+    {
+      avatar: "“",
+      name: { en: "Student in Spain", ru: "Ученица в Испании", es: "Alumna en España" },
+      level: "A1–A2",
+      result: {
+        en: "Booked a doctor's cita on her own",
+        ru: "Сама взяла ситу в больнице по телефону",
+        es: "Pidió cita médica sola por teléfono",
+      },
+      text: {
+        en: "Liana, I just called by phone and — even though I'm still learning Spanish — I managed to book a doctor's appointment (cita) on my own! It's amazing that I started understanding from the very first lessons.",
+        ru: "Лиана, я теперь могу позвонить по телефону и, хотя ещё учу испанский, у меня получилось самой взять ситу в больнице. Это же так классно, что я начала понимать с первых уроков!",
+        es: "Liana, ¡acabo de llamar por teléfono y, aunque sigo aprendiendo español, conseguí pedir cita en el hospital yo sola! Es increíble empezar a entender desde las primeras clases.",
+      },
+    },
+    {
+      avatar: "“",
+      name: { en: "Beginner student", ru: "Ученица с нуля", es: "Alumna principiante" },
+      level: "A1",
+      result: {
+        en: "First sentences on lesson 2",
+        ru: "Первые фразы уже на 2-м уроке",
+        es: "Primeras frases en la 2.ª clase",
+      },
+      text: {
+        en: "Wait — I can already speak in my second lesson! And I can talk about my family without freezing up.",
+        ru: "Ой, я уже умею говорить на втором уроке! И уже могу спокойно рассказать о своей семье.",
+        es: "¡Vaya, ya consigo hablar en mi segunda clase! Y ya puedo contar sobre mi familia con tranquilidad.",
+      },
+    },
+    {
+      avatar: "“",
+      name: { en: "1-on-1 coaching student", ru: "Ученик индивидуальных занятий", es: "Alumno de clases 1 a 1" },
+      level: "A2 → B1",
+      result: {
+        en: "Clear system & lifted mood",
+        ru: "Ясная система и лёгкость после уроков",
+        es: "Claridad y buen ánimo tras cada clase",
+      },
+      text: {
+        en: "Wow, it turns out it's actually this clear! I always finish our lessons in a noticeably better mood.",
+        ru: "Вау, оказывается, это так легко! После каждого урока настроение меняется в лучшую сторону.",
+        es: "¡Vaya, resulta que así es tan claro! Siempre termino las clases con mucho mejor ánimo.",
+      },
+    },
+  ],
+
+  // Stripe Checkout & Payment Links (Sandbox active for safe testing; flip mode to "live" after adding Live NL Stripe links)
+  checkout: {
+    mode: "sandbox", // "sandbox" | "live"
+    currency: "EUR",
+    vatIncluded: true,
+    products: {
+      singleLesson: {
+        priceEur: 45,
+        period: "lesson",
+        sandboxUrl: "https://buy.stripe.com/test_fZueVfbpZdCV9fa5Le0co00",
+        liveUrl: "",
+      },
+      pack5: {
+        priceEur: 205,
+        unitEur: 41,
+        saveEur: 20,
+        period: "pack",
+        sandboxUrl: "https://buy.stripe.com/test_aFa00l65F8iBezuddG0co01",
+        liveUrl: "",
+      },
+      pack10: {
+        priceEur: 390,
+        unitEur: 39,
+        saveEur: 60,
+        period: "pack",
+        sandboxUrl: "https://buy.stripe.com/test_5kQaEZeCb2Yh8b65Le0co02",
+        liveUrl: "",
+      },
+      speakingClub: {
+        priceEur: 65,
+        period: "month",
+        sandboxUrl: "https://buy.stripe.com/test_bJe6oJfGfaqJajeddG0co03",
+        liveUrl: "",
+      },
+      premiumMonthly: {
+        priceEur: 19,
+        period: "month",
+        sandboxUrl: "https://buy.stripe.com/test_7sY5kFcu3buN0IEa1u0co04",
+        liveUrl: "",
+      },
+      premiumYearly: {
+        priceEur: 189,
+        saveEur: 39,
+        period: "year",
+        sandboxUrl: "https://buy.stripe.com/test_fZu28tbpZ9mF7722z20co05",
+        liveUrl: "",
+      },
+    },
+  },
 
   // Google Analytics 4 (GA4) — active with EU Consent Mode v2
   analytics: {

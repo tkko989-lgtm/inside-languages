@@ -13,6 +13,11 @@
 
 ## 2. Completed & Working Live
 
+- **Public pricing, Student Voices moved up with real anonymized quotes, Stripe Sandbox preview & IndexNow (`backup-2026-12-20-pricing-reviews-stripe-sandbox`):**
+  - Transparent VAT-inclusive EUR prices displayed on `#programs` and `#waitlist` across `/`, `/ru/`, and `/es/` (`1-on-1`, lesson packs, Speaking Club, Premium).
+  - Student Voices (`#reviews`) moved directly above `#programs` with the `100+` banner and Liana's 3 real anonymized student quotes (EU Omnibus/ACM compliant — zero invented reviews).
+  - `noindex` Stripe Sandbox checkout preview (`/checkout-test/`) and confirmation page (`/checkout/success/`) added for safe end-to-end payment testing before live Stripe activation.
+  - Public IndexNow verification key file hosted at site root and Russian waitlist consent wording polished.
 - **Student Voices section + `100+` students stat banner (`EN` / `RU` / `ES`):**
   - Visible section at [inside-languages.com/#reviews](https://inside-languages.com/#reviews), [`/ru/#reviews`](https://inside-languages.com/ru/#reviews), and [`/es/#reviews`](https://inside-languages.com/es/#reviews).
   - Prominent **`100+`** banner highlighting that 100+ students have already learned Spanish with this method, taught personally by Liana (7 years of teaching, ages 3–65, A1–B2).

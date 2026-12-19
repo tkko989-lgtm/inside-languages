@@ -232,8 +232,8 @@
   </script>
 
   <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
-  <link rel="stylesheet" href="/css/fonts.css?v=20261219c" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261219c" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261220a" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261220a" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -506,9 +506,31 @@
     </section>
 
     <!-- ================================================================
+         Student Voices — 100+ stat banner + real anonymized student quotes
+    ================================================================ -->
+    <section class="section section--alt reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow eyebrow--coral" data-i18n="reviews.eyebrow">Отзывы учеников</span>
+          <h2 class="section-title" data-i18n="reviews.title">Живые истории и реальные результаты</h2>
+          <p class="section-lead" data-i18n="reviews.lead">Что говорят ученики, которые учат испанский спокойно и системно вместе с Лианой.</p>
+        </div>
+        <div class="reviews-stat reveal">
+          <div class="reviews-stat__number" data-i18n="reviews.statNumber">100+</div>
+          <div class="reviews-stat__body">
+            <p class="reviews-stat__label" data-i18n="reviews.statLabel">учеников уже учили испанский по этому методу — каждого из них Лиана вела лично.</p>
+            <div class="reviews-stat__chips" id="reviews-stat-chips"><span class="meta-chip">7 лет преподавания</span><span class="meta-chip">Ученики от 3 до 65 лет</span><span class="meta-chip">От A1 до B2</span></div>
+          </div>
+        </div>
+        <div class="reviews-grid reviews-grid--has-reviews" id="reviews-grid"></div>
+        <p class="reviews-note" data-i18n="reviews.note">Реальные слова учеников после уроков Лианы (анонимно) — именные отзывы с фото и результатами добавляются по мере согласия учеников.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
          Programs (1-on-1 Coaching, Speaking Club, Courses)
     ================================================================ -->
-    <section class="section section--alt" id="programs">
+    <section class="section" id="programs">
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow" data-i18n="programs.eyebrow">Форматы обучения</span>
@@ -523,6 +545,13 @@
               <span class="program-card__badge" data-i18n="programs.cards.oneOnOne.badge">Самый популярный</span>
               <h3 class="program-card__title" data-i18n="programs.cards.oneOnOne.title">Индивидуальные занятия 1-на-1</h3>
               <p class="program-card__desc" data-i18n="programs.cards.oneOnOne.desc">Персональная программа под твои задачи, работу или переезд — с ясной системой, аутентичными материалами и без спешки.</p>
+              <div class="program-price">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="programs.cards.oneOnOne.priceAmount">€45</span>
+                  <span class="program-price__unit" data-i18n="programs.cards.oneOnOne.priceUnit">/ 60 мин · с НДС</span>
+                </div>
+                <div class="program-price__packs" data-program-packs="oneOnOne"><span class="price-pill">5 уроков: €205 (€41/урок)</span><span class="price-pill">10 уроков: €390 (€39/урок)</span></div>
+              </div>
               <div class="program-card__meta" data-program-meta="oneOnOne"><span class="meta-chip">60 мин · Онлайн</span><span class="meta-chip">Уровни A1 – B2</span><span class="meta-chip">Гибкий график</span></div>
               <ul class="program-list" data-program-list="oneOnOne"><li>Глубокие разборы живых текстов, подкастов и разговорных ситуаций</li><li>Спокойные и понятные объяснения сложной грамматики (subjuntivo, прошедшие времена)</li><li>Разговорная практика для реальной жизни — от звонков и записи к врачу до работы и общения</li><li>Личный конспект и банк живых выражений после каждого урока</li></ul>
             </div>
@@ -535,6 +564,13 @@
               <span class="program-card__badge" data-i18n="programs.cards.club.badge">Выбор сообщества</span>
               <h3 class="program-card__title" data-i18n="programs.cards.club.title">Разговорный клуб (B1–B2)</h3>
               <p class="program-card__desc" data-i18n="programs.cards.club.desc">Тёплая мини-группа, где ты начинаешь свободно использовать выражения, которые раньше только узнавал(а) в текстах.</p>
+              <div class="program-price">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="programs.cards.club.priceAmount">€65</span>
+                  <span class="program-price__unit" data-i18n="programs.cards.club.priceUnit">/ месяц · с НДС</span>
+                </div>
+                <p class="program-price__sub" data-i18n="programs.cards.club.priceSub">4 еженедельные встречи по 75 мин (до 6 участников)</p>
+              </div>
               <div class="program-card__meta" data-program-meta="club"><span class="meta-chip">75 мин · Раз в неделю</span><span class="meta-chip">До 6 участников</span><span class="meta-chip">Материалы заранее</span></div>
               <ul class="program-list" data-program-list="club"><li>Интересный испанский текст или видео для подготовки перед встречей</li><li>Живое обсуждение с опорой на естественные фразы и связки речи</li><li>Бережная обратная связь без перебивания и страха ошибок</li><li>Поддерживающая атмосфера осознанных взрослых учеников</li></ul>
             </div>
@@ -547,6 +583,13 @@
               <span class="program-card__badge" data-i18n="programs.cards.course.badge">Системный подход</span>
               <h3 class="program-card__title" data-i18n="programs.cards.course.title">Курсы в контексте</h3>
               <p class="program-card__desc" data-i18n="programs.cards.course.desc">Структурированные программы, которые складывают разрозненные знания в единую, понятную систему для реального общения.</p>
+              <div class="program-price">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="programs.cards.course.priceAmount">€19</span>
+                  <span class="program-price__unit" data-i18n="programs.cards.course.priceUnit">/ месяц · с НДС</span>
+                </div>
+                <p class="program-price__sub" data-i18n="programs.cards.course.priceSub">Входит в Inside Languages Premium · или €189/год</p>
+              </div>
               <div class="program-card__meta" data-program-meta="course"><span class="meta-chip">Уроки + живые Q&amp;A</span><span class="meta-chip">B1–B2</span><span class="meta-chip">Доступ навсегда</span></div>
               <ul class="program-list" data-program-list="course"><li>«Живой испанский B1–B2»: прошедшие времена, возвратные глаголы и subjuntivo</li><li>Практика перевода пассивного словаря в активную речь</li><li>Рабочие тетради с устойчивыми выражениями и примерами</li><li>Обратная связь от Лианы по письменным и устным заданиям</li></ul>
             </div>
@@ -555,13 +598,14 @@
         </div>
 
         <p class="programs-note reveal" data-i18n="programs.note">Не уверен(а), какой формат подойдёт твоему уровню? Запишись на бесплатную 20-минутную встречу-знакомство, и Лиана поможет выбрать.</p>
+        <p class="programs-vat-note reveal" data-i18n="programs.vatNote">Все цены указаны в евро (EUR) с учётом НДС (BTW).</p>
       </div>
     </section>
 
     <!-- ================================================================
          Waitlist (Inside Languages Premium & 1-on-1 Lesson Packs)
     ================================================================ -->
-    <section class="section" id="waitlist">
+    <section class="section section--alt" id="waitlist">
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow eyebrow--coral" data-i18n="waitlist.eyebrow">Скоро запуск</span>
@@ -575,11 +619,14 @@
               <span class="program-card__badge" data-i18n="waitlist.cards.premium.badge">Подписка</span>
               <h3 class="program-card__title" data-i18n="waitlist.cards.premium.title">Inside Languages Premium</h3>
               <p class="program-card__desc" data-i18n="waitlist.cards.premium.desc">Твоя полная онлайн-библиотека испанского: все интерактивные 8-шаговые видеоуроки и полный тренажёр глаголов в одном уютном месте.</p>
-              <ul class="program-list" data-waitlist-list="premium">
-                <li>Все интерактивные видеоуроки (A1–B2)</li>
-                <li>Полный тренажёр испанских глаголов</li>
-                <li>Новый урок к каждому длинному видео на YouTube</li>
-              </ul>
+              <div class="program-price program-price--compact">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="waitlist.cards.premium.priceAmount">€19</span>
+                  <span class="program-price__unit" data-i18n="waitlist.cards.premium.priceUnit">/ месяц · с НДС</span>
+                </div>
+                <p class="program-price__sub" data-i18n="waitlist.cards.premium.priceSub">Или €189 / год — 2 месяца в подарок</p>
+              </div>
+              <ul class="program-list" data-waitlist-list="premium"><li>Все интерактивные видеоуроки (A1–B2)</li><li>Полный тренажёр испанских глаголов</li><li>Новый урок к каждому длинному видео на YouTube</li></ul>
             </div>
             <button class="btn btn--outline program-card__cta" type="button" data-waitlist-interest="premium" data-i18n="waitlist.cards.premium.cta">Записаться на Premium</button>
           </article>
@@ -589,11 +636,14 @@
               <span class="program-card__badge" data-i18n="waitlist.cards.packs.badge">Выгодный формат</span>
               <h3 class="program-card__title" data-i18n="waitlist.cards.packs.title">Пакеты уроков 1-на-1</h3>
               <p class="program-card__desc" data-i18n="waitlist.cards.packs.desc">Пакеты на 5 или 10 личных занятий с Лианой по более выгодной цене — с удобной онлайн-записью и оплатой.</p>
-              <ul class="program-list" data-waitlist-list="packs">
-                <li>Пакеты на 5 или 10 занятий</li>
-                <li>Выгоднее, чем разовые уроки</li>
-                <li>Онлайн-бронирование и оплата</li>
-              </ul>
+              <div class="program-price program-price--compact">
+                <div class="program-price__row">
+                  <span class="program-price__amount" data-i18n="waitlist.cards.packs.priceAmount">€205</span>
+                  <span class="program-price__unit" data-i18n="waitlist.cards.packs.priceUnit">5 уроков (€41/урок) · с НДС</span>
+                </div>
+                <p class="program-price__sub" data-i18n="waitlist.cards.packs.priceSub">Пакет на 10 уроков: €390 (€39/урок — экономия €60)</p>
+              </div>
+              <ul class="program-list" data-waitlist-list="packs"><li>Пакеты на 5 или 10 занятий</li><li>Выгоднее, чем разовые уроки</li><li>Онлайн-бронирование и оплата</li></ul>
             </div>
             <button class="btn btn--outline program-card__cta" type="button" data-waitlist-interest="packs" data-i18n="waitlist.cards.packs.cta">Записаться на пакеты уроков</button>
           </article>
@@ -649,12 +699,7 @@
 
             <div class="form-field form-field--full">
               <label for="waitlist-level" data-i18n="waitlist.form.levelLabel">Твой уровень испанского</label>
-              <select id="waitlist-level" name="level">
-                <option value="A1-A2">Beginner / Elementary (A1–A2)</option>
-                <option value="B1" selected>Intermediate (B1)</option>
-                <option value="B2">Upper-Intermediate (B2)</option>
-                <option value="unsure">Not sure of my level yet</option>
-              </select>
+              <select id="waitlist-level" name="level"><option value="A1-A2">Начальный / Базовый (A1–A2)</option><option value="B1" selected>Средний (B1)</option><option value="B2">Выше среднего (B2)</option><option value="unsure">Пока не знаю свой точный уровень</option></select>
             </div>
 
             <div class="form-field form-field--full">
@@ -670,7 +715,7 @@
             <div class="form-field form-field--full">
               <label class="form-consent" for="waitlist-consent">
                 <input id="waitlist-consent" name="waitlistConsent" type="checkbox" required />
-                <span><span data-i18n="waitlist.form.consentPrefix">Я хочу, чтобы Inside Languages написал(а) мне о запуске (несколько писем, отписаться можно в любой момент), и принимаю </span><a href="/legal/privacidad/" target="_blank" rel="noopener noreferrer" data-legal-href data-i18n="waitlist.form.consentLink">Политику конфиденциальности</a><span data-i18n="waitlist.form.consentSuffix">.</span></span>
+                <span><span data-i18n="waitlist.form.consentPrefix">Я хочу получать письма от Inside Languages о запуске (несколько писем, отписаться можно в любой момент) и принимаю </span><a href="/legal/privacidad/" target="_blank" rel="noopener noreferrer" data-legal-href data-i18n="waitlist.form.consentLink">Политику конфиденциальности</a><span data-i18n="waitlist.form.consentSuffix">.</span></span>
               </label>
               <p class="form-gdpr-note" data-i18n="waitlist.form.gdprNotice">Оператор: Inside Languages (Нидерланды) · Цель: уведомление о запуске и предложение раннего доступа для выбранных форматов · Основание: согласие · Отозвать можно в любой момент через hello@inside-languages.com.</p>
             </div>
@@ -854,27 +899,6 @@
 
           <div class="credentials-grid" id="credentials-grid"><div class="credential-box"><strong>Диплом МГЛУ</strong><span>Профессиональное лингвистическое образование</span></div><div class="credential-box"><strong>Сертификат DELE C1</strong><span>Международное подтверждение уровня</span></div><div class="credential-box"><strong>7 лет преподавания</strong><span>Системный опыт в обучении испанскому</span></div><div class="credential-box"><strong>100+ студентов</strong><span>От 3 до 65 лет — от первых фраз до B2</span></div><div class="credential-box"><strong>Живу в Испании</strong><span>Постоянный контакт с живым языком</span></div><div class="credential-box"><strong>Полиглот · RU · ES · EN</strong><span>Понятные объяснения на твоём языке</span></div></div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         Student Voices — stat banner + real reviews from js/config.js
-    ================================================================ -->
-    <section class="section section--alt reviews-section" id="reviews">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow eyebrow--coral" data-i18n="reviews.eyebrow">Отзывы учеников</span>
-          <h2 class="section-title" data-i18n="reviews.title">Живые истории и реальные результаты</h2>
-          <p class="section-lead" data-i18n="reviews.lead">Что говорят ученики, которые учат испанский спокойно и системно вместе с Лианой.</p>
-        </div>
-        <div class="reviews-stat reveal">
-          <div class="reviews-stat__number" data-i18n="reviews.statNumber">100+</div>
-          <div class="reviews-stat__body">
-            <p class="reviews-stat__label" data-i18n="reviews.statLabel">учеников уже учили испанский по этому методу — каждого из них Лиана вела лично.</p>
-            <div class="reviews-stat__chips" id="reviews-stat-chips"><span class="meta-chip">7 лет преподавания</span><span class="meta-chip">Ученики от 3 до 65 лет</span><span class="meta-chip">От A1 до B2</span></div>
-          </div>
-        </div>
-        <div class="reviews-grid" id="reviews-grid"></div>
       </div>
     </section>
 
@@ -1081,8 +1105,8 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261219c"></script>
-  <script defer src="/js/translations.js?v=20261219c"></script>
-  <script defer src="/js/app.js?v=20261219c"></script>
+  <script defer src="/js/config.js?v=20261220a"></script>
+  <script defer src="/js/translations.js?v=20261220a"></script>
+  <script defer src="/js/app.js?v=20261220a"></script>
 </body>
 </html>
