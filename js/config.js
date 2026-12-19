@@ -135,23 +135,7 @@ window.INSIDE_LANGUAGES_CONFIG = {
   //   result: { en: "Booked a doctor's appointment on her own", ru: "Сама записалась на приём (cita)", es: "Pidió cita médica sola" },
   //   text: { en: "...", ru: "...", es: "..." }
   // }
-  reviews: [
-    {
-      name: "Test User",
-      level: "A2 → B1",
-      rating: 5,
-      result: {
-        en: "TEMPORARY QA ENTRY — DELETE BEFORE COMMIT",
-        ru: "ВРЕМЕННЫЙ ТЕСТОВЫЙ ОТЗЫВ — УДАЛИТЬ ПЕРЕД КОММИТОМ",
-        es: "RESEÑA DE PRUEBA TEMPORAL — BORRAR ANTES DEL COMMIT",
-      },
-      text: {
-        en: "TEMPORARY QA TEST REVIEW to verify avatar, stars, badge, quote escaping <b>safe</b>, and grid spacing alongside the invitation card.",
-        ru: "ВРЕМЕННЫЙ ТЕСТОВЫЙ ОТЗЫВ для проверки аватара, звёзд, уровня и сетки рядом с карточкой приглашения.",
-        es: "RESEÑA DE PRUEBA TEMPORAL para verificar avatar, estrellas, nivel y cuadrícula junto a la tarjeta de invitación.",
-      },
-    },
-  ],
+  reviews: [],
 
   // Google Analytics 4 (GA4) — active with EU Consent Mode v2
   analytics: {
