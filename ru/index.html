@@ -232,8 +232,8 @@
   </script>
 
   <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
-  <link rel="stylesheet" href="/css/fonts.css?v=20261217d" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261217d" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261219b" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261219b" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -559,6 +559,134 @@
     </section>
 
     <!-- ================================================================
+         Waitlist (Inside Languages Premium & 1-on-1 Lesson Packs)
+    ================================================================ -->
+    <section class="section" id="waitlist">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow eyebrow--coral" data-i18n="waitlist.eyebrow">Скоро запуск</span>
+          <h2 class="section-title" data-i18n="waitlist.title">Узнай первым о новых форматах</h2>
+          <p class="section-lead" data-i18n="waitlist.lead">Лиана готовит два новых способа заниматься с ней. Запишись в лист ожидания — ты получишь ранний доступ и специальное предложение на старте, без оплаты и обязательств.</p>
+        </div>
+
+        <div class="waitlist-grid reveal">
+          <article class="waitlist-card">
+            <div>
+              <span class="program-card__badge" data-i18n="waitlist.cards.premium.badge">Подписка</span>
+              <h3 class="program-card__title" data-i18n="waitlist.cards.premium.title">Inside Languages Premium</h3>
+              <p class="program-card__desc" data-i18n="waitlist.cards.premium.desc">Твоя полная онлайн-библиотека испанского: все интерактивные 8-шаговые видеоуроки и полный тренажёр глаголов в одном уютном месте.</p>
+              <ul class="program-list" data-waitlist-list="premium">
+                <li>All interactive video lessons (A1–B2)</li>
+                <li>Complete Spanish verb trainer</li>
+                <li>A new lesson for every long YouTube video</li>
+              </ul>
+            </div>
+            <button class="btn btn--outline program-card__cta" type="button" data-waitlist-interest="premium" data-i18n="waitlist.cards.premium.cta">Записаться на Premium</button>
+          </article>
+
+          <article class="waitlist-card">
+            <div>
+              <span class="program-card__badge" data-i18n="waitlist.cards.packs.badge">Выгодный формат</span>
+              <h3 class="program-card__title" data-i18n="waitlist.cards.packs.title">Пакеты уроков 1-на-1</h3>
+              <p class="program-card__desc" data-i18n="waitlist.cards.packs.desc">Пакеты на 5 или 10 личных занятий с Лианой по более выгодной цене — с удобной онлайн-записью и оплатой.</p>
+              <ul class="program-list" data-waitlist-list="packs">
+                <li>5- or 10-lesson packs</li>
+                <li>Better price than single lessons</li>
+                <li>Online booking &amp; payment</li>
+              </ul>
+            </div>
+            <button class="btn btn--outline program-card__cta" type="button" data-waitlist-interest="packs" data-i18n="waitlist.cards.packs.cta">Записаться на пакеты уроков</button>
+          </article>
+        </div>
+
+        <form class="waitlist-form reveal" id="waitlist-form" novalidate>
+          <p hidden>
+            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+          </p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="waitlist-name" data-i18n="waitlist.form.nameLabel">Твоё имя</label>
+              <input
+                id="waitlist-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                data-i18n-placeholder="Например, Анна"
+                placeholder="Например, Анна"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="waitlist-email" data-i18n="waitlist.form.emailLabel">Электронная почта</label>
+              <input
+                id="waitlist-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                data-i18n-placeholder="name@email.com"
+                placeholder="name@email.com"
+              />
+            </div>
+
+            <div class="form-field form-field--full">
+              <fieldset class="waitlist-interests">
+                <legend data-i18n="waitlist.form.interestsLabel">О чём сообщить?</legend>
+                <div class="waitlist-interests__options">
+                  <label class="form-consent" for="waitlist-interest-premium">
+                    <input id="waitlist-interest-premium" name="interests" type="checkbox" value="premium" />
+                    <span data-i18n="waitlist.form.interestPremium">Inside Languages Premium (уроки + тренажёр)</span>
+                  </label>
+                  <label class="form-consent" for="waitlist-interest-packs">
+                    <input id="waitlist-interest-packs" name="interests" type="checkbox" value="packs" />
+                    <span data-i18n="waitlist.form.interestPacks">Пакеты уроков 1-на-1 (5 или 10 занятий)</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="waitlist-level" data-i18n="waitlist.form.levelLabel">Твой уровень испанского</label>
+              <select id="waitlist-level" name="level">
+                <option value="A1-A2">Beginner / Elementary (A1–A2)</option>
+                <option value="B1" selected>Intermediate (B1)</option>
+                <option value="B2">Upper-Intermediate (B2)</option>
+                <option value="unsure">Not sure of my level yet</option>
+              </select>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="waitlist-message" data-i18n="waitlist.form.messageLabel">Что бы ты хотел(а) видеть в Premium?</label>
+              <textarea
+                id="waitlist-message"
+                name="message"
+                data-i18n-placeholder="По желанию: темы, функции или цели, которые тебе важны..."
+                placeholder="По желанию: темы, функции или цели, которые тебе важны..."
+              ></textarea>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label class="form-consent" for="waitlist-consent">
+                <input id="waitlist-consent" name="waitlistConsent" type="checkbox" required />
+                <span><span data-i18n="waitlist.form.consentPrefix">Я хочу, чтобы Inside Languages написал(а) мне о запуске (несколько писем, отписаться можно в любой момент), и принимаю </span><a href="/legal/privacidad/" target="_blank" rel="noopener noreferrer" data-legal-href data-i18n="waitlist.form.consentLink">Политику конфиденциальности</a><span data-i18n="waitlist.form.consentSuffix">.</span></span>
+              </label>
+              <p class="form-gdpr-note" data-i18n="waitlist.form.gdprNotice">Оператор: Inside Languages (Нидерланды) · Цель: уведомление о запуске и предложение раннего доступа для выбранных форматов · Основание: согласие · Отозвать можно в любой момент через hello@inside-languages.com.</p>
+            </div>
+          </div>
+
+          <button class="btn btn--coral form-submit" type="submit" data-i18n="waitlist.form.submit">Встать в лист ожидания</button>
+
+          <div class="form-feedback" id="waitlist-feedback" role="status" aria-live="polite">
+            <strong data-i18n="waitlist.form.successTitle">Ты в списке! 🎉</strong>
+            <span data-i18n="waitlist.form.successBody">Спасибо! Лиана напишет тебе первой в момент запуска и пришлёт специальное предложение раннего доступа.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================================================================
          4 Pillars of Inside Languages
     ================================================================ -->
     <section class="section">
@@ -730,14 +858,21 @@
     </section>
 
     <!-- ================================================================
-         Student Voices (auto-shown once real reviews are added in js/config.js)
+         Student Voices — stat banner + real reviews from js/config.js
     ================================================================ -->
-    <section class="section section--alt reviews-section" id="reviews" hidden>
+    <section class="section section--alt reviews-section" id="reviews">
       <div class="container">
         <div class="section-header section-header--center">
           <span class="eyebrow eyebrow--coral" data-i18n="reviews.eyebrow">Отзывы учеников</span>
           <h2 class="section-title" data-i18n="reviews.title">Живые истории и реальные результаты</h2>
           <p class="section-lead" data-i18n="reviews.lead">Что говорят ученики, которые учат испанский спокойно и системно вместе с Лианой.</p>
+        </div>
+        <div class="reviews-stat reveal">
+          <div class="reviews-stat__number" data-i18n="reviews.statNumber">100+</div>
+          <div class="reviews-stat__body">
+            <p class="reviews-stat__label" data-i18n="reviews.statLabel">учеников уже учили испанский по этому методу — каждого из них Лиана вела лично.</p>
+            <div class="reviews-stat__chips" id="reviews-stat-chips"><span class="meta-chip">7 years of teaching</span><span class="meta-chip">Ages 3 to 65</span><span class="meta-chip">From A1 to B2</span></div>
+          </div>
         </div>
         <div class="reviews-grid" id="reviews-grid"></div>
       </div>
@@ -897,6 +1032,7 @@
         </div>
 
         <div class="footer-links">
+          <a href="#waitlist" data-i18n="waitlist.footerLink">Лист ожидания</a>
           <a data-youtube-channel href="https://www.youtube.com/@InsideLanguages" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a data-social="telegram" href="https://t.me/insidelanguages" target="_blank" rel="noopener noreferrer">Telegram</a>
           <a data-social="instagram" href="https://www.instagram.com/insidelanguages/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -945,8 +1081,8 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261217d"></script>
-  <script defer src="/js/translations.js?v=20261217d"></script>
-  <script defer src="/js/app.js?v=20261217d"></script>
+  <script defer src="/js/config.js?v=20261219b"></script>
+  <script defer src="/js/translations.js?v=20261219b"></script>
+  <script defer src="/js/app.js?v=20261219b"></script>
 </body>
 </html>

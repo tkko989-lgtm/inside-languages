@@ -125,6 +125,7 @@
           <h2>2. What Personal Data We Collect &amp; Why</h2>
           <ul>
             <li><strong>Intro Call / Contact Form:</strong> Your name, contact details (email or Telegram), preferred program, Spanish level, and optional learning goal. Purpose: replying to your request and scheduling your intro call. Legal basis: your explicit consent (Art. 6(1)(a) GDPR) and pre-contractual steps at your request (Art. 6(1)(b) GDPR).</li>
+            <li><strong>Waitlist (Premium &amp; Lesson Packs):</strong> Your name, email address, products of interest, Spanish level, and optional message. Purpose: notifying you when Inside Languages Premium / Lesson Packs launch and sending the related early-bird offer. Legal basis: your explicit consent (Art. 6(1)(a) GDPR), which you can withdraw anytime via <a href="mailto:${E.email}">${E.email}</a> or by replying to any email.</li>
             <li><strong>Essential Technical Delivery (Cloudflare):</strong> Standard network request metadata (such as IP address and security headers) processed transiently to serve pages securely and block abuse. Legal basis: legitimate interest in website security (Art. 6(1)(f) GDPR).</li>
             <li><strong>Optional Google Analytics 4 (Strictly Opt-In):</strong> Only loaded if you explicitly click <em>Accept analytics</em> in our cookie banner (with IP anonymization and zero ad tracking). Legal basis: explicit prior consent (Art. 6(1)(a) GDPR).</li>
             <li><strong>Browser-Only Study Progress:</strong> Your chosen language, cookie preference, Verb Trainer vocabulary, and video lesson progress are stored strictly in your own browser (<code>localStorage</code>) and are never sent to our servers.</li>
@@ -133,7 +134,7 @@
           <h2>3. Data Processors &amp; International Transfers</h2>
           <p>We do not sell your personal data. Trusted processors used strictly to operate the site include Cloudflare (hosting, security &amp; email routing), Gmail/Google Workspace (receiving your inquiry email), Google Ireland Ltd (GA4 only if you opt in), and YouTube Privacy-Enhanced Mode (<code>youtube-nocookie.com</code> only when you click play on a video). Where data is transferred outside the EEA, EU Standard Contractual Clauses (SCCs) or the EU–US Data Privacy Framework apply.</p>
           <h2>4. Retention Periods</h2>
-          <p>Intro-call inquiry emails are deleted within 12 months if you do not become a student. If you enroll in paid classes, invoicing records are kept for 7 years as required by Dutch tax law. You can clear browser-local progress at any time in your browser settings.</p>
+          <p>Intro-call inquiry emails are deleted within 12 months if you do not become a student. Waitlist data is deleted at the latest 12 months after the product launch, or immediately when you withdraw consent. If you enroll in paid classes, invoicing records are kept for 7 years as required by Dutch tax law. You can clear browser-local progress at any time in your browser settings.</p>
           <h2>5. Your GDPR / AVG Rights</h2>
           <p>Under Articles 15–22 GDPR, you have the right to access, rectify, erase, restrict, or port your personal data, object to processing, and withdraw consent at any time without affecting prior lawful processing. Email <a href="mailto:${E.email}">${E.email}</a> — we respond within 30 days.</p>
           <h2>6. Right to Lodge a Complaint</h2>
@@ -149,6 +150,7 @@
           <h2>2. Какие данные мы собираем и зачем</h2>
           <ul>
             <li><strong>Форма записи на встречу:</strong> твоё имя, контакт (email или Telegram), выбранный формат, уровень испанского и цель. Цель: ответить на заявку и согласовать время встречи. Основание: твоё согласие (ст. 6(1)(a) GDPR) и преддоговорной запрос (ст. 6(1)(b) GDPR).</li>
+            <li><strong>Лист ожидания (Premium и пакеты уроков):</strong> твоё имя, email, интересующие продукты, уровень испанского и необязательное сообщение. Цель: уведомить тебя о запуске Inside Languages Premium / пакетов уроков и отправить соответствующее предложение раннего доступа. Основание: твоё согласие (ст. 6(1)(a) GDPR), которое ты можешь отозвать в любой момент через <a href="mailto:${E.email}">${E.email}</a> или ответив на любое письмо.</li>
             <li><strong>Техническая работа сайта (Cloudflare):</strong> базовые сетевые данные запроса для безопасной доставки сайта и защиты от спама. Основание: законный интерес в безопасности (ст. 6(1)(f) GDPR).</li>
             <li><strong>Google Analytics 4 (строго по согласию):</strong> скрипт аналитики вообще не загружается, пока ты явно не нажмёшь <em>Принять аналитику</em> (без рекламных трекеров). Основание: предварительное согласие (ст. 6(1)(a) GDPR).</li>
             <li><strong>Локальный прогресс в браузере:</strong> выбранный язык, выбор cookie, словарь тренажёра глаголов и прогресс урока хранятся только в твоём браузере (<code>localStorage</code>) и не передаются на наш сервер.</li>
@@ -157,7 +159,7 @@
           <h2>3. Получатели и передача данных</h2>
           <p>Мы не продаём персональные данные. Для работы сайта используются только необходимые сервисы: Cloudflare (хостинг и пересылка писем), Gmail/Google Workspace (получение твоей заявки), Google Ireland Ltd (GA4 — только после согласия) и YouTube в приватном режиме (<code>youtube-nocookie.com</code> — только после нажатия Play). При передаче за пределы ЕЭЗ применяются Стандартные договорные положения ЕС (SCC) или EU–US Data Privacy Framework.</p>
           <h2>4. Сроки хранения</h2>
-          <p>Заявки на встречу удаляются в течение 12 месяцев, если обучение не началось. Бухгалтерские документы по оплаченным занятиям хранятся 7 лет согласно налоговому законодательству Нидерландов.</p>
+          <p>Заявки на встречу удаляются в течение 12 месяцев, если обучение не началось. Данные из листа ожидания удаляются не позднее чем через 12 месяцев после запуска продукта или сразу после отзыва твоего согласия. Бухгалтерские документы по оплаченным занятиям хранятся 7 лет согласно налоговому законодательству Нидерландов.</p>
           <h2>5. Твои права по GDPR / AVG</h2>
           <p>Ты имеешь право запросить доступ, исправление, удаление, ограничение или перенос своих данных, а также отозвать согласие в любой момент. Напиши на <a href="mailto:${E.email}">${E.email}</a> — мы ответим в течение 30 дней.</p>
           <h2>6. Право на жалобу</h2>
@@ -173,6 +175,7 @@
           <h2>2. Datos que tratamos y finalidad</h2>
           <ul>
             <li><strong>Formulario de contacto / charla gratuita:</strong> tu nombre, contacto (email o Telegram), programa, nivel y objetivo. Finalidad: responder a tu consulta y concertar la charla. Base jurídica: tu consentimiento expreso (art. 6.1.a RGPD) y medidas precontractuales a petición tuya (art. 6.1.b RGPD).</li>
+            <li><strong>Lista de espera (Premium y bonos de clases):</strong> tu nombre, correo electrónico, productos de interés, nivel de español y mensaje opcional. Finalidad: avisarte cuando lancemos Inside Languages Premium / los bonos de clases y enviarte la oferta inicial correspondiente. Base jurídica: tu consentimiento expreso (art. 6.1.a RGPD), que puedes retirar en cualquier momento escribiendo a <a href="mailto:${E.email}">${E.email}</a> o respondiendo a cualquier correo.</li>
             <li><strong>Seguridad y entrega técnica (Cloudflare):</strong> metadatos técnicos imprescindibles para servir la web de forma segura y evitar abusos. Base: interés legítimo (art. 6.1.f RGPD).</li>
             <li><strong>Google Analytics 4 opcional (estrictamente opt-in):</strong> no se carga ningún script de Google salvo que pulses explícitamente <em>Aceptar analítica</em> (sin rastreadores publicitarios). Base: consentimiento previo (art. 6.1.a RGPD).</li>
             <li><strong>Progreso guardado solo en tu navegador:</strong> el idioma, tu preferencia de cookies, tu vocabulario del entrenador y el progreso de la lección se guardan únicamente en tu navegador (<code>localStorage</code>) y no se envían a ninguna base de datos nuestra.</li>
@@ -181,7 +184,7 @@
           <h2>3. Encargados y transferencias internacionales</h2>
           <p>No vendemos tus datos. Utilizamos únicamente proveedores necesarios: Cloudflare (alojamiento, seguridad y enrutamiento de correo), Gmail/Google Workspace (recepción de consultas), Google Ireland Ltd (GA4 solo si das consentimiento) y YouTube en modo de privacidad mejorada (<code>youtube-nocookie.com</code> solo al pulsar reproducir). Cualquier transferencia fuera del EEE cuenta con Cláusulas Contractuales Tipo (SCC) o el Marco de Privacidad de Datos UE–EE. UU.</p>
           <h2>4. Plazos de conservación</h2>
-          <p>Los correos de consulta se eliminan en un máximo de 12 meses si no se contratan clases. En caso de servicios facturados, los registros fiscales se conservan 7 años conforme a la legislación fiscal de los Países Bajos.</p>
+          <p>Los correos de consulta se eliminan en un máximo de 12 meses si no se contratan clases. Los datos de la lista de espera se eliminan como máximo 12 meses después del lanzamiento del producto, o de inmediato si retiras tu consentimiento. En caso de servicios facturados, los registros fiscales se conservan 7 años conforme a la legislación fiscal de los Países Bajos.</p>
           <h2>5. Tus derechos RGPD / AVG</h2>
           <p>Puedes ejercer los derechos de acceso, rectificación, supresión, limitación, portabilidad, oposición y retirada del consentimiento en cualquier momento escribiendo a <a href="mailto:${E.email}">${E.email}</a> (plazo de respuesta: 30 días).</p>
           <h2>6. Autoridad de control</h2>

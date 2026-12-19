@@ -119,16 +119,39 @@ window.INSIDE_LANGUAGES_CONFIG = {
     },
   },
 
-  // Real Student Reviews (Step 3 plug-and-play)
-  // Add 3–5 verified student quotes below and the Student Voices section appears automatically.
+  // Real Student Reviews (add one by one as students send feedback)
+  // RULE: Only publish real reviews shared with the student's permission. No placeholder quotes.
+  // Fields:
+  //   name   — e.g. "Anna K." (initials shown in avatar circle)
+  //   level  — optional, e.g. "A2 → B1"
+  //   rating — optional integer 1–5 (shown as ★ only when provided)
+  //   result — optional localized outcome { en, ru, es }
+  //   text   — required localized quote { en, ru, es }
   // Example entry:
   // {
   //   name: "Anna K.",
   //   level: "A2 → B1",
+  //   rating: 5,
   //   result: { en: "Booked a doctor's appointment on her own", ru: "Сама записалась на приём (cita)", es: "Pidió cita médica sola" },
   //   text: { en: "...", ru: "...", es: "..." }
   // }
-  reviews: [],
+  reviews: [
+    {
+      name: "Test User",
+      level: "A2 → B1",
+      rating: 5,
+      result: {
+        en: "TEMPORARY QA ENTRY — DELETE BEFORE COMMIT",
+        ru: "ВРЕМЕННЫЙ ТЕСТОВЫЙ ОТЗЫВ — УДАЛИТЬ ПЕРЕД КОММИТОМ",
+        es: "RESEÑA DE PRUEBA TEMPORAL — BORRAR ANTES DEL COMMIT",
+      },
+      text: {
+        en: "TEMPORARY QA TEST REVIEW to verify avatar, stars, badge, quote escaping <b>safe</b>, and grid spacing alongside the invitation card.",
+        ru: "ВРЕМЕННЫЙ ТЕСТОВЫЙ ОТЗЫВ для проверки аватара, звёзд, уровня и сетки рядом с карточкой приглашения.",
+        es: "RESEÑA DE PRUEBA TEMPORAL para verificar avatar, estrellas, nivel y cuadrícula junto a la tarjeta de invitación.",
+      },
+    },
+  ],
 
   // Google Analytics 4 (GA4) — active with EU Consent Mode v2
   analytics: {

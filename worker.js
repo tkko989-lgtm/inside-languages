@@ -198,6 +198,85 @@ export default {
       }
     }
 
+    if (url.pathname === "/api/waitlist" && request.method === "POST") {
+      try {
+        const body = await request.json();
+
+        // Quietly accept honeypot spam without sending email
+        if (body?.botField) {
+          return Response.json({ ok: true }, { status: 200 });
+        }
+
+        const name = cleanHeader(body?.name);
+        const email = cleanHeader(body?.email);
+        const allowedInterests = ["premium", "packs"];
+        const interests = Array.isArray(body?.interests)
+          ? [...new Set(body.interests.map((v) => String(v || "").trim()).filter((v) => allowedInterests.includes(v)))]
+          : [];
+        const level = cleanHeader(body?.level || "Not specified");
+        const lang = cleanHeader(body?.lang || "en");
+        const message = String(body?.message || "").trim().slice(0, 1000);
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!name || !emailValid || interests.length < 1 || body?.consent !== true) {
+          return Response.json(
+            { ok: false, error: "Name, valid email, at least one interest and consent are required." },
+            { status: 400 }
+          );
+        }
+
+        const interestLabel = interests.join(" + ");
+        const textBody = [
+          "New Waitlist Signup — Inside Languages",
+          "--------------------------------------",
+          `Name:      ${name}`,
+          `Email:     ${email}`,
+          `Interests: ${interestLabel}`,
+          `Level:     ${level}`,
+          `Site Lang: ${lang}`,
+          `Consent:   Accepted (launch notification)`,
+          "",
+          "Message:",
+          message || "(none provided)",
+          "",
+          `Submitted at: ${new Date().toISOString()}`,
+        ].join("\r\n");
+
+        const encodedBody = toBase64Utf8(textBody);
+        const subjectUtf8 = `=?UTF-8?B?${toBase64Utf8(`Inside Languages — Waitlist (${interestLabel}): ${name}`)}?=`;
+        const dateStr = new Date().toUTCString();
+
+        const sendResults = await Promise.allSettled(
+          RECIPIENTS.map((recipient) => {
+            const msgId = `<${Date.now()}.${crypto.randomUUID()}@inside-languages.com>`;
+            const rawMime =
+              `From: Inside Languages <${SENDER}>\r\n` +
+              `To: ${recipient}\r\n` +
+              `Subject: ${subjectUtf8}\r\n` +
+              `Date: ${dateStr}\r\n` +
+              `Message-ID: ${msgId}\r\n` +
+              `MIME-Version: 1.0\r\n` +
+              `Content-Type: text/plain; charset=UTF-8\r\n` +
+              `Content-Transfer-Encoding: base64\r\n` +
+              `\r\n` +
+              `${encodedBody}\r\n`;
+            return env.BOOKING_EMAIL.send(new EmailMessage(SENDER, recipient, rawMime));
+          })
+        );
+
+        const delivered = sendResults.filter((r) => r.status === "fulfilled").length;
+        console.log(JSON.stringify({ event: "waitlist_joined", interests, lang, delivered }));
+
+        if (delivered === 0) {
+          throw new Error("All recipient deliveries failed");
+        }
+        return Response.json({ ok: true }, { status: 200 });
+      } catch (err) {
+        console.error(JSON.stringify({ event: "waitlist_error", message: String(err) }));
+        return Response.json({ ok: false, error: "Failed to join waitlist." }, { status: 500 });
+      }
+    }
+
     return env.ASSETS.fetch(request);
   },
 };

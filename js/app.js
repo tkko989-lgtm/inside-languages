@@ -122,6 +122,25 @@
     return path.split(".").reduce((acc, key) => (acc ? acc[key] : undefined), dict);
   }
 
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getInitials(name) {
+    const parts = String(name || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2);
+    if (parts.length === 0) return "★";
+    return parts.map((p) => p.charAt(0).toUpperCase()).join("");
+  }
+
   /* ------------------------------------------------------------------
      1. Apply Translations Across the Page
   ------------------------------------------------------------------ */
@@ -180,6 +199,7 @@
     // Re-render dynamic lists (practice, programs, pillars, shorts, creds, reviews, steps, faq)
     renderPracticeChips(dict);
     renderProgramLists(dict);
+    renderWaitlist(dict);
     renderPillars(dict);
     renderYouTubeSection(dict);
     renderCredentials(dict);
@@ -220,31 +240,66 @@
   function renderReviews(dict) {
     const section = document.getElementById("reviews");
     const grid = document.getElementById("reviews-grid");
+    const chipsEl = document.getElementById("reviews-stat-chips");
     const list = Array.isArray(CONFIG.reviews) ? CONFIG.reviews : [];
     if (!section || !grid) return;
-    if (list.length === 0) {
-      section.hidden = true;
-      return;
-    }
+
     section.hidden = false;
-    grid.innerHTML = list
+
+    if (chipsEl && Array.isArray(dict.reviews?.statChips)) {
+      chipsEl.innerHTML = dict.reviews.statChips
+        .map((chip) => `<span class="meta-chip">${escapeHtml(chip)}</span>`)
+        .join("");
+    }
+
+    grid.classList.toggle("reviews-grid--empty", list.length === 0);
+
+    const reviewCards = list
       .map((item) => {
-        const text = typeof item.text === "string" ? item.text : item.text?.[state.lang] || item.text?.en || "";
-        const result =
+        const rawText = typeof item.text === "string" ? item.text : item.text?.[state.lang] || item.text?.en || "";
+        const rawResult =
           typeof item.result === "string" ? item.result : item.result?.[state.lang] || item.result?.en || "";
+        const rawName = String(item.name || "").trim();
+        const initials = getInitials(rawName);
+        const ratingVal = Number(item.rating);
+        const hasRating = Number.isInteger(ratingVal) && ratingVal >= 1 && ratingVal <= 5;
+        const stars = hasRating ? "★".repeat(ratingVal) + "☆".repeat(5 - ratingVal) : "";
+
         return `
       <article class="review-card">
-        <p class="review-card__text">“${text}”</p>
+        <div>
+          ${hasRating ? `<div class="review-card__rating" aria-label="${ratingVal} / 5">${stars}</div>` : ""}
+          <p class="review-card__text">“${escapeHtml(rawText)}”</p>
+        </div>
         <div class="review-card__meta">
-          <div>
-            <span class="review-card__name">${item.name || ""}</span>
-            ${result ? `<span class="review-card__result">${result}</span>` : ""}
+          <div class="review-card__author">
+            <span class="review-card__avatar" aria-hidden="true">${escapeHtml(initials)}</span>
+            <div>
+              <span class="review-card__name">${escapeHtml(rawName)}</span>
+              ${rawResult ? `<span class="review-card__result">${escapeHtml(rawResult)}</span>` : ""}
+            </div>
           </div>
-          ${item.level ? `<span class="level-badge">${item.level}</span>` : ""}
+          ${item.level ? `<span class="level-badge">${escapeHtml(item.level)}</span>` : ""}
         </div>
       </article>`;
       })
       .join("");
+
+    const inviteTitle = dict.reviews?.inviteTitle || "Studied with Liana?";
+    const inviteText =
+      dict.reviews?.inviteText || "Share your story — your review helps the next student take the first calm step.";
+    const inviteCta = dict.reviews?.inviteCta || "Send your review →";
+
+    const inviteCard = `
+      <article class="review-card review-card--invite">
+        <div class="review-card__invite-body">
+          <h3 class="review-card__invite-title">${escapeHtml(inviteTitle)}</h3>
+          <p class="review-card__invite-text">${escapeHtml(inviteText)}</p>
+        </div>
+        <a class="btn btn--outline btn--sm" href="mailto:hello@inside-languages.com?subject=Review%20Inside%20Languages">${escapeHtml(inviteCta)}</a>
+      </article>`;
+
+    grid.innerHTML = reviewCards + inviteCard;
   }
 
   function renderProgramLists(dict) {
@@ -264,6 +319,26 @@
         listEl.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
       }
     });
+  }
+
+  function renderWaitlist(dict) {
+    if (!dict.waitlist || !dict.waitlist.cards) return;
+    ["premium", "packs"].forEach((id) => {
+      const card = dict.waitlist.cards[id];
+      const listEl = document.querySelector(`[data-waitlist-list="${id}"]`);
+      if (listEl && card && Array.isArray(card.bullets)) {
+        listEl.innerHTML = card.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("");
+      }
+    });
+
+    const levelSelect = document.getElementById("waitlist-level");
+    if (levelSelect && dict.booking && dict.booking.form && dict.booking.form.levelOptions) {
+      const currentVal = levelSelect.value || "B1";
+      levelSelect.innerHTML = Object.entries(dict.booking.form.levelOptions)
+        .map(([val, label]) => `<option value="${escapeHtml(val)}">${escapeHtml(label)}</option>`)
+        .join("");
+      levelSelect.value = currentVal;
+    }
   }
 
   function renderPillars(dict) {
@@ -570,6 +645,111 @@
   }
 
   /* ------------------------------------------------------------------
+     5b. Waitlist Interest Buttons & Submission Handling
+  ------------------------------------------------------------------ */
+  function initWaitlistForm() {
+    const form = document.getElementById("waitlist-form");
+    const feedback = document.getElementById("waitlist-feedback");
+    if (!form || !feedback) return;
+
+    document.querySelectorAll("[data-waitlist-interest]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const product = btn.getAttribute("data-waitlist-interest");
+        const checkbox = form.querySelector(`input[name="interests"][value="${product}"]`);
+        if (checkbox) checkbox.checked = true;
+        trackEvent("waitlist_interest_click", { product: product || "unknown" });
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        form.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "center" });
+        setTimeout(() => {
+          const nameInput = document.getElementById("waitlist-name");
+          if (nameInput) nameInput.focus();
+        }, 450);
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const dict = (I18N[state.lang] && I18N[state.lang].waitlist && I18N[state.lang].waitlist.form) || I18N.en.waitlist.form;
+      const titleEl = feedback.querySelector("strong");
+      const bodyEl = feedback.querySelector("span");
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      feedback.classList.remove("is-visible", "is-error");
+
+      if (!form.reportValidity()) return;
+
+      const formData = new FormData(form);
+      const interests = formData.getAll("interests").map((v) => String(v).trim()).filter(Boolean);
+      if (interests.length === 0) {
+        feedback.classList.add("is-visible", "is-error");
+        if (titleEl) titleEl.textContent = dict.interestsError;
+        if (bodyEl) bodyEl.textContent = "";
+        const firstBox = form.querySelector('input[name="interests"]');
+        if (firstBox) firstBox.focus();
+        return;
+      }
+
+      const email = String(formData.get("email") || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        const emailInput = document.getElementById("waitlist-email");
+        if (emailInput) emailInput.focus();
+        feedback.classList.add("is-visible", "is-error");
+        if (titleEl) titleEl.textContent = dict.errorTitle;
+        if (bodyEl) bodyEl.textContent = dict.errorBody;
+        return;
+      }
+
+      const payload = {
+        name: String(formData.get("name") || "").trim(),
+        email,
+        interests,
+        level: String(formData.get("level") || "").trim(),
+        message: String(formData.get("message") || "").trim(),
+        botField: String(formData.get("bot-field") || "").trim(),
+        consent: Boolean(formData.get("waitlistConsent")),
+        lang: state.lang,
+      };
+
+      const host = window.location.hostname;
+      const isCloudflareHost =
+        host === "inside-languages.com" ||
+        host === "www.inside-languages.com" ||
+        host.endsWith(".workers.dev");
+
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        if (isCloudflareHost) {
+          const res = await fetch("/api/waitlist", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error("Waitlist API error");
+        }
+
+        if (titleEl) titleEl.textContent = dict.successTitle;
+        if (bodyEl) bodyEl.textContent = dict.successBody;
+        feedback.classList.add("is-visible");
+        feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        trackEvent("waitlist_join", {
+          interests: interests.join(","),
+          language: state.lang,
+        });
+        form.reset();
+      } catch (_) {
+        feedback.classList.add("is-visible", "is-error");
+        if (titleEl) titleEl.textContent = dict.errorTitle;
+        if (bodyEl) bodyEl.textContent = dict.errorBody;
+        feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
      6. Navigation, Header Scroll Shadow & Scroll Reveals
   ------------------------------------------------------------------ */
   function initChrome() {
@@ -643,6 +823,7 @@
     initChrome();
     initVideoPlayer();
     initBookingFlow();
+    initWaitlistForm();
 
     // Language switcher events (buttons on single-URL pages + crawlable links on /, /ru/, /es/)
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
