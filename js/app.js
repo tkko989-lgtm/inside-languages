@@ -367,6 +367,11 @@
       drivingTagsEl.innerHTML = dict.youtube.drivingTags.map((t) => `<span class="tag-pill">${t}</span>`).join("");
     }
 
+    const thinkTagsEl = document.getElementById("video-tags-think");
+    if (thinkTagsEl && Array.isArray(dict.youtube.thinkTags)) {
+      thinkTagsEl.innerHTML = dict.youtube.thinkTags.map((t) => `<span class="tag-pill">${t}</span>`).join("");
+    }
+
     const tagsEl = document.getElementById("video-tags");
     if (tagsEl && Array.isArray(dict.youtube.tags)) {
       tagsEl.innerHTML = dict.youtube.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("");

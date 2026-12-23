@@ -17,19 +17,34 @@ window.INSIDE_LANGUAGES_CONFIG = {
   youtube: {
     channelUrl: "https://www.youtube.com/@InsideLanguages",
     handle: "@InsideLanguages",
-    featuredVideoId: "l_4Qw5Oyvog",
+    featuredVideoId: "HiUapmgAolk",
     videos: [
       {
-        id: "Pxc5zT5t38k",
-        key: "driving",
-        url: "https://www.youtube.com/watch?v=Pxc5zT5t38k",
+        id: "HiUapmgAolk",
+        key: "driving4k",
+        url: "https://www.youtube.com/watch?v=HiUapmgAolk",
+        guideUrl: "/videos/driving-in-spain/",
         phraseSheetUrl: "https://drive.google.com/file/d/1nUmrRJ0acaKHKIqKCKGVNdzbzXpGfMuW/view?usp=sharing",
+      },
+      {
+        id: "kxv_lCVvhDU",
+        key: "thinkEp1",
+        url: "https://www.youtube.com/watch?v=kxv_lCVvhDU",
+        guideUrl: "/videos/think-in-spanish-motherhood-rest/",
       },
       {
         id: "l_4Qw5Oyvog",
         key: "productivity",
         url: "https://www.youtube.com/watch?v=l_4Qw5Oyvog",
         lessonUrl: "/lessons/productividad-y-descanso/",
+        guideUrl: "/lessons/productividad-y-descanso/",
+      },
+      {
+        id: "Pxc5zT5t38k",
+        key: "driving",
+        url: "https://www.youtube.com/watch?v=Pxc5zT5t38k",
+        guideUrl: "/videos/driving-in-spain/#original-edition",
+        phraseSheetUrl: "https://drive.google.com/file/d/1nUmrRJ0acaKHKIqKCKGVNdzbzXpGfMuW/view?usp=sharing",
       },
     ],
     shorts: [

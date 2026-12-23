@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://inside-languages.com/videos/driving-in-spain/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/HiUapmgAolk/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Испанский за рулём: все команды автошколы в Испании (практика + виртуальная поездка)</video:title>
+      <video:description>26-minute Spanish driving school lesson by DELE C1 linguist Liana covering 8 real command blocks (Imperativo, Cuando puedas + Subjuntivo, Glorieta exits, Carril and ángulo muerto, Cambio de dirección vs cambio de sentido, 10 parallel parking commands, speed and pedestrians, DGT exam polite usted questions) plus a 6-situation interactive virtual drive.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/HiUapmgAolk</video:player_loc>
+      <video:duration>1561</video:duration>
+      <video:publication_date>2026-12-22T12:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://www.youtube.com/@InsideLanguages">Inside Languages</video:uploader>
+      <video:tag>Spanish driving school Spain</video:tag>
+      <video:tag>испанский за рулём</video:tag>
+      <video:tag>команды автошколы в Испании</video:tag>
+      <video:tag>Imperativo</video:tag>
+      <video:tag>Subjuntivo</video:tag>
+      <video:tag>glorieta</video:tag>
+      <video:tag>cambio de sentido</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Pxc5zT5t38k/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Учишься на права в Испании? Эти команды нужно знать!</video:title>
+      <video:description>Original 25-minute Spanish lesson by linguist Liana covering real instructor commands from practical driving lessons in Spain: turns, roundabouts (glorieta), lane changes, cambio de sentido, parallel parking, imperativo, and listening practice.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Pxc5zT5t38k</video:player_loc>
+      <video:duration>1542</video:duration>
+      <video:publication_date>2026-12-09T12:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://www.youtube.com/@InsideLanguages">Inside Languages</video:uploader>
+      <video:tag>автошкола в Испании</video:tag>
+      <video:tag>права в Испании</video:tag>
+      <video:tag>driving in Spain Spanish</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://inside-languages.com/videos/think-in-spanish-motherhood-rest/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kxv_lCVvhDU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Думаем по-испански A2–B1: 5 живых фраз о материнстве и отдыхе | Практика | Серия 1</video:title>
+      <video:description>15-minute speaking-practice lesson by linguist Liana teaching flexible Spanish expression without literal translation: desde que soy madre, me cuesta compaginar, necesito vs me hace falta vs me vendría bien, estar a solas, me da cosa tomarme un descanso, and enseñar/aprender/ayudar a tener más paciencia.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kxv_lCVvhDU</video:player_loc>
+      <video:duration>916</video:duration>
+      <video:publication_date>2026-12-17T12:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://www.youtube.com/@InsideLanguages">Inside Languages</video:uploader>
+      <video:tag>думаем по-испански</video:tag>
+      <video:tag>me da cosa</video:tag>
+      <video:tag>me vendría bien</video:tag>
+      <video:tag>me cuesta</video:tag>
+      <video:tag>Spanish A2 B1 speaking practice</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://inside-languages.com/lessons/productividad-y-descanso/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/l_4Qw5Oyvog/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Живой испанский B1–B2 | Разбор текста о продуктивности и отдыхе</video:title>
+      <video:description>41-minute B1–B2 Spanish text breakdown lesson by linguist Liana covering Pretérito Indefinido vs Imperfecto, Pluscuamperfecto, Subjuntivo, reflexive verbs, and 8 everyday idioms including dar vueltas en la cabeza, bajar el ritmo, pasar factura, and cada vez lo tengo más claro.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/l_4Qw5Oyvog</video:player_loc>
+      <video:duration>2505</video:duration>
+      <video:publication_date>2026-12-03T12:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://www.youtube.com/@InsideLanguages">Inside Languages</video:uploader>
+      <video:tag>испанский B1 B2</video:tag>
+      <video:tag>dar vueltas en la cabeza</video:tag>
+      <video:tag>bajar el ritmo</video:tag>
+      <video:tag>pasar factura</video:tag>
+      <video:tag>Everyday Spanish</video:tag>
+    </video:video>
+  </url>
+</urlset>

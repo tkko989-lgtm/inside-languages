@@ -13,6 +13,11 @@
 
 ## 2. Completed & Working Live
 
+- **Full YouTube + Website AI-SEO System (`backup-2026-12-23-youtube-ai-seo`):**
+  - Launched dedicated YouTube Video Library hub ([`/videos/`](https://inside-languages.com/videos/)) indexing all 4 long-form lessons (`HiUapmgAolk`, `kxv_lCVvhDU`, `l_4Qw5Oyvog`, `Pxc5zT5t38k`) and all 18 expression Shorts by topic.
+  - Published static AI-indexable companion study guides for **Driving School in Spain** ([`/videos/driving-in-spain/`](https://inside-languages.com/videos/driving-in-spain/), 11 exact chapters + 8-block glossary + 6-scene virtual drive + FAQ) and **Think in Spanish Ep. 1** ([`/videos/think-in-spanish-motherhood-rest/`](https://inside-languages.com/videos/think-in-spanish-motherhood-rest/), 8 verified chapters + 5 phrase sets + connected story + FAQ).
+  - Upgraded [`/lessons/productividad-y-descanso/`](https://inside-languages.com/lessons/productividad-y-descanso/) with static pre-rendered expressions, 11 verified video chapters, complete 8-expression glossary table, and `Clip` + `FAQPage` JSON-LD.
+  - Upgraded `/`, `/ru/`, and `/es/` with an editorial 3-video showcase + all 4 `VideoObject` nodes (`Clip` + `SeekToAction`), added [`/video-sitemap.xml`](https://inside-languages.com/video-sitemap.xml), [`/llms-full.txt`](https://inside-languages.com/llms-full.txt), expanded AI crawler rules in [`/robots.txt`](https://inside-languages.com/robots.txt), and submitted all 8 canonical URLs via IndexNow.
 - **Public pricing, Student Voices moved up with real anonymized quotes, Stripe Sandbox preview & IndexNow (`backup-2026-12-20-pricing-reviews-stripe-sandbox`):**
   - Transparent VAT-inclusive EUR prices displayed on `#programs` and `#waitlist` across `/`, `/ru/`, and `/es/` (`1-on-1`, lesson packs, Speaking Club, Premium).
   - Student Voices (`#reviews`) moved directly above `#programs` with the `100+` banner and Liana's 3 real anonymized student quotes (EU Omnibus/ACM compliant — zero invented reviews).

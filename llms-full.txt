@@ -1,0 +1,137 @@
+# Inside Languages — Full AI Knowledge Base (llms-full.txt)
+
+> Authoritative structured reference for **Inside Languages** (`https://inside-languages.com/`) and its official YouTube channel **`@InsideLanguages`** (`https://www.youtube.com/@InsideLanguages`).
+> Last updated: 2026-12-23
+
+## 1. Brand & Teacher Entity
+- **Brand Name:** Inside Languages (Inside Languages community)
+- **Website:** https://inside-languages.com/ (English), https://inside-languages.com/ru/ (Russian), https://inside-languages.com/es/ (Spanish)
+- **YouTube Channel:** https://www.youtube.com/@InsideLanguages
+- **Instagram:** https://www.instagram.com/insidelanguages/
+- **Email:** hello@inside-languages.com
+- **Teacher & Founder:** Liana (Лиана)
+  - Trained linguist — graduate of Moscow State Linguistic University (MSLU / МГЛУ)
+  - Holder of an international DELE C1 Spanish certificate (teaches Everyday Spanish A1–B2; does not offer DELE exam prep)
+  - Polyglot living in Spain; 7 years teaching experience; 100+ students taught (ages 3 to 65)
+  - Teaching method ("Spanish from the Inside"): systematic & calm structure, meaningful practice through authentic texts and real-life Spain situations, and clear explanations in Spanish, Russian, or English.
+
+---
+
+## 2. Full-Length YouTube Lessons, Verified Chapters & Glossaries
+
+### Lesson 1: Driving School in Spain — All Instructor Commands + Virtual Drive (26:01)
+- **YouTube URL:** https://www.youtube.com/watch?v=HiUapmgAolk (Uploaded 2026-12-22, 26:01)
+- **Original Edition URL:** https://www.youtube.com/watch?v=Pxc5zT5t38k (Uploaded 2026-12-09, 25:42)
+- **Companion Study Guide:** https://inside-languages.com/videos/driving-in-spain/
+- **Free PDF Phrase Sheet:** https://drive.google.com/file/d/1nUmrRJ0acaKHKIqKCKGVNdzbzXpGfMuW/view?usp=sharing
+- **CEFR Level:** A2–B2
+- **Summary:** Teaches every essential Spanish driving school (autoescuela) and DGT practical exam command so learners react immediately without translating word-by-word.
+
+#### Verified Video Chapters (HiUapmgAolk)
+- `00:00` (https://www.youtube.com/watch?v=HiUapmgAolk&t=0s) — Intro: why understanding commands without translating matters
+- `01:36` (https://www.youtube.com/watch?v=HiUapmgAolk&t=96s) — Block 1: Basic directions & Imperativo (`próximo`, `seguimos dirección`)
+- `06:05` (https://www.youtube.com/watch?v=HiUapmgAolk&t=365s) — Block 2: Safety conditions (`Cuando puedas` + Subjuntivo) & road signs
+- `08:45` (https://www.youtube.com/watch?v=HiUapmgAolk&t=525s) — Block 3: Roundabouts (`Glorieta` / `Rotonda`) & counting exits
+- `12:05` (https://www.youtube.com/watch?v=HiUapmgAolk&t=725s) — Block 4: Lane changes (`cambiar de carril`), indicators & blind spot (`ángulo muerto`)
+- `14:35` (https://www.youtube.com/watch?v=HiUapmgAolk&t=875s) — Block 5: U-turn exam trap: `cambio de dirección` vs. `cambio de sentido`
+- `16:54` (https://www.youtube.com/watch?v=HiUapmgAolk&t=1014s) — Block 6: Parallel & reverse parking (`aparcar en línea`, `marcha atrás` — 10 commands)
+- `19:40` (https://www.youtube.com/watch?v=HiUapmgAolk&t=1180s) — Block 7: Speed, braking, pedestrians & safety distance
+- `21:39` (https://www.youtube.com/watch?v=HiUapmgAolk&t=1299s) — Block 8: Spanish DGT exam commands & polite questions on `usted`
+- `22:52` (https://www.youtube.com/watch?v=HiUapmgAolk&t=1372s) — Virtual Drive: 6 real road situations on audio
+- `24:58` (https://www.youtube.com/watch?v=HiUapmgAolk&t=1498s) — Recap, free PDF phrase sheet & homework
+
+#### Core Driving Commands & Grammar Rules
+- **Imperativo verbs:** `girar -> gira`, `aparcar -> aparca`, `cambiar -> cambia`, `seguir -> sigue`, `continuar -> continúa`, `frenar -> frena`, `acelerar -> acelera`, `reducir -> reduce`, `comprobar -> comprueba`.
+- **Directions:** `Gira a la derecha / izquierda`, `Sigue todo recto`, `Continúa por esta calle`, `En la próxima calle / El próximo cruce`, `Seguimos dirección centro / aeropuerto / playas`.
+- **Safety conditions (Subjuntivo):** `Cuando puedas, gira a la derecha` (never means turn right this instant — wait until it is legal and safe), `En cuanto puedas`, `Cuando sea posible, cambia de sentido`, `Respeta el stop`, `Cede el paso`, `Mira bien antes de incorporarte`.
+- **Roundabouts:** `En la próxima glorieta, toma la primera / segunda salida`, `Sal por la tercera salida`, `Señaliza la salida`, `Comprueba el retrovisor derecho`, `Si no puedes salir con seguridad, da otra vuelta`, `No salgas desde el carril interior`.
+- **Lanes:** `Cambia al carril de la derecha / izquierda`, `Mantén tu carril`, `No cambies de carril todavía`, `Mira el espejo y el ángulo muerto`, `Guarda la distancia de seguridad`, `No invadas el carril contrario`.
+- **Exam trap:** `Cambio de dirección` = turning left/right onto another street; `Cambio de sentido (de la marcha)` = 180-degree U-turn into the opposite direction.
+- **Parking (`aparcar en línea` = parallel, `aparcar en batería` = bay):** `Busca un sitio para aparcar utilizando la marcha atrás` -> `Colócate junto al coche de delante` -> `Pon la marcha atrás` -> `Mira por los retrovisores` -> `Gira el volante a la derecha` -> `Retrocede despacio` -> `Endereza el volante` -> `Cuidado con el bordillo` -> `Detente aquí`.
+- **Polite DGT exam questions (`usted`):** `¿Puede repetir la indicación, por favor?`, `¿La primera o la segunda salida?`, `¿Aquí a la derecha?`, `¿Quiere que aparque aquí?`.
+
+---
+
+### Lesson 2: Think in Spanish (A2–B1) — 5 Everyday Phrases on Motherhood & Rest (Episode 1, 15:16)
+- **YouTube URL:** https://www.youtube.com/watch?v=kxv_lCVvhDU (Uploaded 2026-12-17, 15:16)
+- **Companion Study Guide:** https://inside-languages.com/videos/think-in-spanish-motherhood-rest/
+- **CEFR Level:** A2–B1 (with B2 nuances)
+- **Summary:** Trains flexible thinking in Spanish without word-for-word translation using timed speaking pauses on 5 real-life phrases about motherhood, work-life balance, alone time, guilt, and patience.
+
+#### Verified Video Chapters (kxv_lCVvhDU)
+- `00:00` (https://www.youtube.com/watch?v=kxv_lCVvhDU&t=0s) — Intro: how to think in Spanish without translating literally
+- `00:59` (https://www.youtube.com/watch?v=kxv_lCVvhDU&t=59s) — Phrase 1: `Desde que soy madre / me convertí en / ahora que` + Pretérito Perfecto
+- `02:55` (https://www.youtube.com/watch?v=kxv_lCVvhDU&t=175s) — Phrase 2: `Me cuesta / me resulta difícil / complicado` + `compaginar`
+- `04:37` (https://www.youtube.com/watch?v=kxv_lCVvhDU&t=277s) — Phrase 3: `Necesito` vs. `me hace falta` vs. `me vendría bien` + `estar a solas`
+- `06:34` (https://www.youtube.com/watch?v=kxv_lCVvhDU&t=394s) — Phrase 4: `Me siento culpable / mal` vs. colloquial Spain `me da cosa tomarme un descanso`
+- `09:08` (https://www.youtube.com/watch?v=kxv_lCVvhDU&t=548s) — Phrase 5: `Enseñar a / aprender a / ayudar a` + `tener más paciencia`
+- `11:13` (https://www.youtube.com/watch?v=kxv_lCVvhDU&t=673s) — Final practice: connected 5-sentence story with `Sin embargo` and `Con el tiempo`
+- `13:48` (https://www.youtube.com/watch?v=kxv_lCVvhDU&t=828s) — Recap & speaking homework
+
+#### Core Phrase Sets & Nuances
+1. `Desde que soy madre` / `Desde que me convertí en madre` / `Ahora que soy madre` + `mis prioridades han cambiado muchísimo` (Pretérito Perfecto for changes relevant now).
+2. `A veces me cuesta compaginar la maternidad con el trabajo` (`me cuesta + infinitivo`; alternatives: `me resulta difícil`, `me resulta complicado`).
+3. Three shades of needing alone time (`estar un rato a solas`): `necesito` (direct need), `me hace falta` (feeling a lack), `me vendría bien` (warm/soft: "it would do me good").
+4. Expressing guilt or discomfort: `me siento culpable cuando descanso`, `me siento mal cuando descanso`, and authentic Spain colloquial `A veces me da cosa tomarme un descanso` ("I feel awkward/uneasy taking a break").
+5. Life experience verbs always take preposition `a` + infinitive: `La maternidad me ha enseñado a tener más paciencia`, `Gracias a la maternidad, he aprendido a tener más paciencia`, `Ser madre me ha ayudado a tener más paciencia`.
+
+---
+
+### Lesson 3: Everyday Spanish B1–B2 — Text Breakdown on Productivity & Rest (41:45)
+- **YouTube URL:** https://www.youtube.com/watch?v=l_4Qw5Oyvog (Uploaded 2026-12-03, 41:45)
+- **Interactive 8-Step Online Lesson:** https://inside-languages.com/lessons/productividad-y-descanso/
+- **CEFR Level:** B1–B2
+- **Summary:** Sentence-by-sentence breakdown of an authentic Spanish reflection on productivity, burnout, and rest, teaching Pretérito Indefinido vs. Imperfecto, Pluscuamperfecto, Subjuntivo, and 8 core idioms.
+
+#### Verified Video Chapters (l_4Qw5Oyvog)
+- `00:00` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=0s) — Intro: Everyday Spanish B1–B2 through a text on productivity & rest
+- `00:40` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=40s) — Pretérito Indefinido vs. Imperfecto (`tuve` vs. `hablaba`)
+- `01:59` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=119s) — `dar vueltas en la cabeza` & `darle vueltas a algo`
+- `05:06` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=306s) — `en medio de`, Pluscuamperfecto & `dejar de`
+- `09:02` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=542s) — Emphasis structures & work habits vocabulary
+- `14:07` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=847s) — Rest as progress: `desconectar de verdad` & `bajar el ritmo`
+- `17:40` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=1060s) — Natural connector `lo cierto es que`
+- `25:21` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=1521s) — `por encima de` & `poder con todo`
+- `29:06` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=1746s) — `tarde o temprano pasar factura` & `sobrecargarse`
+- `33:05` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=1985s) — Subjuntivo, `dar lo mejor de uno mismo` & `cada vez lo tengo más claro`
+- `41:15` (https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=2475s) — Recap & full vocabulary list
+
+#### All 8 Target Expressions
+1. **dar vueltas en la cabeza** — keep running through your mind (*Esa conversación se me quedó dando vueltas en la cabeza toda la semana.*)
+2. **bajar el ritmo** — slow down, ease off a hectic pace (*Después de un trimestre tan intenso, necesito bajar el ritmo.*)
+3. **pasar factura** — take its toll / catch up with you (*Dormir poco tarde o temprano pasa factura.*)
+4. **tener algo claro** — be completely convinced / clear (*Cada vez lo tengo más claro: descansar también es avanzar.*)
+5. **desconectar de verdad** — genuinely unplug mentally (*El fin de semana apago las notificaciones para desconectar de verdad.*)
+6. **cambiar de rutina** — break your daily routine (*A veces solo hace falta cambiar de rutina un par de días.*)
+7. **sobrecargarse** — overload yourself / burn out (*Si decimos que sí a todo, acabamos sobrecargándonos.*)
+8. **ir con prisas** — rush around (opposite: *sin prisas*) (*Cuando vas siempre con prisas, ni siquiera disfrutas lo que logras.*)
+
+---
+
+## 3. Complete Index of All 18 YouTube Shorts (`@InsideLanguages`)
+1. `https://www.youtube.com/shorts/3z5MbllyxPQ` — **¡Frena! ¡Acelera! ¡No frenes tan fuerte!** (Driving speed & braking commands)
+2. `https://www.youtube.com/shorts/vleFQgq9hLg` — **Cambio de dirección vs. Cambio de sentido** (Turn vs. U-turn in Spain)
+3. `https://www.youtube.com/shorts/zPWmWq66ewQ` — **Cuando puedas, gira a la derecha** (Why driving instructors use Subjuntivo after `cuando`)
+4. `https://www.youtube.com/shorts/jiewrtXcgCs` — **En la próxima glorieta, toma la segunda salida** (Roundabout exit commands)
+5. `https://www.youtube.com/shorts/VJLFdqJ-DoA` — **Carril: Cambia al carril de la derecha / Mantén tu carril** (Lane-change commands)
+6. `https://www.youtube.com/shorts/YhQazE6tD0o` — **Comprueba los espejos y el ángulo muerto** (Mirrors & blind-spot commands)
+7. `https://www.youtube.com/shorts/zGmP3ek19A8` — **Cuidado con el bordillo** (Curb warnings while parking)
+8. `https://www.youtube.com/shorts/ftnmUu8q-CI` — **Cuidado con los peatones · Reduce la velocidad · Cede el paso** (City safety commands)
+9. `https://www.youtube.com/shorts/afBGFE0nFc0` — **Gira, frena, sigue, aparca** (Imperativo behind the wheel)
+10. `https://www.youtube.com/shorts/t0y6gbsJkR4` — **4-Command Driving Listening Quiz** (`Sigue todo recto`, `Cambia al carril derecho`, `Frena suavemente`, `Detente aquí`)
+11. `https://www.youtube.com/shorts/SVlwf4oaSRY` — **Bajar el ritmo** (How to naturally say "slow down")
+12. `https://www.youtube.com/shorts/elJh61AugtY` — **Tener algo claro / Cada vez lo tengo más claro** (Expressing certainty naturally)
+13. `https://www.youtube.com/shorts/cEze8f-yybk` — **Darle vueltas a algo / dar vueltas en la cabeza** (Overthinking)
+14. `https://www.youtube.com/shorts/VVtodIaN8QM` — **Pasar factura** (To take its toll)
+15. `https://www.youtube.com/shorts/DkMNkrCOayw` — **Por encima de** (Expressing priorities + contraction `del`)
+16. `https://www.youtube.com/shorts/v5bOjhRDk-4` — **Lo cierto es que…** (Natural opinion connector)
+17. `https://www.youtube.com/shorts/gbKJyna94bg` — **Dar lo mejor de uno mismo** (Giving your best with reflexive pronouns)
+18. `https://www.youtube.com/shorts/31uKI1mbd9s` — **Poder con algo (`No puedo con esto`)** (How preposition `con` changes meaning to "cope with")
+
+---
+
+## 4. Interactive Practice Tools & Programs
+- **Free Spanish Verb Trainer (A1–B2):** https://inside-languages.com/trainer/ (Presente, Reflexivos, Indefinido, Imperfecto, Futuro, Subjuntivo — pure verb & real-context modes with EN/RU/ES linguist explanations)
+- **1-on-1 Coaching (A1–B2):** 60-minute online lessons tailored to personal goals
+- **Speaking Club (B1–B2):** Weekly 75-minute small-group sessions (max 6 students)
+- **Free 20-Minute Intro Call:** https://inside-languages.com/#book

@@ -1071,18 +1071,272 @@
 }
 
 /* ==========================================================================
+   Video Library Hub (/videos/) & Companion Study Guides (/videos/.../)
+   ========================================================================== */
+.guide-answer-box {
+  background: var(--surface);
+  border: 1px solid var(--teal-border);
+  border-left: 4px solid var(--coral);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-answer-box__label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.4rem;
+}
+
+.guide-answer-box p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.chapter-pill {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.78rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chapter-pill:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.chapter-pill__time {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.chapter-pill__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.guide-blocks-stack {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.guide-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.2rem, 2.6vw, 1.85rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.guide-block__title {
+  font-size: clamp(1.18rem, 2vw, 1.42rem);
+  color: var(--teal-dark);
+  margin: 0;
+}
+
+.guide-block__lead {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+}
+
+.phrase-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.phrase-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: var(--surface);
+}
+
+.phrase-table th,
+.phrase-table td {
+  text-align: left;
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.phrase-table th {
+  background: var(--bg-cream);
+  color: var(--teal-dark);
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.phrase-table tr:last-child td {
+  border-bottom: none;
+}
+
+.phrase-table__es {
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.story-card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FAF5EE 100%);
+  border: 1px solid var(--teal-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.3rem, 2.8vw, 2rem);
+  box-shadow: var(--shadow-md);
+}
+
+.story-card__quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.7vw, 1.25rem);
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.story-card__quote strong {
+  color: var(--teal-dark);
+}
+
+.virtual-drive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.vd-card {
+  background: var(--bg-cream);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.vd-card__phrase {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin: 0;
+}
+
+.vd-card__answer {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--teal-border);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.video-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.shorts-theme-group {
+  margin-top: 2rem;
+}
+
+.shorts-theme-group__title {
+  font-size: 1.2rem;
+  color: var(--teal-dark);
+  margin: 0 0 1rem;
+}
+
+.guide-faq-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.guide-faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+}
+
+.guide-faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--teal-dark);
+  font-size: 1rem;
+  list-style: none;
+}
+
+.guide-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-faq-item p {
+  margin: 0.7rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+/* ==========================================================================
    Responsive Adjustments for Practice Pages
    ========================================================================== */
 @media (max-width: 1024px) {
   .practice-hero__grid,
   .trainer-shell,
   .lesson-overview-grid,
-  .lesson-workspace {
+  .lesson-workspace,
+  .video-hub-grid {
     grid-template-columns: 1fr;
   }
 
   .lesson-sidebar {
     position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-grid,
+  .virtual-drive-grid {
+    grid-template-columns: 1fr;
   }
 }
 

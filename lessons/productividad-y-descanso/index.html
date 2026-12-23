@@ -30,38 +30,129 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "EducationalOrganization",
+        "@id": "https://inside-languages.com/#organization",
+        "name": "Inside Languages",
+        "url": "https://inside-languages.com/",
+        "logo": "https://inside-languages.com/assets/brand-logo.jpg",
+        "sameAs": [
+          "https://www.youtube.com/@InsideLanguages",
+          "https://www.instagram.com/insidelanguages/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://inside-languages.com/#liana",
+        "name": "Liana",
+        "alternateName": "Лиана",
+        "jobTitle": "Linguist & Spanish Language Teacher",
+        "worksFor": { "@id": "https://inside-languages.com/#organization" },
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "International DELE C1 Spanish Certificate"
+        },
+        "sameAs": [
+          "https://www.youtube.com/@InsideLanguages",
+          "https://www.instagram.com/insidelanguages/"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://inside-languages.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Video Lessons", "item": "https://inside-languages.com/videos/" },
+          { "@type": "ListItem", "position": 3, "name": "Productividad y descanso (B1–B2)", "item": "https://inside-languages.com/lessons/productividad-y-descanso/" }
+        ]
+      },
+      {
         "@type": "LearningResource",
         "name": "Productividad y descanso — 8-Step Interactive Spanish Video Lesson (B1–B2)",
         "url": "https://inside-languages.com/lessons/productividad-y-descanso/",
-        "description": "Free 8-step interactive Spanish lesson built around Liana's 41-minute YouTube text breakdown covering 8 everyday Spanish expressions, past tenses, subjuntivo, listening, speaking, and personal vocabulary.",
+        "description": "Free 8-step interactive Spanish lesson built around Liana's 41-minute YouTube text breakdown covering 8 everyday Spanish expressions (dar vueltas en la cabeza, bajar el ritmo, pasar factura, tener algo claro, desconectar de verdad, cambiar de rutina, sobrecargarse, ir con prisas), past tenses, subjuntivo, listening, speaking, and personal vocabulary.",
         "educationalLevel": "B1–B2",
         "timeRequired": "PT50M",
         "inLanguage": ["es", "en", "ru"],
         "isAccessibleForFree": true,
-        "provider": {
-          "@type": "EducationalOrganization",
-          "@id": "https://inside-languages.com/#organization",
-          "name": "Inside Languages",
-          "url": "https://inside-languages.com/"
-        }
+        "author": { "@id": "https://inside-languages.com/#liana" },
+        "provider": { "@id": "https://inside-languages.com/#organization" }
       },
       {
         "@type": "VideoObject",
+        "@id": "https://inside-languages.com/lessons/productividad-y-descanso/#video-l_4Qw5Oyvog",
         "name": "Everyday Spanish B1–B2: Text Breakdown on Productivity & Rest",
-        "description": "41-minute Spanish text breakdown lesson by linguist Liana covering past tenses, reflexive verbs, subjuntivo, and idioms like dar vueltas en la cabeza, bajar el ritmo, and pasar factura.",
+        "alternateName": "Живой испанский B1–B2 | Разбор текста о продуктивности и отдыхе",
+        "description": "41-minute Spanish text breakdown lesson by linguist Liana covering Pretérito Indefinido vs Imperfecto, Pluscuamperfecto, reflexive verbs, Subjuntivo, and idioms like dar vueltas en la cabeza, bajar el ritmo, pasar factura, and cada vez lo tengo más claro.",
         "thumbnailUrl": "https://i.ytimg.com/vi/l_4Qw5Oyvog/maxresdefault.jpg",
         "uploadDate": "2026-12-03T12:00:00+01:00",
         "duration": "PT41M45S",
+        "inLanguage": ["ru", "es"],
         "embedUrl": "https://www.youtube-nocookie.com/embed/l_4Qw5Oyvog",
-        "contentUrl": "https://www.youtube.com/watch?v=l_4Qw5Oyvog"
+        "contentUrl": "https://www.youtube.com/watch?v=l_4Qw5Oyvog",
+        "author": { "@id": "https://inside-languages.com/#liana" },
+        "publisher": { "@id": "https://inside-languages.com/#organization" },
+        "potentialAction": {
+          "@type": "SeekToAction",
+          "target": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t={seek_to_second_number}s",
+          "startOffset-input": "required name=seek_to_second_number"
+        },
+        "hasPart": [
+          { "@type": "Clip", "name": "Intro — Everyday Spanish B1–B2 through a text on productivity & rest", "startOffset": 0, "endOffset": 40, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=0s" },
+          { "@type": "Clip", "name": "Pretérito Indefinido vs. Imperfecto in narration (tuve vs. hablaba)", "startOffset": 40, "endOffset": 119, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=40s" },
+          { "@type": "Clip", "name": "Idioms: dar vueltas en la cabeza & darle vueltas a algo", "startOffset": 119, "endOffset": 306, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=119s" },
+          { "@type": "Clip", "name": "En medio de, Pluscuamperfecto & dejar de + infinitivo", "startOffset": 306, "endOffset": 542, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=306s" },
+          { "@type": "Clip", "name": "Emphasis structures & everyday vocabulary on work habits", "startOffset": 542, "endOffset": 847, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=542s" },
+          { "@type": "Clip", "name": "Rest as progress: desconectar de verdad & bajar el ritmo", "startOffset": 847, "endOffset": 1060, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=847s" },
+          { "@type": "Clip", "name": "Conversational connector: lo cierto es que", "startOffset": 1060, "endOffset": 1521, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=1060s" },
+          { "@type": "Clip", "name": "Priorities & coping: por encima de & poder con todo", "startOffset": 1521, "endOffset": 1746, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=1521s" },
+          { "@type": "Clip", "name": "Burnout & consequences: tarde o temprano pasar factura & sobrecargarse", "startOffset": 1746, "endOffset": 1985, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=1746s" },
+          { "@type": "Clip", "name": "Subjuntivo in conclusions, dar lo mejor de uno mismo & cada vez lo tengo más claro", "startOffset": 1985, "endOffset": 2475, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=1985s" },
+          { "@type": "Clip", "name": "Lesson wrap-up & full vocabulary list", "startOffset": 2475, "endOffset": 2505, "url": "https://www.youtube.com/watch?v=l_4Qw5Oyvog&t=2475s" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does 'dar vueltas en la cabeza' mean in Spanish?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "'Dar vueltas en la cabeza' means an idea or conversation keeps running through your mind so you cannot stop thinking about it (e.g., 'Esa conversación se me quedó dando vueltas en la cabeza'). The closely related phrase 'darle vueltas a algo' means overthinking or mulling something over."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Spaniards naturally say 'slow down' and 'take its toll'?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Spaniards use 'bajar el ritmo' for easing off a hectic schedule or workload, and 'pasar factura' (literally 'to send the bill') when stress or lack of rest eventually catches up with you — e.g., 'Dormir poco tarde o temprano pasa factura'."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do native speakers say 'lo tengo claro' instead of 'estoy seguro'?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "'Tener algo claro' (especially 'lo tengo claro' or 'cada vez lo tengo más claro') sounds far more natural and conversational in everyday Spain Spanish when expressing conviction or clarity about a decision."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When do you use Indefinido (tuve) vs. Imperfecto (hablaba) when telling a story in Spanish?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Pretérito Indefinido ('Hace unos días tuve una conversación') for a single completed event that moves the story forward, and Pretérito Imperfecto ('El artículo hablaba sobre...') for background descriptions, themes, or ongoing context."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 
-  <link rel="stylesheet" href="/css/fonts.css?v=20261220b" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261220b" />
-  <link rel="stylesheet" href="/css/practice.css?v=20261220b" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261223a" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261223a" />
+  <link rel="stylesheet" href="/css/practice.css?v=20261223a" />
 </head>
 <body id="top">
   <header class="site-header" id="site-header">
@@ -86,6 +177,7 @@
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="nav-links">
           <li><a href="/" data-home-link data-shell-i18n="home">Home</a></li>
+          <li><a href="/videos/" data-shell-i18n="videos">Videos</a></li>
           <li><a href="/trainer/" data-shell-i18n="trainer">Verb Trainer</a></li>
           <li><a href="/lessons/productividad-y-descanso/" aria-current="page" data-shell-i18n="lesson">Video Lesson</a></li>
           <li><a href="/#programs" data-home-link data-home-hash="#programs" data-shell-i18n="programs">Programs</a></li>
@@ -205,7 +297,16 @@
 
         <div class="overview-card">
           <h2 class="overview-card__title" data-l-i18n="vistaTitle">Quick look · 8 key expressions</h2>
-          <div class="vista-grid" id="vista-grid"></div>
+          <div class="vista-grid" id="vista-grid">
+            <div class="vista-item"><div class="vista-item__left"><span class="vista-item__num">01</span><span class="vista-item__phrase">dar vueltas en la cabeza</span></div></div>
+            <div class="vista-item"><div class="vista-item__left"><span class="vista-item__num">02</span><span class="vista-item__phrase">bajar el ritmo</span></div></div>
+            <div class="vista-item"><div class="vista-item__left"><span class="vista-item__num">03</span><span class="vista-item__phrase">pasar factura</span></div></div>
+            <div class="vista-item"><div class="vista-item__left"><span class="vista-item__num">04</span><span class="vista-item__phrase">tener algo claro</span></div></div>
+            <div class="vista-item"><div class="vista-item__left"><span class="vista-item__num">05</span><span class="vista-item__phrase">desconectar de verdad</span></div></div>
+            <div class="vista-item"><div class="vista-item__left"><span class="vista-item__num">06</span><span class="vista-item__phrase">cambiar de rutina</span></div></div>
+            <div class="vista-item"><div class="vista-item__left"><span class="vista-item__num">07</span><span class="vista-item__phrase">sobrecargarse</span></div></div>
+            <div class="vista-item"><div class="vista-item__left"><span class="vista-item__num">08</span><span class="vista-item__phrase">ir con prisas</span></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -432,6 +533,71 @@
       </div>
     </section>
 
+    <!-- Static Video Chapters, Complete 8-Expression Glossary & FAQ (Always Visible to Humans & AI Search) -->
+    <section class="section section--alt" id="lesson-reference">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow--teal">Complete Reference Guide · 41:45</span>
+          <h2 class="section-title">Video Chapters, Expression Glossary &amp; Grammar FAQ</h2>
+          <p class="section-lead">Jump to any timestamp on YouTube or review all 8 B1–B2 Spanish expressions with meanings and natural examples.</p>
+        </div>
+
+        <div class="chapter-grid" style="margin-bottom:2rem;">
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=0s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">00:00</span><span class="chapter-pill__label">Intro — Everyday Spanish B1–B2 on productivity &amp; rest</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=40s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">00:40</span><span class="chapter-pill__label">Pretérito Indefinido vs. Imperfecto (tuve vs. hablaba)</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=119s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">01:59</span><span class="chapter-pill__label">«Dar vueltas en la cabeza» &amp; «darle vueltas a algo»</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=306s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">05:06</span><span class="chapter-pill__label">«En medio de», Pluscuamperfecto &amp; «dejar de»</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=542s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">09:02</span><span class="chapter-pill__label">Emphasis structures &amp; work habits vocabulary</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=847s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">14:07</span><span class="chapter-pill__label">Rest as progress: «desconectar» &amp; «bajar el ritmo»</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=1060s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">17:40</span><span class="chapter-pill__label">Natural connector: «lo cierto es que»</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=1521s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">25:21</span><span class="chapter-pill__label">Priorities &amp; coping: «por encima de» &amp; «poder con todo»</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=1746s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">29:06</span><span class="chapter-pill__label">«Tarde o temprano pasar factura» &amp; «sobrecargarse»</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=1985s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">33:05</span><span class="chapter-pill__label">Subjuntivo, «dar lo mejor de uno mismo» &amp; «cada vez lo tengo más claro»</span></a>
+          <a class="chapter-pill" href="https://www.youtube.com/watch?v=l_4Qw5Oyvog&amp;t=2475s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">41:15</span><span class="chapter-pill__label">Recap &amp; full expression list</span></a>
+        </div>
+
+        <div class="guide-block" style="margin-bottom:2rem;">
+          <h3 class="guide-block__title" style="margin-bottom:0.9rem;">All 8 Everyday Spanish Expressions (B1–B2)</h3>
+          <div class="phrase-table-wrap">
+            <table class="phrase-table">
+              <thead>
+                <tr><th>Spanish Expression</th><th>English / Russian Meaning</th><th>Natural Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="phrase-table__es">dar vueltas en la cabeza</td><td>To keep running through your mind / Крутиться в голове</td><td>Esa conversación se me quedó dando vueltas en la cabeza toda la semana.</td></tr>
+                <tr><td class="phrase-table__es">bajar el ritmo</td><td>To slow down, ease off a hectic pace / Сбавить темп, замедлиться</td><td>Después de un trimestre tan intenso, necesito bajar el ritmo.</td></tr>
+                <tr><td class="phrase-table__es">pasar factura</td><td>To take its toll / Давать о себе знать последствиями</td><td>Dormir poco tarde o temprano pasa factura.</td></tr>
+                <tr><td class="phrase-table__es">tener algo claro</td><td>To be completely clear / convinced / Чётко понимать, быть уверенным</td><td>Cada vez lo tengo más claro: descansar también es avanzar.</td></tr>
+                <tr><td class="phrase-table__es">desconectar de verdad</td><td>To genuinely unplug mentally / По-настоящему переключиться головой</td><td>El fin de semana apago las notificaciones para desconectar de verdad.</td></tr>
+                <tr><td class="phrase-table__es">cambiar de rutina</td><td>To break your daily routine / Сменить привычный ритм</td><td>A veces solo hace falta cambiar de rutina un par de días.</td></tr>
+                <tr><td class="phrase-table__es">sobrecargarse</td><td>To overload yourself / Перегружать себя</td><td>Si decimos que sí a todo, acabamos sobrecargándonos.</td></tr>
+                <tr><td class="phrase-table__es">ir con prisas</td><td>To rush around / Постоянно спешить (opposite: «sin prisas»)</td><td>Cuando vas siempre con prisas, ni siquiera disfrutas lo que logras.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="guide-faq-list" style="max-width:880px; margin-inline:auto;">
+          <details class="guide-faq-item" open>
+            <summary>What does «dar vueltas en la cabeza» mean in Spanish?</summary>
+            <p>It means an idea or conversation keeps replaying in your mind so you cannot stop thinking about it (e.g., <em>Esa conversación se me quedó dando vueltas en la cabeza</em>). The related phrase <em>darle vueltas a algo</em> means overthinking or mulling over a problem.</p>
+          </details>
+          <details class="guide-faq-item">
+            <summary>How do Spaniards naturally say «slow down» and «take its toll»?</summary>
+            <p>Use <strong>bajar el ritmo</strong> to mean easing off a busy schedule, and <strong>pasar factura</strong> (literally "to send the bill") when stress or lack of rest eventually catches up with you.</p>
+          </details>
+          <details class="guide-faq-item">
+            <summary>Why do native speakers say «lo tengo claro» instead of «estoy seguro»?</summary>
+            <p><strong>Tener algo claro</strong> (<em>lo tengo claro</em>, <em>cada vez lo tengo más claro</em>) sounds much more natural and idiomatic in everyday Spain Spanish when expressing conviction.</p>
+          </details>
+          <details class="guide-faq-item">
+            <summary>When do you use Indefinido («tuve») vs. Imperfecto («hablaba») in Spanish stories?</summary>
+            <p>Use <strong>Pretérito Indefinido</strong> (<em>tuve una conversación</em>) for a single completed event moving the story forward, and <strong>Pretérito Imperfecto</strong> (<em>el artículo hablaba sobre…</em>) for background description and context.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Bottom CTA Banner -->
     <section class="section section--teal" style="padding-block: clamp(2.8rem, 5vw, 4rem);">
       <div class="container" style="text-align:center; max-width:740px;">
@@ -474,6 +640,7 @@
 
         <div class="footer-links">
           <a href="/" data-home-link data-shell-i18n="home">Home</a>
+          <a href="/videos/" data-shell-i18n="videos">Videos</a>
           <a href="/trainer/" data-shell-i18n="trainer">Verb Trainer</a>
           <a href="https://www.youtube.com/@InsideLanguages" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://www.instagram.com/insidelanguages/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -516,9 +683,9 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261220b"></script>
-  <script defer src="/js/site-shell.js?v=20261220b"></script>
-  <script defer src="/js/lesson-data.js?v=20261220b"></script>
-  <script defer src="/js/lesson.js?v=20261220b"></script>
+  <script defer src="/js/config.js?v=20261223a"></script>
+  <script defer src="/js/site-shell.js?v=20261223a"></script>
+  <script defer src="/js/lesson-data.js?v=20261223a"></script>
+  <script defer src="/js/lesson.js?v=20261223a"></script>
 </body>
 </html>
