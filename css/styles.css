@@ -311,6 +311,24 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
+.brand__mark-picture {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand__mark--anim {
+  width: 48px;
+  height: 43px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(18, 105, 108, 0.14));
+  transition: transform 0.25s var(--ease);
+}
+
+.brand:hover .brand__mark--anim {
+  transform: scale(1.06);
+}
+
 .brand__text {
   display: flex;
   flex-direction: column;
@@ -2461,6 +2479,11 @@ h1, h2, h3, h4 {
   .brand__mark {
     width: 34px;
     height: 29px;
+  }
+
+  .brand__mark--anim {
+    width: 40px;
+    height: 36px;
   }
 
   .brand__name {
