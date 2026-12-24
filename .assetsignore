@@ -1,0 +1,12 @@
+node_modules
+.lighthouseci
+.git
+.gitignore
+.assetsignore
+package.json
+package-lock.json
+lighthouserc.json
+AGENTS.md
+project-status.md
+worker.js
+netlify.toml

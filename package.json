@@ -1,0 +1,19 @@
+{
+  "name": "inside-languages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inside Languages trilingual Spanish learning studio website",
+  "scripts": {
+    "lhci": "lhci autorun",
+    "verify:deps": "node -e \"const fs=require('fs');const v=p=>JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).version;console.log(JSON.stringify({gsap:v('gsap'),openProps:v('open-props'),webVitals:v('web-vitals'),axeCore:v('axe-core')},null,2))\""
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "open-props": "^1.7.23",
+    "web-vitals": "^6.2.3"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.18.0",
+    "axe-core": "^4.14.1"
+  }
+}
