@@ -287,7 +287,7 @@
 
   <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
   <link rel="stylesheet" href="/css/fonts.css?v=20261223b" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261223b" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261224a" />
 </head>
 <body id="top">
   <!-- ================================================================
@@ -1195,16 +1195,32 @@
       <div class="container about-grid reveal">
         <div>
           <div class="about-brand-card">
-            <img
-              class="about-brand-card__img"
-              id="about-brand-img"
-              src="/assets/brand-logo.jpg"
-              alt="Inside Languages community official brand artwork"
-              width="1024"
-              height="576"
-              loading="lazy"
-              decoding="async"
-            />
+            <div class="about-brand-card__media" id="about-brand-media">
+              <video
+                class="about-brand-card__video"
+                id="about-brand-video"
+                poster="/assets/brand-logo-poster.jpg"
+                width="1280"
+                height="720"
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="Inside Languages animated brand emblem"
+              >
+                <source src="/assets/brand-logo-motion.webm" type="video/webm" />
+                <source src="/assets/brand-logo-motion.mp4" type="video/mp4" />
+              </video>
+              <button
+                type="button"
+                class="about-brand-card__replay"
+                id="about-brand-replay"
+                aria-label="Replay logo animation"
+                title="Replay logo animation"
+                hidden
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
             <blockquote class="about-quote">
               <p data-i18n="about.quote">
                 “Rest is also a way of moving forward — and learning a language calmly is the surest way to make it truly yours.”
@@ -1540,6 +1556,6 @@
 
   <script defer src="/js/config.js?v=20261223b"></script>
   <script defer src="/js/translations.js?v=20261223b"></script>
-  <script defer src="/js/app.js?v=20261223b"></script>
+  <script defer src="/js/app.js?v=20261224a"></script>
 </body>
 </html>

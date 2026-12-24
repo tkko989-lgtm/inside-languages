@@ -230,11 +230,100 @@
 
   function renderTeacherPortrait() {
     const portrait = CONFIG.teacherPortrait;
+    if (!portrait || !portrait.enabled || !portrait.src) return;
+    const alt = (portrait.alt && portrait.alt[state.lang]) || "Liana — Inside Languages";
     const img = document.getElementById("about-brand-img");
-    if (!img || !portrait || !portrait.enabled || !portrait.src) return;
-    img.src = portrait.src;
-    img.alt = (portrait.alt && portrait.alt[state.lang]) || "Liana — Inside Languages";
-    img.classList.add("about-brand-card__img--portrait");
+    if (img) {
+      img.src = portrait.src;
+      img.alt = alt;
+      img.classList.add("about-brand-card__img--portrait");
+      return;
+    }
+    const media = document.getElementById("about-brand-media");
+    if (media) {
+      const portraitImg = document.createElement("img");
+      portraitImg.id = "about-brand-img";
+      portraitImg.className = "about-brand-card__img about-brand-card__img--portrait";
+      portraitImg.src = portrait.src;
+      portraitImg.alt = alt;
+      portraitImg.loading = "lazy";
+      portraitImg.decoding = "async";
+      media.innerHTML = "";
+      media.appendChild(portraitImg);
+    }
+  }
+
+  function initAboutBrandVideo() {
+    const video = document.getElementById("about-brand-video");
+    const replayBtn = document.getElementById("about-brand-replay");
+    if (!video || !replayBtn) return;
+
+    const labels = {
+      en: { replay: "Replay logo animation", video: "Inside Languages animated brand emblem" },
+      ru: { replay: "Повторить анимацию логотипа", video: "Анимированная эмблема Inside Languages" },
+      es: { replay: "Repetir animación del logotipo", video: "Emblema animado de Inside Languages" },
+    };
+    const l = labels[state.lang] || labels.en;
+    replayBtn.setAttribute("aria-label", l.replay);
+    replayBtn.setAttribute("title", l.replay);
+    video.setAttribute("aria-label", l.video);
+
+    let hasAutoplayed = false;
+    let isSettled = false;
+
+    const startPlayback = () => {
+      isSettled = false;
+      replayBtn.hidden = true;
+      try {
+        video.currentTime = 0;
+      } catch (e) {}
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          isSettled = true;
+          replayBtn.hidden = false;
+        });
+      }
+    };
+
+    video.addEventListener("ended", () => {
+      isSettled = true;
+      replayBtn.hidden = false;
+    });
+
+    replayBtn.addEventListener("click", startPlayback);
+
+    video.addEventListener("click", () => {
+      if (isSettled || video.paused) {
+        startPlayback();
+      }
+    });
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotionQuery.matches) {
+      isSettled = true;
+      replayBtn.hidden = false;
+      return;
+    }
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hasAutoplayed) {
+              hasAutoplayed = true;
+              obs.disconnect();
+              startPlayback();
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      obs.observe(video);
+    } else {
+      hasAutoplayed = true;
+      startPlayback();
+    }
   }
 
   function renderReviews(dict) {
@@ -832,6 +921,7 @@
     initAnalytics();
     initChrome();
     initVideoPlayer();
+    initAboutBrandVideo();
     initBookingFlow();
     initWaitlistForm();
 
