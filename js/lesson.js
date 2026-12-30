@@ -15,7 +15,39 @@
     notes: { warmup: "", writing: "" },
     timerSeconds: 60,
     timerId: null,
+    listenBlindMode: false,
   };
+
+  let activeListenAudio = null;
+  let activeListenReset = null;
+
+  function stopActiveListenAudio() {
+    if (activeListenAudio) {
+      try {
+        activeListenAudio.pause();
+      } catch (_) {}
+      activeListenAudio = null;
+    }
+    if (activeListenReset) {
+      activeListenReset();
+      activeListenReset = null;
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const s = Math.floor(sec);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }
 
   function loadLocalState() {
     try {
@@ -315,8 +347,205 @@
     });
   }
 
+  function renderListeningQuiz(containerId, items) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    stopActiveListenAudio();
+
+    const t = ui();
+    const playIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.6-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/></svg>`;
+    const pauseIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>`;
+
+    container.innerHTML = `
+      <div class="listen-toolbar">
+        <p class="listen-toolbar__intro">${escapeHtml(t.listenIntro || "")}</p>
+        <label class="listen-blind-toggle">
+          <input type="checkbox" id="listen-blind-toggle" ${state.listenBlindMode ? "checked" : ""} />
+          <span>${escapeHtml(t.listenHideText || "Audio-only mode")}</span>
+        </label>
+      </div>
+      <div class="quiz-list">
+        ${items
+          .map((item, idx) => {
+            const qText = typeof item.q === "string" ? item.q : item.q[state.lang] || item.q.en;
+            const opts = Array.isArray(item.options) ? item.options : item.options[state.lang] || item.options.en;
+            const speaker = item.speaker ? item.speaker[state.lang] || item.speaker.en : "";
+            return `
+            <div class="quiz-item quiz-item--listen" data-quiz-idx="${idx}">
+              <div class="listen-head">
+                <span class="listen-num">${idx + 1}.</span>
+                ${speaker ? `<span class="listen-speaker">${escapeHtml(speaker)}</span>` : ""}
+              </div>
+              <div class="listen-player" data-listen-player="${idx}">
+                <audio preload="metadata" src="${escapeHtml(item.audio || "")}"></audio>
+                <button class="listen-play-btn" type="button" aria-label="${escapeHtml(t.listenPlay || "Play")}" title="${escapeHtml(t.listenPlay || "Play")}">
+                  ${playIcon}
+                </button>
+                <input class="listen-seek" type="range" min="0" max="100" value="0" step="0.5" aria-label="${escapeHtml(t.listenPlay || "Audio progress")}" />
+                <span class="listen-time">0:00</span>
+                <button class="listen-speed-btn" type="button" aria-pressed="false" title="Playback speed">${escapeHtml(t.listenSpeedNormal || "1×")}</button>
+              </div>
+              <p class="quiz-item__q listen-prompt" ${state.listenBlindMode ? "hidden" : ""}>${escapeHtml(qText)}</p>
+              <div class="quiz-choices">
+                ${opts
+                  .map(
+                    (opt, oIdx) => `
+                  <button class="quiz-choice" type="button" data-q-kind="listen" data-q-idx="${idx}" data-o-idx="${oIdx}" data-o-val="${escapeHtml(opt)}">
+                    ${escapeHtml(opt)}
+                  </button>`
+                  )
+                  .join("")}
+              </div>
+              <div class="quiz-note listen-note" id="listen-note-${idx}" hidden></div>
+            </div>`;
+          })
+          .join("")}
+      </div>
+    `;
+
+    const blindToggle = container.querySelector("#listen-blind-toggle");
+    if (blindToggle) {
+      blindToggle.addEventListener("change", () => {
+        state.listenBlindMode = blindToggle.checked;
+        container.querySelectorAll(".quiz-item--listen").forEach((card) => {
+          const promptEl = card.querySelector(".listen-prompt");
+          if (!promptEl) return;
+          const answered = card.dataset.answered === "1";
+          promptEl.hidden = state.listenBlindMode && !answered;
+        });
+      });
+    }
+
+    container.querySelectorAll(".listen-player").forEach((wrap) => {
+      const audio = wrap.querySelector("audio");
+      const playBtn = wrap.querySelector(".listen-play-btn");
+      const seek = wrap.querySelector(".listen-seek");
+      const timeEl = wrap.querySelector(".listen-time");
+      const speedBtn = wrap.querySelector(".listen-speed-btn");
+      if (!audio || !playBtn || !seek || !timeEl || !speedBtn) return;
+
+      let slow = false;
+      const syncTime = () => {
+        const cur = audio.currentTime || 0;
+        const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+        if (dur > 0) {
+          seek.value = String((cur / dur) * 100);
+          timeEl.textContent = `${formatAudioTime(cur)} / ${formatAudioTime(dur)}`;
+        } else {
+          timeEl.textContent = formatAudioTime(cur);
+        }
+      };
+
+      const resetBtnUI = () => {
+        playBtn.classList.remove("is-playing");
+        playBtn.innerHTML = playIcon;
+        playBtn.setAttribute("aria-label", t.listenPlay || "Play");
+        playBtn.setAttribute("title", t.listenPlay || "Play");
+      };
+
+      audio.addEventListener("loadedmetadata", syncTime);
+      audio.addEventListener("timeupdate", syncTime);
+      audio.addEventListener("ended", () => {
+        audio.currentTime = 0;
+        syncTime();
+        resetBtnUI();
+        if (activeListenAudio === audio) {
+          activeListenAudio = null;
+          activeListenReset = null;
+        }
+      });
+
+      playBtn.addEventListener("click", () => {
+        if (!audio.paused) {
+          audio.pause();
+          resetBtnUI();
+          if (activeListenAudio === audio) {
+            activeListenAudio = null;
+            activeListenReset = null;
+          }
+          return;
+        }
+        stopActiveListenAudio();
+        audio.playbackRate = slow ? 0.8 : 1.0;
+        const p = audio.play();
+        playBtn.classList.add("is-playing");
+        playBtn.innerHTML = pauseIcon;
+        playBtn.setAttribute("aria-label", t.listenPause || "Pause");
+        playBtn.setAttribute("title", t.listenPause || "Pause");
+        activeListenAudio = audio;
+        activeListenReset = resetBtnUI;
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            resetBtnUI();
+            activeListenAudio = null;
+            activeListenReset = null;
+          });
+        }
+      });
+
+      seek.addEventListener("input", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+          syncTime();
+        }
+      });
+
+      speedBtn.addEventListener("click", () => {
+        slow = !slow;
+        audio.playbackRate = slow ? 0.8 : 1.0;
+        speedBtn.classList.toggle("is-slow", slow);
+        speedBtn.setAttribute("aria-pressed", String(slow));
+        speedBtn.textContent = slow ? t.listenSpeedSlow || "0.8×" : t.listenSpeedNormal || "1×";
+      });
+    });
+
+    container.querySelectorAll(".quiz-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-q-idx"));
+        const oVal = btn.getAttribute("data-o-val");
+        const item = items[idx];
+        const parent = btn.closest(".quiz-item");
+        if (!parent || !item) return;
+        const isCorrect = oVal === item.answer;
+        parent.dataset.answered = "1";
+
+        const promptEl = parent.querySelector(".listen-prompt");
+        if (promptEl) promptEl.hidden = false;
+
+        parent.querySelectorAll(".quiz-choice").forEach((b) => {
+          b.classList.remove("is-correct", "is-wrong");
+          const bCorrect = b.getAttribute("data-o-val") === item.answer;
+          if (b === btn) {
+            b.classList.add(isCorrect ? "is-correct" : "is-wrong");
+          } else if (!isCorrect && bCorrect) {
+            b.classList.add("is-correct");
+          }
+        });
+
+        const noteEl = document.getElementById(`listen-note-${idx}`);
+        if (noteEl) {
+          const safeTranscript = escapeHtml(item.transcript || "");
+          const safeAns = escapeHtml(item.answer || "");
+          const highlighted = safeAns
+            ? safeTranscript.replace(safeAns, `<strong>${safeAns}</strong>`)
+            : safeTranscript;
+          const noteText = item.note ? escapeHtml(item.note[state.lang] || item.note.en || "") : "";
+          noteEl.innerHTML = `
+            <div class="listen-transcript">
+              <span class="listen-transcript__label">${escapeHtml(t.listenTranscriptLabel || "Full sentence:")}</span>
+              «${highlighted}»
+            </div>
+            ${noteText ? `<div class="listen-transcript__note">${noteText}</div>` : ""}
+          `;
+          noteEl.hidden = false;
+        }
+      });
+    });
+  }
+
   function renderStep4Practica() {
     const t = ui();
+    stopActiveListenAudio();
     // Subtab labels
     document.querySelectorAll("[data-subtab-btn]").forEach((btn) => {
       const id = btn.getAttribute("data-subtab-btn");
@@ -329,7 +558,7 @@
 
     renderQuizList("subtab-vocab-body", DATA.vocabQuiz, "vocab");
     renderQuizList("subtab-comp-body", DATA.compQuiz, "comp");
-    renderQuizList("subtab-listen-body", DATA.listenQuiz, "listen");
+    renderListeningQuiz("subtab-listen-body", DATA.listenQuiz);
     renderQuizList("subtab-grammar-body", DATA.grammarQuiz, "grammar");
 
     // 4.5 Habla (Speaking Prompts + 60s Timer)
