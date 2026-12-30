@@ -45,81 +45,209 @@
      1. Living Watercolor Loop Hygiene
   ------------------------------------------------------------------ */
   function initLivingLoops() {
-    const loops = document.querySelectorAll("video.living-loop");
+    const loops = Array.from(document.querySelectorAll("video.living-loop"));
     if (!loops.length) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       loops.forEach((v) => {
         v.removeAttribute("autoplay");
+        v.dataset.animState = "paused";
+        v.closest(".med-arch")?.classList.remove("is-animating");
         v.pause();
       });
       return;
     }
 
-    const playSafe = (v) => {
-      if (!v) return;
+    const prepMuted = (v) => {
       v.muted = true;
       v.defaultMuted = true;
       v.playsInline = true;
       v.setAttribute("playsinline", "");
       v.setAttribute("muted", "");
-      const p = v.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+
+    const setLoopState = (v, shouldPlay) => {
+      const arch = v.closest(".med-arch");
+      if (shouldPlay) {
+        const wasPlaying = v.dataset.animState === "playing";
+        v.dataset.animState = "playing";
+        arch?.classList.add("is-animating");
+        if (!wasPlaying || v.paused) {
+          prepMuted(v);
+          const p = v.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      } else {
+        v.dataset.animState = "paused";
+        arch?.classList.remove("is-animating");
+        if (!v.paused) v.pause();
+      }
+    };
+
+    const evaluateLoop = (v) => {
+      if (document.visibilityState === "hidden") {
+        setLoopState(v, false);
+        return;
+      }
+
+      const headerBottom = document.getElementById("site-header")?.getBoundingClientRect().bottom || 0;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const isMobile = window.innerWidth <= 960;
+      const rect = v.getBoundingClientRect();
+      const visibleTop = Math.max(rect.top, headerBottom);
+      const visibleBottom = Math.min(rect.bottom, vh * (isMobile ? 0.94 : 0.96));
+      const visiblePx = Math.max(0, visibleBottom - visibleTop);
+      const visibleRatio = rect.height > 0 ? visiblePx / rect.height : 0;
+      const currentlyActive = v.dataset.animState === "playing";
+
+      if (v.classList.contains("hero-atelier__video")) {
+        const shouldPlay = currentlyActive
+          ? visiblePx >= (isMobile ? 110 : 80) && visibleRatio >= 0.15
+          : visiblePx >= (isMobile ? 150 : 120) && visibleRatio >= 0.22;
+        setLoopState(v, shouldPlay);
+        return;
+      }
+
+      if (v.dataset.userPaused === "1") {
+        setLoopState(v, false);
+        return;
+      }
+
+      const enterThreshold = isMobile ? 0.35 : 0.25;
+      const exitThreshold = isMobile ? 0.2 : 0.12;
+      const shouldPlay = currentlyActive ? visibleRatio >= exitThreshold : visibleRatio >= enterThreshold;
+      setLoopState(v, shouldPlay);
+    };
+
+    let rafId = 0;
+    const syncAllLoops = () => {
+      rafId = 0;
+      loops.forEach(evaluateLoop);
+    };
+    const scheduleSync = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncAllLoops);
     };
 
     loops.forEach((v) => {
-      v.muted = true;
-      v.defaultMuted = true;
-      v.playsInline = true;
-      v.setAttribute("playsinline", "");
-      v.setAttribute("muted", "");
+      prepMuted(v);
+      v.dataset.animState = "paused";
+      if (!v.classList.contains("hero-atelier__video")) {
+        v.removeAttribute("autoplay");
+        v.pause();
+      }
+      v.addEventListener("canplay", () => evaluateLoop(v));
     });
 
-    const heroVideo = document.querySelector(".hero-atelier__video");
-    if (heroVideo) {
-      playSafe(heroVideo);
-      heroVideo.addEventListener("canplay", () => playSafe(heroVideo), { once: true });
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") playSafe(heroVideo);
-      });
-
-      const unlockOnce = () => {
-        if (heroVideo.paused) playSafe(heroVideo);
-      };
-      document.addEventListener("touchstart", unlockOnce, { once: true, passive: true });
-      document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
-    }
-
     if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const v = entry.target;
-            if (entry.isIntersecting && v.dataset.userPaused !== "1") {
-              playSafe(v);
-            } else {
-              v.pause();
-            }
-          });
-        },
-        { rootMargin: "240px 0px", threshold: 0.01 }
-      );
+      const obs = new IntersectionObserver(scheduleSync, {
+        rootMargin: "0px",
+        threshold: [0, 0.15, 0.3, 0.45, 0.65],
+      });
       loops.forEach((v) => obs.observe(v));
     }
+
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        loops.forEach((v) => setLoopState(v, false));
+      } else {
+        scheduleSync();
+      }
+    });
+
+    const unlockOnce = () => syncAllLoops();
+    document.addEventListener("touchstart", unlockOnce, { once: true, passive: true });
+    document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
 
     loops.forEach((v) => {
       if (v.classList.contains("hero-atelier__video")) return;
       v.addEventListener("click", () => {
-        if (v.paused) {
+        if (v.dataset.userPaused === "1" || v.paused) {
           v.dataset.userPaused = "0";
-          playSafe(v);
+          evaluateLoop(v);
+          if (v.dataset.animState !== "playing") setLoopState(v, true);
         } else {
           v.dataset.userPaused = "1";
-          v.pause();
+          setLoopState(v, false);
         }
       });
     });
+
+    syncAllLoops();
+  }
+
+  /* ------------------------------------------------------------------
+     1c. Active Navigation Scroll Spy (Desktop Underline + Mobile Pill Sync)
+  ------------------------------------------------------------------ */
+  function initNavScrollSpy() {
+    const navWrap = document.querySelector(".site-header .nav-bar > nav");
+    const links = Array.from(document.querySelectorAll('.site-header .nav-links a[href^="#"]'));
+    if (!links.length) return;
+
+    const pairs = links
+      .map((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const target = document.getElementById(id);
+        return target ? { link, target } : null;
+      })
+      .filter(Boolean);
+
+    if (!pairs.length) return;
+
+    let activeId = null;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      if (window.scrollY < 260) {
+        if (activeId !== null) {
+          activeId = null;
+          pairs.forEach(({ link }) => link.classList.remove("is-active"));
+          if (navWrap && window.innerWidth <= 1019) {
+            navWrap.scrollTo({ left: 0, behavior: "smooth" });
+          }
+        }
+        return;
+      }
+
+      const headerH = document.getElementById("site-header")?.getBoundingClientRect().height || 80;
+      const probeY = headerH + 90;
+      let next = null;
+
+      pairs.forEach(({ target }) => {
+        const rect = target.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          if (!next || rect.top > next.top) {
+            next = { id: target.id, top: rect.top };
+          }
+        }
+      });
+
+      const nextId = next ? next.id : null;
+      if (nextId === activeId) return;
+      activeId = nextId;
+
+      pairs.forEach(({ link, target }) => {
+        const isCurrent = target.id === activeId;
+        link.classList.toggle("is-active", isCurrent);
+        if (isCurrent && navWrap && window.innerWidth <= 1019) {
+          const left =
+            link.offsetLeft - navWrap.clientWidth / 2 + link.offsetWidth / 2;
+          navWrap.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+        }
+      });
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    update();
   }
 
   /* ------------------------------------------------------------------
@@ -518,6 +646,7 @@
     setTimeout(() => {
       initLivingLoops();
       initBrandLogoScroll();
+      initNavScrollSpy();
       initPathfinder();
       initStudio();
       initProgramToggles();

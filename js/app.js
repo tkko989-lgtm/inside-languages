@@ -270,9 +270,11 @@
 
     let hasAutoplayed = false;
     let isSettled = false;
+    let leftAfterEnd = false;
 
     const startPlayback = () => {
       isSettled = false;
+      leftAfterEnd = false;
       replayBtn.hidden = true;
       try {
         video.currentTime = 0;
@@ -310,14 +312,21 @@
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting && !hasAutoplayed) {
-              hasAutoplayed = true;
-              obs.disconnect();
-              startPlayback();
+            if (entry.intersectionRatio >= 0.35) {
+              if (!hasAutoplayed || video.ended || leftAfterEnd) {
+                hasAutoplayed = true;
+                startPlayback();
+              } else if (video.paused && !isSettled) {
+                const p = video.play();
+                if (p && typeof p.catch === "function") p.catch(() => {});
+              }
+            } else if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
+              if (!video.paused) video.pause();
+              if (isSettled) leftAfterEnd = true;
             }
           });
         },
-        { threshold: 0.35 }
+        { threshold: [0, 0.15, 0.35], rootMargin: "-8% 0px -8% 0px" }
       );
       obs.observe(video);
     } else {
