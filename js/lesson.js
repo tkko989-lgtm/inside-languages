@@ -1,5 +1,5 @@
 /**
- * Inside Languages — 8-Step Interactive Video Lesson Engine (v20261230c)
+ * Inside Languages — 8-Step Interactive Video Lesson Engine (v20261230d)
  * Renders all 8 steps directly in the browser with saved progress, online notebook,
  * 6 interactive Practica sub-tabs, speaking timer, live expression detector, and Mi vocabulario.
  */
@@ -12,7 +12,7 @@
     lang: "en",
     activeSubtab: "vocab",
     completedSteps: new Set(),
-    notes: { warmup: "", writing: "" },
+    notes: { warmup: "", writing: "", reflections: "" },
     timerSeconds: 60,
     timerId: null,
     listenBlindMode: false,
@@ -57,6 +57,7 @@
       if (savedNotes && typeof savedNotes === "object") {
         state.notes.warmup = savedNotes.warmup || "";
         state.notes.writing = savedNotes.writing || "";
+        state.notes.reflections = savedNotes.reflections || "";
       }
     } catch (_) {}
   }
@@ -688,38 +689,342 @@
     });
   }
 
+  function countUsedWritingExpressions(text) {
+    const clean = stripAccents(text || "");
+    if (!clean) return 0;
+    return DATA.expressions.reduce(
+      (acc, e) => acc + (e.detect.some((kw) => clean.includes(stripAccents(kw))) ? 1 : 0),
+      0
+    );
+  }
+
+  function getWorkbookStrings() {
+    const t = ui();
+    return t.workbook || DATA.ui.en.workbook || {};
+  }
+
+  function buildPrintSheet() {
+    const t = ui();
+    const wb = getWorkbookStrings();
+    const ref = DATA.reference || {};
+    const lang = state.lang;
+    const vocab = window.IL_SHELL ? window.IL_SHELL.loadVocab() : [];
+    const savedIds = new Set(vocab.map((v) => v.id));
+    const lessonIds = new Set(DATA.expressions.map((e) => e.id));
+    const extraVocab = vocab.filter((v) => !lessonIds.has(v.id));
+
+    let sheet = document.getElementById("workbook-print-sheet");
+    if (!sheet) {
+      sheet = document.createElement("section");
+      sheet.id = "workbook-print-sheet";
+      sheet.className = "workbook-print-sheet";
+      sheet.setAttribute("aria-hidden", "true");
+      document.body.appendChild(sheet);
+    }
+    document.body.classList.add("il-workbook-print-ready");
+
+    const cols = (ref.glossaryCols && (ref.glossaryCols[lang] || ref.glossaryCols.en)) || [
+      "Spanish Expression",
+      "English Meaning",
+      "Natural Example",
+    ];
+    const step1Title = (t.stepTitles[0] && t.stepTitles[0].title) || "Antes de ver";
+    const usedCount = countUsedWritingExpressions(state.notes.writing);
+    const localeMap = { en: "en-GB", ru: "ru-RU", es: "es-ES" };
+    const dateStr = new Date().toLocaleDateString(localeMap[lang] || "en-GB", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+
+    const ruledLines = `<div class="print-ruled-lines"><span></span><span></span><span></span></div>`;
+
+    sheet.innerHTML = `
+      <header class="wps-header">
+        <div class="wps-brand">
+          <svg width="36" height="30" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="17" cy="11" r="6.2" fill="#EE7C62" />
+            <path d="M15.5 23.5C13 31 11 40.5 16.5 43.5C22 46.5 27.5 34.5 31.5 28C35.5 21.5 41.5 20.5 42.5 27.5C43.5 34.5 41.5 43.5 48 43.5C52.5 43.5 56 39.5 59 35.5" stroke="#12696C" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <div class="wps-brand__name">Inside Languages</div>
+            <div class="wps-brand__sub">inside-languages.com</div>
+          </div>
+        </div>
+        <div class="wps-title-block">
+          <h1 class="wps-title">${escapeHtml(t.title)}</h1>
+          <p class="wps-subtitle">${escapeHtml(wb.printSubtitle || "")} · ${escapeHtml(dateStr)}</p>
+        </div>
+      </header>
+
+      <div class="wps-section">
+        <h2 class="wps-section__title">${escapeHtml(wb.printCheatTitle || "")}</h2>
+        ${savedIds.size > 0 ? `<p class="wps-legend">${escapeHtml(wb.printStarLegend || "")}</p>` : ""}
+        <table class="wps-table">
+          <thead>
+            <tr>${cols.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${DATA.expressions
+              .map((expr) => {
+                const isStar = savedIds.has(expr.id);
+                const meaning = (expr.meaning && (expr.meaning[lang] || expr.meaning.en)) || "";
+                return `<tr>
+                  <td class="wps-table__es">${isStar ? `<span class="wps-star">★</span>` : ""}${escapeHtml(expr.es)}</td>
+                  <td>${escapeHtml(meaning)}</td>
+                  <td><em>${escapeHtml(expr.example)}</em></td>
+                </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wps-section">
+        <h2 class="wps-section__title">${escapeHtml(wb.printPersonalTitle || "")}</h2>
+
+        <div class="wps-note-box">
+          <h3 class="wps-note-box__title">1 · ${escapeHtml(step1Title)}</h3>
+          ${
+            state.notes.warmup.trim()
+              ? `<p class="wps-note-box__body">${escapeHtml(state.notes.warmup.trim())}</p>`
+              : ruledLines
+          }
+        </div>
+
+        <div class="wps-note-box">
+          <h3 class="wps-note-box__title">${escapeHtml(t.subtabs.write)}${
+            state.notes.writing.trim()
+              ? ` (${escapeHtml(wb.writingUsedPrefix || "")} ${usedCount}/${DATA.expressions.length})`
+              : ""
+          }</h3>
+          ${
+            state.notes.writing.trim()
+              ? `<p class="wps-note-box__body">${escapeHtml(state.notes.writing.trim())}</p>`
+              : ruledLines
+          }
+        </div>
+
+        <div class="wps-note-box">
+          <h3 class="wps-note-box__title">${escapeHtml(wb.notesTitle || "")}</h3>
+          ${
+            state.notes.reflections.trim()
+              ? `<p class="wps-note-box__body">${escapeHtml(state.notes.reflections.trim())}</p>`
+              : ruledLines
+          }
+        </div>
+      </div>
+
+      ${
+        extraVocab.length > 0
+          ? `<div class="wps-section">
+              <h2 class="wps-section__title">${escapeHtml(wb.printExtraVocabTitle || "")}</h2>
+              <ul class="wps-extra-list">
+                ${extraVocab
+                  .map(
+                    (v) =>
+                      `<li><strong>${escapeHtml(v.es)}</strong> — ${escapeHtml(
+                        (v.meaning && (v.meaning[lang] || v.meaning.en)) || ""
+                      )}</li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>`
+          : ""
+      }
+
+      <footer class="wps-footer">
+        <span>Inside Languages · Liana</span>
+        <span>inside-languages.com · YouTube @InsideLanguages · Instagram @insidelanguages</span>
+      </footer>
+    `;
+  }
+
   function renderStep6Workbook() {
     const container = document.getElementById("step-6-content");
     if (!container) return;
     const t = ui();
+    const wb = getWorkbookStrings();
+    const lang = state.lang;
     const vocab = window.IL_SHELL ? window.IL_SHELL.loadVocab() : [];
+    const exprById = new Map(DATA.expressions.map((e) => [e.id, e]));
     const step1Title = (t.stepTitles[0] && t.stepTitles[0].title) || "Antes de ver";
-    const step8Title = (t.stepTitles[7] && t.stepTitles[7].title) || "Mi vocabulario";
+    const usedCount = countUsedWritingExpressions(state.notes.writing);
+
     container.innerHTML = `
-      <p style="margin:0 0 1rem; color:var(--ink-muted); font-size:0.94rem;">${t.workbookIntro}</p>
-      <div class="quiz-list" style="margin-bottom:1.1rem;">
-        <div class="quiz-item">
-          <p class="quiz-item__q">1 · ${escapeHtml(step1Title)}</p>
-          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); white-space:pre-wrap;">${escapeHtml(state.notes.warmup || "—")}</p>
+      <div class="workbook-sheet">
+        <p style="margin:0; color:var(--ink-muted); font-size:0.94rem;">${escapeHtml(t.workbookIntro)}</p>
+
+        <div class="workbook-header">
+          <div class="workbook-meta">
+            <span class="workbook-chip">✓ ${state.completedSteps.size} / 8 ${escapeHtml(t.progressLabel)}</span>
+            <span class="workbook-chip workbook-chip--coral">★ ${vocab.length} ${escapeHtml(wb.savedBadge || "")}</span>
+          </div>
+          <div class="workbook-actions">
+            <button class="btn btn--primary btn--sm" type="button" id="btn-print-workbook">${escapeHtml(t.printBtn)}</button>
+            <button class="btn btn--outline btn--sm" type="button" id="btn-copy-workbook">${escapeHtml(wb.copyBtn || t.copyVocabBtn)}</button>
+          </div>
         </div>
-        <div class="quiz-item">
-          <p class="quiz-item__q">${escapeHtml(t.subtabs.write)}</p>
-          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); white-space:pre-wrap;">${escapeHtml(state.notes.writing || "—")}</p>
+
+        <div class="workbook-block workbook-block--notes">
+          <div class="workbook-block__head">
+            <label class="workbook-block__title" for="workbook-video-notes">${escapeHtml(wb.notesTitle || "")}</label>
+            <span class="workbook-autosave">${escapeHtml(wb.autoSaved || "")}</span>
+          </div>
+          <textarea
+            class="note-textarea workbook-textarea"
+            id="workbook-video-notes"
+            placeholder="${escapeHtml(wb.notesPlaceholder || "")}"
+          >${escapeHtml(state.notes.reflections)}</textarea>
         </div>
-        <div class="quiz-item">
-          <p class="quiz-item__q">8 · ${escapeHtml(step8Title)} (${vocab.length})</p>
-          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">${
-            vocab.length ? vocab.map((v) => escapeHtml(v.es)).join(" · ") : "—"
-          }</p>
+
+        <div class="workbook-grid">
+          <div class="workbook-card">
+            <div class="workbook-card__head">
+              <p class="workbook-block__title">1 · ${escapeHtml(step1Title)}</p>
+            </div>
+            ${
+              state.notes.warmup.trim()
+                ? `<p class="workbook-card__text">${escapeHtml(state.notes.warmup.trim())}</p>`
+                : `<div class="workbook-empty">
+                    <span>${escapeHtml(wb.warmupEmpty || "—")}</span>
+                    <button class="workbook-jump-btn" type="button" data-wb-jump="step-1">${escapeHtml(wb.warmupJump || "")}</button>
+                  </div>`
+            }
+          </div>
+
+          <div class="workbook-card">
+            <div class="workbook-card__head">
+              <p class="workbook-block__title">${escapeHtml(t.subtabs.write)}</p>
+              ${
+                state.notes.writing.trim()
+                  ? `<span class="workbook-used-pill">${usedCount} / ${DATA.expressions.length}</span>`
+                  : ""
+              }
+            </div>
+            ${
+              state.notes.writing.trim()
+                ? `<p class="workbook-card__text">${escapeHtml(state.notes.writing.trim())}</p>`
+                : `<div class="workbook-empty">
+                    <span>${escapeHtml(wb.writingEmpty || "—")}</span>
+                    <button class="workbook-jump-btn" type="button" data-wb-jump="step-4-write">${escapeHtml(wb.writingJump || "")}</button>
+                  </div>`
+            }
+          </div>
         </div>
+
+        <div class="workbook-block workbook-block--vocab">
+          <div class="workbook-block__head">
+            <p class="workbook-block__title">${escapeHtml(wb.vocabSectionTitle || "")} (${vocab.length})</p>
+          </div>
+          ${
+            vocab.length > 0
+              ? `<ul class="workbook-vocab-list">
+                  ${vocab
+                    .map((v) => {
+                      const matched = exprById.get(v.id);
+                      const meaning =
+                        (v.meaning && (v.meaning[lang] || v.meaning.en)) ||
+                        (matched && matched.meaning && (matched.meaning[lang] || matched.meaning.en)) ||
+                        "";
+                      const example = matched ? matched.example : "";
+                      return `<li class="workbook-vocab-item">
+                        <span class="workbook-vocab-item__phrase">«${escapeHtml(v.es)}»</span>
+                        ${meaning ? `<span class="workbook-vocab-item__meaning">${escapeHtml(meaning)}</span>` : ""}
+                        ${example ? `<span class="workbook-vocab-item__example">“${escapeHtml(example)}”</span>` : ""}
+                      </li>`;
+                    })
+                    .join("")}
+                </ul>`
+              : `<div class="workbook-empty">
+                  <span>${escapeHtml(wb.vocabEmptyHint || "")}</span>
+                  <button class="workbook-jump-btn" type="button" data-wb-jump="step-3">${escapeHtml(wb.vocabJump || "")}</button>
+                </div>`
+          }
+        </div>
+
+        <p class="workbook-pdf-hint">${escapeHtml(wb.pdfHint || "")}</p>
       </div>
-      <button class="btn btn--primary btn--sm" type="button" id="btn-print-workbook">${t.printBtn}</button>
     `;
+
+    const notesTa = document.getElementById("workbook-video-notes");
+    if (notesTa) {
+      notesTa.addEventListener("input", () => {
+        state.notes.reflections = notesTa.value;
+        saveNotes();
+        buildPrintSheet();
+      });
+    }
+
+    container.querySelectorAll("[data-wb-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-wb-jump");
+        if (target === "step-4-write") {
+          const step4 = document.getElementById("step-4");
+          if (step4) step4.open = true;
+          state.activeSubtab = "write";
+          renderStep4Practica();
+          if (step4) step4.scrollIntoView({ behavior: "smooth", block: "start" });
+          const writeTa = document.getElementById("lesson-writing-area");
+          if (writeTa) setTimeout(() => writeTa.focus(), 350);
+          return;
+        }
+        const el = document.getElementById(target);
+        if (el) {
+          el.open = true;
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
 
     const printBtn = document.getElementById("btn-print-workbook");
     if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
+      printBtn.addEventListener("click", () => {
+        buildPrintSheet();
+        window.IL_SHELL?.trackEvent("workbook_print", {
+          lesson_id: DATA.lessonId,
+          language: state.lang,
+        });
+        window.print();
+      });
     }
+
+    const copyBtn = document.getElementById("btn-copy-workbook");
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.addEventListener("click", async () => {
+        const lines = [
+          `Inside Languages — ${t.title} (${wb.printSubtitle || "B1–B2"})`,
+          "",
+          `1 · ${step1Title}:`,
+          state.notes.warmup.trim() || "—",
+          "",
+          `${t.subtabs.write}:`,
+          state.notes.writing.trim() || "—",
+          "",
+          `${wb.notesTitle || ""}:`,
+          state.notes.reflections.trim() || "—",
+          "",
+          `${wb.vocabSectionTitle || ""} (${vocab.length}):`,
+          ...(vocab.length
+            ? vocab.map((v) => {
+                const matched = exprById.get(v.id);
+                const meaning = (v.meaning && (v.meaning[lang] || v.meaning.en)) || "";
+                const ex = matched ? ` — "${matched.example}"` : "";
+                return `• ${v.es}: ${meaning}${ex}`;
+              })
+            : ["—"]),
+        ];
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          copyBtn.textContent = wb.copiedBtn || t.copiedNotice;
+          setTimeout(() => {
+            copyBtn.textContent = wb.copyBtn || t.copyVocabBtn;
+          }, 2000);
+        } catch (_) {}
+      });
+    }
+
+    buildPrintSheet();
   }
 
   function renderStep7Recall() {
@@ -895,6 +1200,7 @@
         saveProgress();
         renderSidebar();
         renderStepHeaders();
+        renderStep6Workbook();
       });
     });
 
