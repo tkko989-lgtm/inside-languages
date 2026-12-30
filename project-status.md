@@ -13,6 +13,15 @@
 
 ## 2. Completed & Working Live
 
+- **Mediterranean Atelier Cinematic Redesign (`backup-2026-12-30-mediterranean-atelier`):**
+  - Launched Concept 1 (**The Mediterranean Atelier**) live across [`/`](https://inside-languages.com/), [`/ru/`](https://inside-languages.com/ru/), and [`/es/`](https://inside-languages.com/es/) via modular `css/atelier.css` + `js/atelier.js` + `assets/watercolor/*` (leaving all subpages `/trainer/`, `/videos/`, `/lessons/`, and `/legal/` untouched on shared `css/styles.css`).
+  - Added full-bleed sunlit coastal watercolor hero loop (`loop-coast-panorama.mp4`) with WCAG-high-contrast veil, live phrase cycler, and above-the-fold 3-column glass trust bar.
+  - Added trilingual 3-step **45-Second Pathfinder** diagnostic (`#pathfinder`) routing into `#book` or `#waitlist` alongside a borderless living Mediterranean arch (`loop-breakfast-shutters.mp4`).
+  - Upgraded `#method` into a 2-tab **Taste-the-System Studio** (`Real Context Reader` + 3-prompt `Mini Verb Trainer`) beside the living patio notebook arch (`loop-patio-notebook.mp4`).
+  - Upgraded `#programs` with bespoke watercolor headers (`art-coaching-patio.jpg`, `art-speaking-club.jpg`, `art-premium-library.jpg`) and live Pack (`Single / 5-Pack / 10-Pack`) & Billing (`Annual / Monthly`) toggles.
+  - Added smart sticky quick-CTA bar (auto-hidden on Cookie Banner, `#pathfinder`, `#book`, and footer). Preserved animated 3D header logo (`e0573be`), `#about` animated emblem video, GA4 Consent Mode v2 (`G-CWRDSS1QDK`), ChatGPT Business Hub verification tag, JSON-LD Schema, and live `/api/contact` & `/api/waitlist` email routing.
+  - Passed `SECURITY GATE: PASS` (0 findings), 12-page SEO/shell parity audit, Cloudflare Workers deploy (`c2263f09-1591-4cae-a1cf-c5fdda43ef0d`), cache purge, and IndexNow sync (`HTTP 200`).
+  - Pre-redesign 5-second rollback baseline: Git tag `backup-2026-12-24-animated-header-logo` (`e0573be`) · Cloudflare Worker version `6c285b54-4956-44f1-9935-52565ffc6a68`.
 - **Full YouTube + Website AI-SEO System (`backup-2026-12-23-youtube-ai-seo`):**
   - Launched dedicated YouTube Video Library hub ([`/videos/`](https://inside-languages.com/videos/)) indexing all 4 long-form lessons (`HiUapmgAolk`, `kxv_lCVvhDU`, `l_4Qw5Oyvog`, `Pxc5zT5t38k`) and all 18 expression Shorts by topic.
   - Published static AI-indexable companion study guides for **Driving School in Spain** ([`/videos/driving-in-spain/`](https://inside-languages.com/videos/driving-in-spain/), 11 exact chapters + 8-block glossary + 6-scene virtual drive + FAQ) and **Think in Spanish Ep. 1** ([`/videos/think-in-spanish-motherhood-rest/`](https://inside-languages.com/videos/think-in-spanish-motherhood-rest/), 8 verified chapters + 5 phrase sets + connected story + FAQ).
