@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="es" href="https://inside-languages.com/es/" />
   <link rel="alternate" hreflang="x-default" href="https://inside-languages.com/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="preload" as="image" href="/assets/hero-illustration.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/watercolor/loop-coast-panorama.jpg" fetchpriority="high" />
 
   <!-- Open Graph / Social Share Preview (WhatsApp, Telegram, LinkedIn, Facebook) -->
   <meta property="og:type" content="website" />
@@ -286,10 +286,11 @@
   </script>
 
   <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
-  <link rel="stylesheet" href="/css/fonts.css?v=20261223b" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261224b" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261230a" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261230a" />
+  <link rel="stylesheet" href="/css/atelier.css?v=20261230b" />
 </head>
-<body id="top">
+<body id="top" class="is-atelier">
   <!-- ================================================================
        Sticky Header & Navigation
   ================================================================ -->
@@ -315,6 +316,7 @@
 
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="nav-links">
+          <li><a href="#pathfinder" data-i18n="atelier.navPathfinder">Pathfinder</a></li>
           <li><a href="#method" data-i18n="nav.method">Method</a></li>
           <li><a href="#practice" data-i18n="nav.practice">Practice</a></li>
           <li><a href="#programs" data-i18n="nav.programs">Programs</a></li>
@@ -355,29 +357,25 @@
     <!-- ================================================================
          Hero Section
     ================================================================ -->
-    <section class="hero">
-      <!-- Organic brand shapes echoing Liana's visual identity -->
-      <svg class="hero__wave hero__wave--tl" viewBox="0 0 360 220" fill="none" aria-hidden="true">
-        <path d="M-20 180C20 80 110 90 190 50C250 20 310 -10 350 -40L-40 -40Z" fill="#12696C" />
-      </svg>
-      <svg class="hero__wave hero__wave--tr" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="heroOrbMain" cx="34%" cy="30%" r="72%">
-            <stop offset="0%" stop-color="#F8C29B" />
-            <stop offset="46%" stop-color="#EE7C62" />
-            <stop offset="100%" stop-color="#D85F47" />
-          </radialGradient>
-          <radialGradient id="heroOrbHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#12696C" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#12696C" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="132" cy="186" r="118" fill="url(#heroOrbHalo)" />
-        <circle cx="174" cy="146" r="134" fill="url(#heroOrbMain)" />
-      </svg>
+    <section class="hero hero--atelier">
+      <video
+        class="hero-atelier__video living-loop"
+        poster="/assets/watercolor/loop-coast-panorama.jpg"
+        width="960"
+        height="540"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="auto"
+        aria-label="Sunlit Mediterranean coastal village illustration"
+      >
+        <source src="/assets/watercolor/loop-coast-panorama.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-atelier__veil" aria-hidden="true"></div>
 
-      <div class="container hero__grid">
-        <div>
+      <div class="container hero-atelier__inner">
+        <div class="hero-atelier__copy">
           <h1 class="hero__title">
             <span data-i18n="hero.titleStart">Your cozy space where everyday Spanish clicks into a </span><em data-i18n="hero.titleAccent">simple system</em><span data-i18n="hero.titleEnd">.</span>
           </h1>
@@ -389,40 +387,13 @@
           </p>
 
           <div class="hero__cta">
-            <a class="btn btn--coral" href="#book" data-i18n="hero.ctaPrimary">Book a Free Intro Call</a>
+            <a class="btn btn--coral" href="#pathfinder" data-i18n="atelier.heroCtaPathfinder">Find My Spanish Path (45 sec)</a>
             <a class="btn btn--outline" href="#programs" data-i18n="hero.ctaSecondary">Explore Programs</a>
-          </div>
-
-          <div class="hero__trust">
-            <div>
-              <span class="trust-item__value" data-i18n="hero.trust1Val">DELE C1 · Linguist</span>
-              <span class="trust-item__label" data-i18n="hero.trust1Label">Polyglot &amp; Spanish teacher in Spain</span>
-            </div>
-            <div>
-              <span class="trust-item__value" data-i18n="hero.trust2Val">Levels A1 – B2</span>
-              <span class="trust-item__label" data-i18n="hero.trust2Label">From first sentences to confident everyday speech</span>
-            </div>
-            <div>
-              <span class="trust-item__value" data-i18n="hero.trust3Val">All in One Place</span>
-              <span class="trust-item__label" data-i18n="hero.trust3Label">Clear structure and a warm community</span>
-            </div>
           </div>
         </div>
 
-        <div class="hero__visual">
-          <div class="hero__frame">
-            <img
-              class="hero__image"
-              src="/assets/hero-illustration.jpg"
-              alt="Sunlit Mediterranean café table with an open Spanish notebook and coffee"
-              width="960"
-              height="717"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </div>
-
-          <!-- Interactive Living-Spanish Phrase Card -->
+        <div class="hero-atelier__aside">
+          <!-- Interactive Everyday Spanish Phrase Card -->
           <div class="phrase-pill-card" id="hero-phrase-card">
             <div>
               <div class="phrase-pill-card__tag" data-i18n="hero.phraseTag">From Liana's YouTube Lesson</div>
@@ -461,12 +432,61 @@
           </div>
         </div>
       </div>
+
+      <div class="container hero-atelier__trust-wrap">
+        <div class="hero__trust">
+          <div>
+            <span class="trust-item__value" data-i18n="hero.trust1Val">DELE C1 · Linguist</span>
+            <span class="trust-item__label" data-i18n="hero.trust1Label">Polyglot &amp; Spanish teacher in Spain</span>
+          </div>
+          <div>
+            <span class="trust-item__value" data-i18n="hero.trust2Val">Levels A1 – B2</span>
+            <span class="trust-item__label" data-i18n="hero.trust2Label">From first sentences to confident everyday speech</span>
+          </div>
+          <div>
+            <span class="trust-item__value" data-i18n="hero.trust3Val">All in One Place</span>
+            <span class="trust-item__label" data-i18n="hero.trust3Label">Clear structure and a warm community</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ================================================================
-         Interactive Method Preview ("Live Context Breakdown")
+         45-Second Interactive Pathfinder Diagnostic
     ================================================================ -->
-    <section class="section section--alt" id="method">
+    <section class="section section--alt atelier-pathfinder" id="pathfinder">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow--coral" data-i18n="atelier.pathfinder.eyebrow">45-Second Diagnostic</span>
+          <h2 class="section-title" data-i18n="atelier.pathfinder.title">Find your exact Spanish rhythm</h2>
+          <p class="section-lead" data-i18n="atelier.pathfinder.lead">Answer three calm questions to get a tailored recommendation — 1-on-1 coaching, cozy weekly speaking practice, or self-paced companion lessons.</p>
+        </div>
+
+        <div class="atelier-path-grid reveal">
+          <div class="atelier-quiz-card" id="atelier-quiz-host"></div>
+          <div class="med-arch">
+            <video
+              class="living-loop"
+              poster="/assets/watercolor/loop-breakfast-shutters.jpg"
+              width="540"
+              height="960"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Open Mediterranean shutters with sunlit morning coffee"
+            >
+              <source src="/assets/watercolor/loop-breakfast-shutters.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Interactive Method Studio ("Taste the System")
+    ================================================================ -->
+    <section class="section" id="method">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow eyebrow--coral" data-i18n="lab.eyebrow">Experience the Method</span>
@@ -476,62 +496,104 @@
           </p>
         </div>
 
-        <div class="context-lab reveal">
-          <div class="context-reader">
-            <div>
-              <div class="context-reader__meta">
-                <span class="level-badge" data-i18n="lab.badge">Level B1–B2 · Productivity &amp; Rest</span>
-                <span class="context-reader__hint" data-i18n="lab.hint">Click a highlighted expression to inspect it</span>
-              </div>
+        <div class="atelier-studio-grid reveal">
+          <div class="atelier-studio-shell">
+            <div class="atelier-studio-tabs" role="tablist" aria-label="Study preview modes">
+              <button class="atelier-s-tab is-on" type="button" role="tab" aria-selected="true" data-atelier-studio="reader" data-i18n="atelier.studio.tabReader">Real Context Reader</button>
+              <button class="atelier-s-tab" type="button" role="tab" aria-selected="false" data-atelier-studio="verbs" data-i18n="atelier.studio.tabVerbs">Mini Verb Trainer</button>
+            </div>
 
-              <div class="context-sentences">
-                <p class="context-sentence">
-                  “Hace unos días tuve una conversación que
-                  <button class="phrase-btn" type="button" data-phrase-id="vueltas" aria-pressed="true">se me quedó dando vueltas en la cabeza</button>.”
-                </p>
-                <p class="context-sentence">
-                  “Para muchos fue una oportunidad de desconectar o simplemente
-                  <button class="phrase-btn" type="button" data-phrase-id="ritmo" aria-pressed="false">bajar el ritmo</button>.”
-                </p>
-                <p class="context-sentence">
-                  “Tarde o temprano, todo eso
-                  <button class="phrase-btn" type="button" data-phrase-id="factura" aria-pressed="false">pasa factura</button>.”
-                </p>
-                <p class="context-sentence">
-                  “Cada vez
-                  <button class="phrase-btn" type="button" data-phrase-id="claro" aria-pressed="false">lo tengo más claro</button>: descansar también es una forma de avanzar.”
-                </p>
+            <div id="atelier-pane-reader">
+              <div class="context-lab">
+                <div class="context-reader">
+                  <div>
+                    <div class="context-reader__meta">
+                      <span class="level-badge" data-i18n="lab.badge">Level B1–B2 · Productivity &amp; Rest</span>
+                      <span class="context-reader__hint" data-i18n="lab.hint">Click a highlighted expression to inspect it</span>
+                    </div>
+
+                    <div class="context-sentences">
+                      <p class="context-sentence">
+                        “Hace unos días tuve una conversación que
+                        <button class="phrase-btn" type="button" data-phrase-id="vueltas" aria-pressed="true">se me quedó dando vueltas en la cabeza</button>.”
+                      </p>
+                      <p class="context-sentence">
+                        “Para muchos fue una oportunidad de desconectar o simplemente
+                        <button class="phrase-btn" type="button" data-phrase-id="ritmo" aria-pressed="false">bajar el ritmo</button>.”
+                      </p>
+                      <p class="context-sentence">
+                        “Tarde o temprano, todo eso
+                        <button class="phrase-btn" type="button" data-phrase-id="factura" aria-pressed="false">pasa factura</button>.”
+                      </p>
+                      <p class="context-sentence">
+                        “Cada vez
+                        <button class="phrase-btn" type="button" data-phrase-id="claro" aria-pressed="false">lo tengo más claro</button>: descansar también es una forma de avanzar.”
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="context-reader__footer">
+                    <span data-i18n="lab.sourceNote">Excerpt adapted from Liana's 41-min breakdown on YouTube</span>
+                    <a href="#youtube" style="color: var(--teal); font-weight: 700;" data-i18n="lab.watchFull">Watch full breakdown →</a>
+                  </div>
+                </div>
+
+                <aside class="breakdown-card" aria-live="polite">
+                  <div>
+                    <span class="breakdown-card__label" data-i18n="lab.inspectorLabel">Liana's Linguist Breakdown</span>
+                    <h3 class="breakdown-card__phrase" id="breakdown-phrase">«se me quedó dando vueltas en la cabeza»</h3>
+                    <p class="breakdown-card__meaning" id="breakdown-meaning">
+                      It stayed running through my mind / I couldn't stop thinking about it.
+                    </p>
+                  </div>
+
+                  <div class="breakdown-block">
+                    <div class="breakdown-block__title" data-i18n="lab.grammarTitle">Grammar &amp; Nuance</div>
+                    <p id="breakdown-grammar">
+                      Combines «quedarse + gerundio» (continuing in a state) with «dar vueltas en la cabeza». Notice «tuve» (indefinido) for a single finished conversation vs. «hablaba» (imperfecto) to paint the background.
+                    </p>
+                  </div>
+
+                  <div class="breakdown-block">
+                    <div class="breakdown-block__title" data-i18n="lab.exampleTitle">Use it in real speech</div>
+                    <p class="breakdown-example__es" id="breakdown-example-es">“Lo que me dijiste ayer todavía me está dando vueltas en la cabeza.”</p>
+                    <p id="breakdown-example-trans">What you told me yesterday is still going round in my head.</p>
+                  </div>
+                </aside>
               </div>
             </div>
 
-            <div class="context-reader__footer">
-              <span data-i18n="lab.sourceNote">Excerpt adapted from Liana's 41-min breakdown on YouTube</span>
-              <a href="#youtube" style="color: var(--teal); font-weight: 700;" data-i18n="lab.watchFull">Watch full breakdown →</a>
+            <div id="atelier-pane-verbs" hidden>
+              <div class="atelier-vt-meta">
+                <span id="atelier-vt-count">Prompt 1 of 3</span>
+                <span id="atelier-vt-score">Score: 0 / 3</span>
+              </div>
+              <h3 class="atelier-vt-prompt" id="atelier-vt-prompt">poder · yo · presente</h3>
+              <p class="atelier-vt-sub" id="atelier-vt-sub">Choose the natural everyday form (“I can”):</p>
+              <div class="atelier-vt-choices" id="atelier-vt-choices"></div>
+              <div class="atelier-vt-feedback" id="atelier-vt-feedback" aria-live="polite">Pick an option to check your instinct immediately.</div>
+              <div class="atelier-vt-footer">
+                <a class="btn btn--outline btn--sm" href="/trainer/" data-i18n="atelier.studio.fullTrainerCta">Open Full Verb Trainer →</a>
+                <button class="btn btn--primary btn--sm" id="atelier-vt-next" type="button" hidden>Next Prompt →</button>
+              </div>
             </div>
           </div>
 
-          <aside class="breakdown-card" aria-live="polite">
-            <div>
-              <span class="breakdown-card__label" data-i18n="lab.inspectorLabel">Liana's Linguist Breakdown</span>
-              <h3 class="breakdown-card__phrase" id="breakdown-phrase">«se me quedó dando vueltas en la cabeza»</h3>
-              <p class="breakdown-card__meaning" id="breakdown-meaning">
-                It stayed running through my mind / I couldn't stop thinking about it.
-              </p>
-            </div>
-
-            <div class="breakdown-block">
-              <div class="breakdown-block__title" data-i18n="lab.grammarTitle">Grammar &amp; Nuance</div>
-              <p id="breakdown-grammar">
-                Combines «quedarse + gerundio» (continuing in a state) with «dar vueltas en la cabeza». Notice «tuve» (indefinido) for a single finished conversation vs. «hablaba» (imperfecto) to paint the background.
-              </p>
-            </div>
-
-            <div class="breakdown-block">
-              <div class="breakdown-block__title" data-i18n="lab.exampleTitle">Use it in real speech</div>
-              <p class="breakdown-example__es" id="breakdown-example-es">“Lo que me dijiste ayer todavía me está dando vueltas en la cabeza.”</p>
-              <p id="breakdown-example-trans">What you told me yesterday is still going round in my head.</p>
-            </div>
-          </aside>
+          <div class="med-arch">
+            <video
+              class="living-loop"
+              poster="/assets/watercolor/loop-patio-notebook.jpg"
+              width="540"
+              height="960"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Sunlit Spanish patio archway with open notebook and coffee"
+            >
+              <source src="/assets/watercolor/loop-patio-notebook.mp4" type="video/mp4" />
+            </video>
+          </div>
         </div>
       </div>
     </section>
@@ -626,20 +688,25 @@
           <!-- 1-on-1 Coaching -->
           <article class="program-card program-card--featured">
             <div>
+              <div class="program-card__art">
+                <img src="/assets/watercolor/art-coaching-patio.jpg" alt="Sunlit Mediterranean terrace table with open notebook and teal coffee cup" width="1200" height="670" loading="lazy" decoding="async" />
+              </div>
               <span class="program-card__badge" data-i18n="programs.cards.oneOnOne.badge">Most Popular</span>
               <h3 class="program-card__title" data-i18n="programs.cards.oneOnOne.title">1-on-1 Personal Coaching</h3>
               <p class="program-card__desc" data-i18n="programs.cards.oneOnOne.desc">
                 A completely personalized Spanish roadmap built around your goals, career, or life in Spain — with a clear structure, authentic materials, and zero rush.
               </p>
+              <div class="program-toggle" role="group" aria-label="1-on-1 coaching pack options">
+                <button type="button" data-atelier-coach="single" aria-pressed="false">Single</button>
+                <button type="button" class="is-on" data-atelier-coach="pack5" aria-pressed="true">5-Pack</button>
+                <button type="button" data-atelier-coach="pack10" aria-pressed="false">10-Pack</button>
+              </div>
               <div class="program-price">
                 <div class="program-price__row">
-                  <span class="program-price__amount" data-i18n="programs.cards.oneOnOne.priceAmount">€45</span>
-                  <span class="program-price__unit" data-i18n="programs.cards.oneOnOne.priceUnit">/ 60 min · VAT incl.</span>
+                  <span class="program-price__amount" id="atelier-coach-amount">€205</span>
+                  <span class="program-price__unit" id="atelier-coach-unit">/ 5 lessons · VAT incl.</span>
                 </div>
-                <div class="program-price__packs" data-program-packs="oneOnOne">
-                  <span class="price-pill">5-pack: €205 (€41/hr)</span>
-                  <span class="price-pill">10-pack: €390 (€39/hr)</span>
-                </div>
+                <p class="program-toggle__saving" id="atelier-coach-saving">€41 per lesson · Save €20</p>
               </div>
               <div class="program-card__meta" data-program-meta="oneOnOne">
                 <span class="meta-chip">60 min · Online</span>
@@ -661,6 +728,9 @@
           <!-- Speaking Club -->
           <article class="program-card">
             <div>
+              <div class="program-card__art">
+                <img src="/assets/watercolor/art-speaking-club.jpg" alt="Sunlit Spanish plaza café table with steaming cortado cups" width="1200" height="670" loading="lazy" decoding="async" />
+              </div>
               <span class="program-card__badge" data-i18n="programs.cards.club.badge">Community Favorite</span>
               <h3 class="program-card__title" data-i18n="programs.cards.club.title">Speaking Club (B1–B2)</h3>
               <p class="program-card__desc" data-i18n="programs.cards.club.desc">
@@ -693,17 +763,24 @@
           <!-- Context Courses -->
           <article class="program-card">
             <div>
+              <div class="program-card__art">
+                <img src="/assets/watercolor/art-premium-library.jpg" alt="Sunlit Spanish study desk with open workbook and headphones by an arched window" width="1200" height="670" loading="lazy" decoding="async" />
+              </div>
               <span class="program-card__badge" data-i18n="programs.cards.course.badge">Structured System</span>
               <h3 class="program-card__title" data-i18n="programs.cards.course.title">Context-Based Courses</h3>
               <p class="program-card__desc" data-i18n="programs.cards.course.desc">
                 Step-by-step programs that organize everything you half-know into a clear, usable system you can rely on in real conversations.
               </p>
+              <div class="program-toggle" role="group" aria-label="Premium billing cycle">
+                <button type="button" class="is-on" data-atelier-prem="annual" aria-pressed="true">Annual</button>
+                <button type="button" data-atelier-prem="monthly" aria-pressed="false">Monthly</button>
+              </div>
               <div class="program-price">
                 <div class="program-price__row">
-                  <span class="program-price__amount" data-i18n="programs.cards.course.priceAmount">€19</span>
-                  <span class="program-price__unit" data-i18n="programs.cards.course.priceUnit">/ month · VAT incl.</span>
+                  <span class="program-price__amount" id="atelier-prem-amount">€189</span>
+                  <span class="program-price__unit" id="atelier-prem-unit">/ year · VAT incl.</span>
                 </div>
-                <p class="program-price__sub" data-i18n="programs.cards.course.priceSub">Included in Inside Languages Premium · or €189/year</p>
+                <p class="program-toggle__saving" id="atelier-prem-saving">€15.75/month · Save €39 (2 months free)</p>
               </div>
               <div class="program-card__meta" data-program-meta="course">
                 <span class="meta-chip">Self-paced + Live Q&amp;A</span>
@@ -1554,8 +1631,14 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261223b"></script>
-  <script defer src="/js/translations.js?v=20261223b"></script>
-  <script defer src="/js/app.js?v=20261224a"></script>
+  <div class="atelier-sticky-cta" id="atelier-sticky-cta" role="region" aria-label="Quick pathfinder link">
+    <span class="atelier-sticky-cta__text" data-i18n="atelier.sticky.text">Not sure where to start? Take the 45-sec pathfinder.</span>
+    <a class="btn btn--coral btn--sm" href="#pathfinder" data-i18n="atelier.sticky.cta">Find My Path</a>
+  </div>
+
+  <script defer src="/js/config.js?v=20261230a"></script>
+  <script defer src="/js/translations.js?v=20261230a"></script>
+  <script defer src="/js/app.js?v=20261230a"></script>
+  <script defer src="/js/atelier.js?v=20261230b"></script>
 </body>
 </html>
