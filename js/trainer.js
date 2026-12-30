@@ -83,6 +83,7 @@
 
   function renderStaticText() {
     const dict = t();
+    if (dict.pageTitle) document.title = dict.pageTitle;
     document.querySelectorAll("[data-t-i18n]").forEach((el) => {
       const key = el.getAttribute("data-t-i18n");
       if (dict[key]) el.textContent = dict[key];
@@ -126,6 +127,7 @@
     const listEl = document.getElementById("trainer-vocab-list");
     const emptyEl = document.getElementById("trainer-vocab-empty");
     if (!listEl || !window.IL_SHELL) return;
+    const dict = t();
     const vocab = window.IL_SHELL.loadVocab();
     if (emptyEl) emptyEl.hidden = vocab.length > 0;
     listEl.innerHTML = vocab
@@ -136,7 +138,7 @@
           <strong>${item.es}</strong>
           <span>${item.meaning[state.lang] || item.meaning.en || ""}</span>
         </div>
-        <button class="icon-remove-btn" type="button" data-remove-vocab="${item.id}" aria-label="Remove">×</button>
+        <button class="icon-remove-btn" type="button" data-remove-vocab="${item.id}" aria-label="${dict.removeWord || "Remove"}">×</button>
       </li>`
       )
       .join("");

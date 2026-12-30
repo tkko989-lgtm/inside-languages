@@ -249,7 +249,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-vg-page="driving">
     <!-- Hero + Primary 4K Video Embed -->
     <section class="practice-hero">
       <svg class="hero__wave hero__wave--tr" viewBox="0 0 320 320" fill="none" aria-hidden="true">
@@ -275,28 +275,28 @@
             <span aria-hidden="true">/</span>
             <a href="/videos/" data-shell-i18n="videos">Videos</a>
             <span aria-hidden="true">/</span>
-            <span>Driving School in Spain</span>
+            <span data-vg-text="crumbCurrent">Driving School in Spain</span>
           </nav>
 
-          <span class="eyebrow eyebrow--coral">Video Study Guide · 26:01 · 11 Chapters</span>
-          <h1 class="practice-hero__title">Driving School in Spain: Essential Spanish Instructor Commands</h1>
+          <span class="eyebrow eyebrow--coral" data-vg-text="heroEyebrow">Video Study Guide · 26:01 · 11 Chapters</span>
+          <h1 class="practice-hero__title" data-vg-text="heroTitle">Driving School in Spain: Essential Spanish Instructor Commands</h1>
 
           <div class="guide-answer-box">
-            <span class="guide-answer-box__label">Quick Answer</span>
-            <p>
+            <span class="guide-answer-box__label" data-vg-text="quickLabel">Quick Answer</span>
+            <p data-vg-html="quickHtml">
               In Spanish driving schools (<em>autoescuelas</em>) and the DGT practical exam, instructors rely on short <strong>Imperativo</strong> commands (<em>gira</em>, <em>cambia de carril</em>, <em>aparca</em>) paired with safety conditions in <strong>Subjuntivo</strong> (<em>cuando puedas</em>, <em>cuando sea posible</em>). Understanding these 8 command groups directly—without translating word by word—removes road stress.
             </p>
           </div>
 
           <div class="meta-strip">
-            <span class="meta-pill">26:01 Full Lesson</span>
-            <span class="meta-pill meta-pill--coral">Levels A2–B2</span>
-            <span class="meta-pill">8 Phrase Blocks + 6-Scene Virtual Drive</span>
+            <span class="meta-pill" data-vg-text="metaDuration">26:01 Full Lesson</span>
+            <span class="meta-pill meta-pill--coral" data-vg-text="metaLevel">Levels A2–B2</span>
+            <span class="meta-pill" data-vg-text="metaBlocks">8 Phrase Blocks + 6-Scene Virtual Drive</span>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-            <a class="btn btn--coral" href="https://drive.google.com/file/d/1nUmrRJ0acaKHKIqKCKGVNdzbzXpGfMuW/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download Free Phrase Sheet (PDF) ↗</a>
-            <a class="btn btn--outline" href="/trainer/">Practice Imperativo &amp; Subjuntivo →</a>
+            <a class="btn btn--coral" href="https://drive.google.com/file/d/1nUmrRJ0acaKHKIqKCKGVNdzbzXpGfMuW/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-vg-text="heroPdfBtn">Download Free Phrase Sheet (PDF) ↗</a>
+            <a class="btn btn--outline" href="/trainer/" data-vg-text="heroTrainerBtn">Practice Imperativo &amp; Subjuntivo →</a>
           </div>
         </div>
 
@@ -305,7 +305,7 @@
             class="video-player"
             id="guide-video-player"
             data-video-id="HiUapmgAolk"
-            data-video-title="Испанский за рулём: все команды автошколы в Испании (практика + виртуальная поездка)"
+            data-video-title="Spanish for Driving School in Spain: All Instructor Commands + Virtual Drive"
             role="button"
             tabindex="0"
             aria-label="Play Liana's Driving School in Spain YouTube lesson (26:01)"
@@ -332,12 +332,12 @@
     <section class="section section--alt" id="chapters">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow eyebrow--teal">Jump to Any Moment</span>
-          <h2 class="section-title">11 Video Chapters (Timestamps)</h2>
-          <p class="section-lead">Click any timestamp to jump straight to that topic inside the video player above.</p>
+          <span class="eyebrow eyebrow--teal" data-vg-text="chaptersEyebrow">Jump to Any Moment</span>
+          <h2 class="section-title" data-vg-text="chaptersTitle">11 Video Chapters (Timestamps)</h2>
+          <p class="section-lead" data-vg-text="chaptersLead">Click any timestamp to jump straight to that topic inside the video player above.</p>
         </div>
 
-        <div class="chapter-grid">
+        <div class="chapter-grid" id="vg-chapters">
           <a class="chapter-pill" href="https://www.youtube.com/watch?v=HiUapmgAolk&amp;t=0s" data-seek-video="0" data-seek-target="guide-video-player">
             <span class="chapter-pill__time">00:00</span>
             <span class="chapter-pill__label">Intro — Why understanding commands without translating matters</span>
@@ -390,11 +390,11 @@
     <section class="section" id="glossary">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow eyebrow--coral">Complete Phrase Glossary</span>
-          <h2 class="section-title">All 8 Driving Command Blocks (Spanish · English · Russian)</h2>
+          <span class="eyebrow eyebrow--coral" data-vg-text="glossaryEyebrow">Complete Phrase Glossary</span>
+          <h2 class="section-title" data-vg-text="glossaryTitle">All 8 Driving Command Blocks</h2>
         </div>
 
-        <div class="guide-blocks-stack">
+        <div class="guide-blocks-stack" id="vg-glossary-blocks">
           <article class="guide-block" id="block-1">
             <div class="guide-block__head">
               <h3 class="guide-block__title">Block 1 · Basic Directions &amp; Imperativo (01:36)</h3>
@@ -404,15 +404,15 @@
             <div class="phrase-table-wrap">
               <table class="phrase-table">
                 <thead>
-                  <tr><th>Spanish Command</th><th>English Meaning</th><th>По-русски</th></tr>
+                  <tr><th>Spanish Command</th><th>English Meaning</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="phrase-table__es">Vamos a girar a la derecha / izquierda.</td><td>We're going to turn right / left.</td><td>Сейчас будем поворачивать направо / налево.</td></tr>
-                  <tr><td class="phrase-table__es">Gira a la derecha / a la izquierda.</td><td>Turn right / left.</td><td>Поверни направо / налево.</td></tr>
-                  <tr><td class="phrase-table__es">Sigue recto / Sigue todo recto.</td><td>Go straight / Keep going straight ahead.</td><td>Двигайся прямо / Продолжай всё время прямо.</td></tr>
-                  <tr><td class="phrase-table__es">Continúa por esta calle.</td><td>Continue along this street.</td><td>Продолжай движение по этой улице.</td></tr>
-                  <tr><td class="phrase-table__es">En la próxima calle / El próximo cruce</td><td>At the next street / The next intersection</td><td>На следующей улице / Следующий перекрёсток</td></tr>
-                  <tr><td class="phrase-table__es">Seguimos dirección centro / aeropuerto / playas.</td><td>We continue toward downtown / airport / beaches.</td><td>Продолжаем движение в направлении центра / аэропорта / пляжей.</td></tr>
+                  <tr><td class="phrase-table__es">Vamos a girar a la derecha / izquierda.</td><td>We're going to turn right / left.</td></tr>
+                  <tr><td class="phrase-table__es">Gira a la derecha / a la izquierda.</td><td>Turn right / left.</td></tr>
+                  <tr><td class="phrase-table__es">Sigue recto / Sigue todo recto.</td><td>Go straight / Keep going straight ahead.</td></tr>
+                  <tr><td class="phrase-table__es">Continúa por esta calle.</td><td>Continue along this street.</td></tr>
+                  <tr><td class="phrase-table__es">En la próxima calle / El próximo cruce</td><td>At the next street / The next intersection</td></tr>
+                  <tr><td class="phrase-table__es">Seguimos dirección centro / aeropuerto / playas.</td><td>We continue toward downtown / airport / beaches.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -427,15 +427,15 @@
             <div class="phrase-table-wrap">
               <table class="phrase-table">
                 <thead>
-                  <tr><th>Spanish Command</th><th>English Meaning</th><th>По-русски</th></tr>
+                  <tr><th>Spanish Command</th><th>English Meaning</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="phrase-table__es">Cuando puedas, gira a la derecha.</td><td>When you can safely do so, turn right.</td><td>Когда сможешь (безопасно), поверни направо.</td></tr>
-                  <tr><td class="phrase-table__es">En cuanto puedas, gira a la izquierda.</td><td>As soon as you can, turn left.</td><td>Как только появится возможность, поверни налево.</td></tr>
-                  <tr><td class="phrase-table__es">Cuando sea posible, cambia de sentido.</td><td>When possible, make a U-turn.</td><td>Когда будет возможность, развернись.</td></tr>
-                  <tr><td class="phrase-table__es">Cuando encuentres un sitio libre, aparca.</td><td>When you find a free spot, park.</td><td>Когда найдёшь свободное место, припаркуйся.</td></tr>
-                  <tr><td class="phrase-table__es">Respeta el stop. / Cede el paso.</td><td>Observe the STOP sign. / Yield.</td><td>Соблюдай знак STOP. / Уступи дорогу.</td></tr>
-                  <tr><td class="phrase-table__es">Mira bien antes de incorporarte.</td><td>Look carefully before merging into traffic.</td><td>Хорошо осмотрись перед выездом в поток.</td></tr>
+                  <tr><td class="phrase-table__es">Cuando puedas, gira a la derecha.</td><td>When you can safely do so, turn right.</td></tr>
+                  <tr><td class="phrase-table__es">En cuanto puedas, gira a la izquierda.</td><td>As soon as you can, turn left.</td></tr>
+                  <tr><td class="phrase-table__es">Cuando sea posible, cambia de sentido.</td><td>When possible, make a U-turn.</td></tr>
+                  <tr><td class="phrase-table__es">Cuando encuentres un sitio libre, aparca.</td><td>When you find a free spot, park.</td></tr>
+                  <tr><td class="phrase-table__es">Respeta el stop. / Cede el paso.</td><td>Observe the STOP sign. / Yield.</td></tr>
+                  <tr><td class="phrase-table__es">Mira bien antes de incorporarte.</td><td>Look carefully before merging into traffic.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -449,15 +449,15 @@
             <div class="phrase-table-wrap">
               <table class="phrase-table">
                 <thead>
-                  <tr><th>Spanish Command</th><th>English Meaning</th><th>По-русски</th></tr>
+                  <tr><th>Spanish Command</th><th>English Meaning</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="phrase-table__es">En la próxima glorieta, toma la primera / segunda salida.</td><td>At the next roundabout, take the 1st / 2nd exit.</td><td>На следующем круговом движении выбери 1-й / 2-й съезд.</td></tr>
-                  <tr><td class="phrase-table__es">Sal por la tercera salida.</td><td>Exit at the third exit.</td><td>Съезжай на третьем съезде.</td></tr>
-                  <tr><td class="phrase-table__es">Señaliza la salida.</td><td>Indicate your exit.</td><td>Покажи поворотником, что собираешься съехать.</td></tr>
-                  <tr><td class="phrase-table__es">Comprueba el retrovisor derecho.</td><td>Check the right mirror.</td><td>Проверь правое зеркало.</td></tr>
-                  <tr><td class="phrase-table__es">Si no puedes salir con seguridad, da otra vuelta.</td><td>If you can't exit safely, go around again.</td><td>Если не можешь безопасно съехать, сделай ещё один круг.</td></tr>
-                  <tr><td class="phrase-table__es">No salgas desde el carril interior.</td><td>Do not exit from the inner lane.</td><td>Не съезжай с внутренней полосы.</td></tr>
+                  <tr><td class="phrase-table__es">En la próxima glorieta, toma la primera / segunda salida.</td><td>At the next roundabout, take the 1st / 2nd exit.</td></tr>
+                  <tr><td class="phrase-table__es">Sal por la tercera salida.</td><td>Exit at the third exit.</td></tr>
+                  <tr><td class="phrase-table__es">Señaliza la salida.</td><td>Indicate your exit.</td></tr>
+                  <tr><td class="phrase-table__es">Comprueba el retrovisor derecho.</td><td>Check the right mirror.</td></tr>
+                  <tr><td class="phrase-table__es">Si no puedes salir con seguridad, da otra vuelta.</td><td>If you can't exit safely, go around again.</td></tr>
+                  <tr><td class="phrase-table__es">No salgas desde el carril interior.</td><td>Do not exit from the inner lane.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -471,15 +471,15 @@
             <div class="phrase-table-wrap">
               <table class="phrase-table">
                 <thead>
-                  <tr><th>Spanish Command</th><th>English Meaning</th><th>По-русски</th></tr>
+                  <tr><th>Spanish Command</th><th>English Meaning</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="phrase-table__es">Cambia al carril de la derecha / izquierda.</td><td>Change to the right / left lane.</td><td>Перестройся в правую / левую полосу.</td></tr>
-                  <tr><td class="phrase-table__es">Mantén tu carril. / No cambies de carril todavía.</td><td>Stay in your lane. / Don't change lanes yet.</td><td>Оставайся в своей полосе. / Пока не перестраивайся.</td></tr>
-                  <tr><td class="phrase-table__es">Mira el espejo y el ángulo muerto.</td><td>Check the mirror and your blind spot.</td><td>Проверь зеркало и слепую зону.</td></tr>
-                  <tr><td class="phrase-table__es">Señaliza antes de cambiar de carril.</td><td>Signal before changing lanes.</td><td>Покажи поворотник перед перестроением.</td></tr>
-                  <tr><td class="phrase-table__es">Guarda la distancia de seguridad.</td><td>Keep a safe following distance.</td><td>Соблюдай безопасную дистанцию.</td></tr>
-                  <tr><td class="phrase-table__es">No invadas el carril contrario.</td><td>Do not cross into the oncoming lane.</td><td>Не выезжай на встречную полосу.</td></tr>
+                  <tr><td class="phrase-table__es">Cambia al carril de la derecha / izquierda.</td><td>Change to the right / left lane.</td></tr>
+                  <tr><td class="phrase-table__es">Mantén tu carril. / No cambies de carril todavía.</td><td>Stay in your lane. / Don't change lanes yet.</td></tr>
+                  <tr><td class="phrase-table__es">Mira el espejo y el ángulo muerto.</td><td>Check the mirror and your blind spot.</td></tr>
+                  <tr><td class="phrase-table__es">Señaliza antes de cambiar de carril.</td><td>Signal before changing lanes.</td></tr>
+                  <tr><td class="phrase-table__es">Guarda la distancia de seguridad.</td><td>Keep a safe following distance.</td></tr>
+                  <tr><td class="phrase-table__es">No invadas el carril contrario.</td><td>Do not cross into the oncoming lane.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -493,13 +493,13 @@
             <div class="phrase-table-wrap">
               <table class="phrase-table">
                 <thead>
-                  <tr><th>Spanish Command</th><th>English Meaning</th><th>По-русски</th></tr>
+                  <tr><th>Spanish Command</th><th>English Meaning</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="phrase-table__es">Cambio de dirección</td><td>Change of direction (turning left or right onto another street)</td><td>Изменение направления (поворот на другую улицу)</td></tr>
-                  <tr><td class="phrase-table__es">Cambio de sentido (de la marcha)</td><td>U-turn (180° turn into the opposite direction)</td><td>Разворот (в противоположную сторону)</td></tr>
-                  <tr><td class="phrase-table__es">Busca un lugar permitido para cambiar de sentido.</td><td>Find a permitted place to make a U-turn.</td><td>Найди место, где разрешено развернуться.</td></tr>
-                  <tr><td class="phrase-table__es">Aquí no se puede cambiar de sentido.</td><td>You cannot make a U-turn here.</td><td>Здесь нельзя разворачиваться.</td></tr>
+                  <tr><td class="phrase-table__es">Cambio de dirección</td><td>Change of direction (turning left or right onto another street)</td></tr>
+                  <tr><td class="phrase-table__es">Cambio de sentido (de la marcha)</td><td>U-turn (180° turn into the opposite direction)</td></tr>
+                  <tr><td class="phrase-table__es">Busca un lugar permitido para cambiar de sentido.</td><td>Find a permitted place to make a U-turn.</td></tr>
+                  <tr><td class="phrase-table__es">Aquí no se puede cambiar de sentido.</td><td>You cannot make a U-turn here.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -514,15 +514,15 @@
             <div class="phrase-table-wrap">
               <table class="phrase-table">
                 <thead>
-                  <tr><th>Spanish Command</th><th>English Meaning</th><th>По-русски</th></tr>
+                  <tr><th>Spanish Command</th><th>English Meaning</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="phrase-table__es">Busca un sitio para aparcar utilizando la marcha atrás.</td><td>Find a spot to reverse park.</td><td>Найди место, где можно припарковаться задним ходом.</td></tr>
-                  <tr><td class="phrase-table__es">Colócate junto al coche de delante.</td><td>Pull up alongside the car in front.</td><td>Расположись рядом с машиной впереди.</td></tr>
-                  <tr><td class="phrase-table__es">Pon la marcha atrás. / Mira por los retrovisores.</td><td>Put it in reverse. / Check your mirrors.</td><td>Включи заднюю передачу. / Посмотри в зеркала.</td></tr>
-                  <tr><td class="phrase-table__es">Gira el volante a la derecha. / Endereza el volante.</td><td>Turn the wheel right. / Straighten the wheel.</td><td>Поверни руль направо. / Выровняй руль.</td></tr>
-                  <tr><td class="phrase-table__es">Retrocede despacio. / Avanza un poco.</td><td>Reverse slowly. / Move forward slightly.</td><td>Медленно сдавай назад. / Проедь немного вперёд.</td></tr>
-                  <tr><td class="phrase-table__es">Cuidado con el bordillo. / Detente aquí.</td><td>Watch the curb. / Stop here.</td><td>Осторожно, бордюр. / Остановись здесь.</td></tr>
+                  <tr><td class="phrase-table__es">Busca un sitio para aparcar utilizando la marcha atrás.</td><td>Find a spot to reverse park.</td></tr>
+                  <tr><td class="phrase-table__es">Colócate junto al coche de delante.</td><td>Pull up alongside the car in front.</td></tr>
+                  <tr><td class="phrase-table__es">Pon la marcha atrás. / Mira por los retrovisores.</td><td>Put it in reverse. / Check your mirrors.</td></tr>
+                  <tr><td class="phrase-table__es">Gira el volante a la derecha. / Endereza el volante.</td><td>Turn the wheel right. / Straighten the wheel.</td></tr>
+                  <tr><td class="phrase-table__es">Retrocede despacio. / Avanza un poco.</td><td>Reverse slowly. / Move forward slightly.</td></tr>
+                  <tr><td class="phrase-table__es">Cuidado con el bordillo. / Detente aquí.</td><td>Watch the curb. / Stop here.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -536,15 +536,15 @@
             <div class="phrase-table-wrap">
               <table class="phrase-table">
                 <thead>
-                  <tr><th>Spanish Phrase</th><th>English Meaning</th><th>По-русски</th></tr>
+                  <tr><th>Spanish Command</th><th>English Meaning</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="phrase-table__es">Frena suavemente. / Acelera un poco. / Reduce la velocidad.</td><td>Brake smoothly. / Speed up a little. / Slow down.</td><td>Тормози плавно. / Прибавь газ. / Снизь скорость.</td></tr>
-                  <tr><td class="phrase-table__es">Levanta el pie del acelerador.</td><td>Take your foot off the gas pedal.</td><td>Убери ногу с газа.</td></tr>
-                  <tr><td class="phrase-table__es">Presta atención a los peatones / paso de peatones.</td><td>Pay attention to pedestrians / crosswalk.</td><td>Следи за пешеходами / пешеходным переходом.</td></tr>
-                  <tr><td class="phrase-table__es">Continúa siguiendo las señales.</td><td>Continue following the road signs.</td><td>Продолжай движение, ориентируясь по знакам.</td></tr>
-                  <tr><td class="phrase-table__es">¿Puede repetir la indicación, por favor?</td><td>Could you repeat the instruction, please? (usted)</td><td>Можете повторить указание, пожалуйста?</td></tr>
-                  <tr><td class="phrase-table__es">¿La primera o la segunda salida? / ¿Quiere que aparque aquí?</td><td>First or second exit? / Would you like me to park here?</td><td>Первый или второй съезд? / Вы хотите, чтобы я припарковалась здесь?</td></tr>
+                  <tr><td class="phrase-table__es">Frena suavemente. / Acelera un poco. / Reduce la velocidad.</td><td>Brake smoothly. / Speed up a little. / Slow down.</td></tr>
+                  <tr><td class="phrase-table__es">Levanta el pie del acelerador.</td><td>Take your foot off the gas pedal.</td></tr>
+                  <tr><td class="phrase-table__es">Presta atención a los peatones / paso de peatones.</td><td>Pay attention to pedestrians / crosswalk.</td></tr>
+                  <tr><td class="phrase-table__es">Continúa siguiendo las señales.</td><td>Continue following the road signs.</td></tr>
+                  <tr><td class="phrase-table__es">¿Puede repetir la indicación, por favor?</td><td>Could you repeat the instruction, please? (usted)</td></tr>
+                  <tr><td class="phrase-table__es">¿La primera o la segunda salida? / ¿Quiere que aparque aquí?</td><td>First or second exit? / Would you like me to park here?</td></tr>
                 </tbody>
               </table>
             </div>
@@ -557,47 +557,47 @@
     <section class="section section--alt" id="virtual-drive">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow eyebrow--teal">Interactive Recall · 22:52</span>
-          <h2 class="section-title">Virtual Drive: 6 Real Road Situations</h2>
-          <p class="section-lead">Read each Spanish instruction, visualize the maneuver first, then reveal the translation to check yourself.</p>
+          <span class="eyebrow eyebrow--teal" data-vg-text="vdEyebrow">Interactive Recall · 22:52</span>
+          <h2 class="section-title" data-vg-text="vdTitle">Virtual Drive: 6 Real Road Situations</h2>
+          <p class="section-lead" data-vg-text="vdLead">Read each Spanish instruction, visualize the maneuver first, then reveal the translation to check yourself.</p>
         </div>
 
-        <div class="virtual-drive-grid">
+        <div class="virtual-drive-grid" id="vg-vd-grid">
           <div class="vd-card">
             <span class="meta-pill">Situation 1 · Moving off</span>
             <p class="vd-card__phrase">«Sigue todo recto y, en el próximo cruce, gira a la derecha.»</p>
             <button class="btn btn--outline btn--sm" type="button" data-reveal-toggle="vd-ans-1" data-label-show="Check meaning" data-label-hide="Hide meaning" aria-expanded="false">Check meaning</button>
-            <p class="vd-card__answer" id="vd-ans-1" hidden>Keep going straight ahead and, at the next intersection, turn right. (Продолжай прямо, а на следующем перекрёстке поверни направо.)</p>
+            <p class="vd-card__answer" id="vd-ans-1" hidden>Keep going straight ahead and, at the next intersection, turn right.</p>
           </div>
           <div class="vd-card">
             <span class="meta-pill">Situation 2 · Roundabout</span>
             <p class="vd-card__phrase">«En la próxima glorieta, toma la segunda salida.»</p>
             <button class="btn btn--outline btn--sm" type="button" data-reveal-toggle="vd-ans-2" data-label-show="Check meaning" data-label-hide="Hide meaning" aria-expanded="false">Check meaning</button>
-            <p class="vd-card__answer" id="vd-ans-2" hidden>At the next roundabout, take the second exit. (На следующем круговом движении выбери второй съезд.)</p>
+            <p class="vd-card__answer" id="vd-ans-2" hidden>At the next roundabout, take the second exit.</p>
           </div>
           <div class="vd-card">
             <span class="meta-pill">Situation 3 · Lane change</span>
             <p class="vd-card__phrase">«Cuando puedas, cambia al carril de la izquierda.»</p>
             <button class="btn btn--outline btn--sm" type="button" data-reveal-toggle="vd-ans-3" data-label-show="Check meaning" data-label-hide="Hide meaning" aria-expanded="false">Check meaning</button>
-            <p class="vd-card__answer" id="vd-ans-3" hidden>When it is safe to do so, change into the left lane. (Когда будет возможность, перестройся в левую полосу.)</p>
+            <p class="vd-card__answer" id="vd-ans-3" hidden>When it is safe to do so, change into the left lane.</p>
           </div>
           <div class="vd-card">
             <span class="meta-pill">Situation 4 · U-turn</span>
             <p class="vd-card__phrase">«Busca un lugar permitido para cambiar de sentido.»</p>
             <button class="btn btn--outline btn--sm" type="button" data-reveal-toggle="vd-ans-4" data-label-show="Check meaning" data-label-hide="Hide meaning" aria-expanded="false">Check meaning</button>
-            <p class="vd-card__answer" id="vd-ans-4" hidden>Find a permitted spot to make a U-turn. (Найди место, где разрешено развернуться.)</p>
+            <p class="vd-card__answer" id="vd-ans-4" hidden>Find a permitted spot to make a U-turn.</p>
           </div>
           <div class="vd-card">
             <span class="meta-pill">Situation 5 · Reverse parking</span>
             <p class="vd-card__phrase">«Busca un sitio para aparcar utilizando la marcha atrás.»</p>
             <button class="btn btn--outline btn--sm" type="button" data-reveal-toggle="vd-ans-5" data-label-show="Check meaning" data-label-hide="Hide meaning" aria-expanded="false">Check meaning</button>
-            <p class="vd-card__answer" id="vd-ans-5" hidden>Find a space to reverse park. (Найди место, где можно припарковаться задним ходом.)</p>
+            <p class="vd-card__answer" id="vd-ans-5" hidden>Find a space to reverse park.</p>
           </div>
           <div class="vd-card">
             <span class="meta-pill">Situation 6 · Adjusting position</span>
             <p class="vd-card__phrase">«Retrocede despacio y detente aquí.»</p>
             <button class="btn btn--outline btn--sm" type="button" data-reveal-toggle="vd-ans-6" data-label-show="Check meaning" data-label-hide="Hide meaning" aria-expanded="false">Check meaning</button>
-            <p class="vd-card__answer" id="vd-ans-6" hidden>Reverse slowly and stop here. (Медленно сдавай назад и остановись здесь.)</p>
+            <p class="vd-card__answer" id="vd-ans-6" hidden>Reverse slowly and stop here.</p>
           </div>
         </div>
       </div>
@@ -608,17 +608,17 @@
       <div class="container">
         <div class="guide-block">
           <div class="guide-block__head">
-            <h2 class="guide-block__title">Original Lesson Edition (25:42 · Dec 2026)</h2>
-            <a class="btn btn--outline btn--sm" href="https://www.youtube.com/watch?v=Pxc5zT5t38k" target="_blank" rel="noopener noreferrer">Watch Original on YouTube ↗</a>
+            <h2 class="guide-block__title" data-vg-text="origTitle">Original Lesson Edition (25:42 · Dec 2026)</h2>
+            <a class="btn btn--outline btn--sm" href="https://www.youtube.com/watch?v=Pxc5zT5t38k" target="_blank" rel="noopener noreferrer" data-vg-text="origBtn">Watch Original on YouTube ↗</a>
           </div>
-          <p class="guide-block__lead">
-            Looking for Liana's original first edition <em>«Учишься на права в Испании? Эти команды нужно знать!»</em> (<code>Pxc5zT5t38k</code>, 25:42)? Both editions cover the same 8 real driving command blocks and share the free PDF phrase sheet.
+          <p class="guide-block__lead" data-vg-html="origLeadHtml">
+            Looking for Liana's original first edition <em>«Driving School in Spain: Essential Commands»</em> (<code>Pxc5zT5t38k</code>, 25:42)? Both editions cover the same 8 real driving command blocks and share the free PDF phrase sheet.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-            <a class="meta-pill" href="https://www.youtube.com/shorts/3z5MbllyxPQ" target="_blank" rel="noopener noreferrer">Short: ¡Frena! ¡Acelera! ↗</a>
-            <a class="meta-pill" href="https://www.youtube.com/shorts/vleFQgq9hLg" target="_blank" rel="noopener noreferrer">Short: Dirección vs. Sentido ↗</a>
-            <a class="meta-pill" href="https://www.youtube.com/shorts/zPWmWq66ewQ" target="_blank" rel="noopener noreferrer">Short: Cuando puedas (Subjuntivo) ↗</a>
-            <a class="meta-pill" href="https://www.youtube.com/shorts/jiewrtXcgCs" target="_blank" rel="noopener noreferrer">Short: Glorieta exits ↗</a>
+            <a class="meta-pill" href="https://www.youtube.com/shorts/3z5MbllyxPQ" target="_blank" rel="noopener noreferrer" data-vg-text="origShort1">Short: ¡Frena! ¡Acelera! ↗</a>
+            <a class="meta-pill" href="https://www.youtube.com/shorts/vleFQgq9hLg" target="_blank" rel="noopener noreferrer" data-vg-text="origShort2">Short: Dirección vs. Sentido ↗</a>
+            <a class="meta-pill" href="https://www.youtube.com/shorts/zPWmWq66ewQ" target="_blank" rel="noopener noreferrer" data-vg-text="origShort3">Short: Cuando puedas (Subjuntivo) ↗</a>
+            <a class="meta-pill" href="https://www.youtube.com/shorts/jiewrtXcgCs" target="_blank" rel="noopener noreferrer" data-vg-text="origShort4">Short: Glorieta exits ↗</a>
           </div>
         </div>
       </div>
@@ -628,11 +628,11 @@
     <section class="section section--alt" id="faq">
       <div class="container" style="max-width: 880px;">
         <div class="section-header">
-          <span class="eyebrow eyebrow--coral">Common Questions</span>
-          <h2 class="section-title">Spanish Driving School FAQ</h2>
+          <span class="eyebrow eyebrow--coral" data-vg-text="faqEyebrow">Common Questions</span>
+          <h2 class="section-title" data-vg-text="faqTitle">Spanish Driving School FAQ</h2>
         </div>
 
-        <div class="guide-faq-list">
+        <div class="guide-faq-list" id="vg-faq-list">
           <details class="guide-faq-item" open>
             <summary>What is the difference between «cambio de dirección» and «cambio de sentido» in Spain?</summary>
             <p><strong>Cambio de dirección</strong> means turning left or right onto another street. <strong>Cambio de sentido</strong> (or <em>cambio de sentido de la marcha</em>) means making a 180-degree U-turn into the opposite direction — one of the most frequent traps on the Spanish DGT driving exam.</p>
@@ -659,13 +659,13 @@
 
     <section class="section section--teal" style="padding-block: clamp(2.8rem, 5vw, 4rem);">
       <div class="container" style="text-align:center; max-width:740px;">
-        <h2 class="section-title">Preparing for real life in Spain?</h2>
-        <p class="section-lead" style="margin-bottom:1.6rem;">
+        <h2 class="section-title" data-vg-text="ctaTitle">Preparing for real life in Spain?</h2>
+        <p class="section-lead" style="margin-bottom:1.6rem;" data-vg-text="ctaLead">
           Practice Imperativo and Subjuntivo in our free Verb Trainer or book a relaxed 20-minute intro call with Liana.
         </p>
         <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem;">
-          <a class="btn btn--coral" href="/#book" data-home-link data-home-hash="#book">Book Free Intro Call</a>
-          <a class="btn btn--ghost-light" href="/videos/">Browse All Video Guides</a>
+          <a class="btn btn--coral" href="/#book" data-home-link data-home-hash="#book" data-vg-text="ctaBookBtn">Book Free Intro Call</a>
+          <a class="btn btn--ghost-light" href="/videos/" data-vg-text="ctaVideosBtn">Browse All Video Guides</a>
         </div>
       </div>
     </section>
@@ -742,7 +742,8 @@
   </aside>
 
   <script defer src="/js/config.js?v=20261223b"></script>
-  <script defer src="/js/site-shell.js?v=20261230a"></script>
-  <script defer src="/js/video-guide.js?v=20261223b"></script>
+  <script defer src="/js/site-shell.js?v=20261230b"></script>
+  <script defer src="/js/video-guides-i18n.js?v=20261230a"></script>
+  <script defer src="/js/video-guide.js?v=20261230a"></script>
 </body>
 </html>

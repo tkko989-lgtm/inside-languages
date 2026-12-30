@@ -274,6 +274,13 @@
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.getAttribute("data-lang-btn");
+        if (nextLang && window.history && typeof window.history.replaceState === "function") {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has("lang")) {
+            url.searchParams.set("lang", nextLang);
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+        }
         applyShellLanguage(nextLang);
         trackEvent("language_switch", { language: nextLang, page: window.location.pathname });
       });

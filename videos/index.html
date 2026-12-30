@@ -255,7 +255,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-vg-page="hub">
     <section class="practice-hero">
       <svg class="hero__wave hero__wave--tr" viewBox="0 0 320 320" fill="none" aria-hidden="true">
         <defs>
@@ -277,25 +277,25 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/" data-home-link data-shell-i18n="home">Home</a>
           <span aria-hidden="true">/</span>
-          <span>Video Lessons &amp; Study Guides</span>
+          <span data-vg-text="crumbCurrent">Video Lessons &amp; Study Guides</span>
         </nav>
 
-        <span class="eyebrow eyebrow--coral">@InsideLanguages · Official Video Library</span>
-        <h1 class="practice-hero__title">Everyday Spanish Video Lessons &amp; Study Guides</h1>
-        <p class="practice-hero__lead">
-          Every long-form Spanish lesson and expression Short from Liana's YouTube channel <strong>@InsideLanguages</strong> — paired with clickable chapter timestamps, full Spanish-Russian-English phrase glossaries, grammar notes, and interactive practice.
+        <span class="eyebrow eyebrow--coral" data-vg-text="heroEyebrow">@InsideLanguages · Official Video Library</span>
+        <h1 class="practice-hero__title" data-vg-text="heroTitle">Everyday Spanish Video Lessons &amp; Study Guides</h1>
+        <p class="practice-hero__lead" data-vg-html="heroLeadHtml">
+          Every long-form Spanish lesson and expression Short from Liana's YouTube channel <strong>@InsideLanguages</strong> — paired with clickable chapter timestamps, full phrase glossaries, grammar notes, and interactive practice.
         </p>
 
         <div class="guide-answer-box">
-          <span class="guide-answer-box__label">About @InsideLanguages</span>
-          <p>
+          <span class="guide-answer-box__label" data-vg-text="aboutLabel">About @InsideLanguages</span>
+          <p data-vg-html="aboutHtml">
             <strong>Inside Languages</strong> is taught by <strong>Liana</strong> — a Moscow State Linguistic University (MSLU) graduate, polyglot, and international <strong>DELE C1</strong> certificate holder based in Spain with 7 years of teaching experience and 100+ students taught across levels <strong>A1–B2</strong>. Every lesson turns authentic Spanish into a clear, calm system.
           </p>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-          <a class="btn btn--coral" href="https://www.youtube.com/@InsideLanguages" target="_blank" rel="noopener noreferrer">Subscribe on YouTube (@InsideLanguages) ↗</a>
-          <a class="btn btn--outline" href="/trainer/">Practice Spanish Verbs (A1–B2) →</a>
+          <a class="btn btn--coral" href="https://www.youtube.com/@InsideLanguages" target="_blank" rel="noopener noreferrer" data-vg-text="heroYoutubeBtn">Subscribe on YouTube (@InsideLanguages) ↗</a>
+          <a class="btn btn--outline" href="/trainer/" data-vg-text="heroTrainerBtn">Practice Spanish Verbs (A1–B2) →</a>
         </div>
       </div>
     </section>
@@ -304,14 +304,14 @@
     <section class="section section--alt" id="full-lessons">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow eyebrow--teal">4 Full-Length Lessons</span>
-          <h2 class="section-title">Watch &amp; Study with Complete Written Guides</h2>
-          <p class="section-lead">
+          <span class="eyebrow eyebrow--teal" data-vg-text="lessonsEyebrow">4 Full-Length Lessons</span>
+          <h2 class="section-title" data-vg-text="lessonsTitle">Watch &amp; Study with Complete Written Guides</h2>
+          <p class="section-lead" data-vg-text="lessonsLead">
             Open any full guide for clickable video chapters, structured phrase tables, real-life grammar explanations, and FAQs.
           </p>
         </div>
 
-        <div class="video-hub-grid">
+        <div class="video-hub-grid" id="vg-lessons-grid">
           <!-- Video 1: HiUapmgAolk -->
           <article class="video-feature">
             <div
@@ -510,16 +510,16 @@
     <section class="section" id="shorts-directory">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow eyebrow--coral">18 Quick Expression Shorts</span>
-          <h2 class="section-title">30-Second Everyday Spanish Shorts Directory</h2>
-          <p class="section-lead">
+          <span class="eyebrow eyebrow--coral" data-vg-text="shortsEyebrow">18 Quick Expression Shorts</span>
+          <h2 class="section-title" data-vg-text="shortsTitle">30-Second Everyday Spanish Shorts Directory</h2>
+          <p class="section-lead" data-vg-text="shortsLead">
             Every short video from @InsideLanguages indexed by the exact Spanish phrase and grammar point it teaches.
           </p>
         </div>
 
         <div class="shorts-theme-group">
-          <h3 class="shorts-theme-group__title">Driving School in Spain (10 Shorts)</h3>
-          <div class="shorts-grid">
+          <h3 class="shorts-theme-group__title" data-vg-text="shortsDrivingTitle">Driving School in Spain (10 Shorts)</h3>
+          <div class="shorts-grid" id="vg-shorts-driving">
             <a class="short-card short-card--new" href="https://www.youtube.com/shorts/3z5MbllyxPQ" target="_blank" rel="noopener noreferrer">
               <div>
                 <span class="short-card__badge">Driving · Speed</span>
@@ -604,8 +604,8 @@
         </div>
 
         <div class="shorts-theme-group">
-          <h3 class="shorts-theme-group__title">Everyday Spanish Idioms &amp; Grammar B1–B2 (8 Shorts)</h3>
-          <div class="shorts-grid">
+          <h3 class="shorts-theme-group__title" data-vg-text="shortsIdiomsTitle">Everyday Spanish Idioms &amp; Grammar B1–B2 (8 Shorts)</h3>
+          <div class="shorts-grid" id="vg-shorts-idioms">
             <a class="short-card" href="https://www.youtube.com/shorts/SVlwf4oaSRY" target="_blank" rel="noopener noreferrer">
               <div>
                 <span class="short-card__badge">Everyday Idiom · B1–B2</span>
@@ -677,13 +677,13 @@
 
     <section class="section section--teal" style="padding-block: clamp(2.8rem, 5vw, 4rem);">
       <div class="container" style="text-align:center; max-width:740px;">
-        <h2 class="section-title">Turn passive watching into confident Spanish</h2>
-        <p class="section-lead" style="margin-bottom:1.6rem;">
+        <h2 class="section-title" data-vg-text="ctaTitle">Turn passive watching into confident Spanish</h2>
+        <p class="section-lead" style="margin-bottom:1.6rem;" data-vg-text="ctaLead">
           Practice conjugations in our free A1–B2 Verb Trainer or book a relaxed 20-minute intro call with Liana.
         </p>
         <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem;">
-          <a class="btn btn--coral" href="/#book" data-home-link data-home-hash="#book">Book Free Intro Call</a>
-          <a class="btn btn--ghost-light" href="/trainer/">Open Verb Trainer (A1–B2)</a>
+          <a class="btn btn--coral" href="/#book" data-home-link data-home-hash="#book" data-vg-text="ctaBookBtn">Book Free Intro Call</a>
+          <a class="btn btn--ghost-light" href="/trainer/" data-vg-text="ctaTrainerBtn">Open Verb Trainer (A1–B2)</a>
         </div>
       </div>
     </section>
@@ -760,7 +760,8 @@
   </aside>
 
   <script defer src="/js/config.js?v=20261223b"></script>
-  <script defer src="/js/site-shell.js?v=20261230a"></script>
-  <script defer src="/js/video-guide.js?v=20261223b"></script>
+  <script defer src="/js/site-shell.js?v=20261230b"></script>
+  <script defer src="/js/video-guides-i18n.js?v=20261230a"></script>
+  <script defer src="/js/video-guide.js?v=20261230a"></script>
 </body>
 </html>

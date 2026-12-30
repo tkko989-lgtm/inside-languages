@@ -8,6 +8,7 @@ window.IL_LESSON_DATA = {
   videoId: "l_4Qw5Oyvog",
   ui: {
     en: {
+      pageTitle: "Productividad y descanso (B1–B2) — 8-Step Interactive Spanish Lesson | Inside Languages",
       badge: "Free Interactive Lesson · B1–B2",
       title: "Productividad y descanso",
       subtitle: "Everyday Spanish in context — full 8-step online lesson",
@@ -46,12 +47,12 @@ window.IL_LESSON_DATA = {
         { num: 8, title: "Mi vocabulario", sub: "Your personal saved expressions from this lesson", dur: "5 min" },
       ],
       subtabs: {
-        vocab: "4.1 Vocabulario",
-        comp: "4.2 Comprensión",
-        listen: "4.3 Escucha",
-        grammar: "4.4 Gramática",
-        speak: "4.5 Habla",
-        write: "4.6 Escribe",
+        vocab: "4.1 Vocabulary",
+        comp: "4.2 Comprehension",
+        listen: "4.3 Listening",
+        grammar: "4.4 Grammar",
+        speak: "4.5 Speaking",
+        write: "4.6 Writing",
       },
       step1Intro: "Before watching, pause for two minutes and answer in Spanish (or mix in your native language — your notes stay privately in your browser):",
       step1Placeholder: "Write a few quick thoughts in Spanish (e.g. Cuando trabajo mucho sin parar, necesito...)",
@@ -73,7 +74,9 @@ window.IL_LESSON_DATA = {
       listenPause: "Pause audio",
       listenSpeedSlow: "0.8×",
       listenSpeedNormal: "1×",
+      listenSpeedTitle: "Playback speed",
       listenTranscriptLabel: "Full sentence:",
+      removeWord: "Remove",
       writeIntro: "Write 4–6 sentences in Spanish about how you balance work and rest. As you use any target expression below, its badge lights up green automatically!",
       writePlaceholder: "Ej.: Últimamente voy con prisas, pero cada vez lo tengo más claro: necesito bajar el ritmo antes de que el cansancio me pase factura...",
       writeUsedCount: "target expressions used",
@@ -89,6 +92,7 @@ window.IL_LESSON_DATA = {
       nextBannerLead: "Jump into the A1–B2 Spanish Verb Trainer or book a free 20-minute intro call to build your personal study plan.",
     },
     ru: {
+      pageTitle: "Productividad y descanso (B1–B2) — интерактивный урок испанского из 8 шагов | Inside Languages",
       badge: "Бесплатный интерактивный урок · B1–B2",
       title: "Productividad y descanso",
       subtitle: "Испанский в контексте — полноценный урок из 8 шагов онлайн",
@@ -100,7 +104,7 @@ window.IL_LESSON_DATA = {
       trainerBtn: "Тренажёр глаголов (A1–B2)",
       outcomesTitle: "В этом уроке ты…",
       outcomes: [
-        "Посмотришь живой 41-минутный видеоразбор Лианы на естественном испанском",
+        "Посмотришь подробный 41-минутный видеоразбор аутентичного испанского текста от Лианы",
         "Разберёшь 8 выражений, которые постоянно звучат в Испании",
         "Отработаешь лексику, понимание, аудирование и грамматику в контексте",
         "Потренируешься использовать фразы вслух в реальных ситуациях",
@@ -119,7 +123,7 @@ window.IL_LESSON_DATA = {
       stepTitles: [
         { num: 1, title: "Antes de ver", sub: "Настраиваемся на тему до просмотра видео", dur: "5–10 мин" },
         { num: 2, title: "Ver el vídeo", sub: "Смотри 41-минутный видеоразбор Лианы с фокусом", dur: "41 мин" },
-        { num: 3, title: "Expresiones clave", sub: "Подробные карточки 8 живых выражений из урока", dur: "10–15 мин" },
+        { num: 3, title: "Expresiones clave", sub: "Подробные карточки 8 выражений из урока", dur: "10–15 мин" },
         { num: 4, title: "Practica", sub: "6 интерактивных разделов прямо на сайте", dur: "20–25 мин" },
         { num: 5, title: "Habla en situaciones reales", sub: "Примени выражения в 3 жизненных ситуациях", dur: "10–15 мин" },
         { num: 6, title: "Cuaderno interactivo", sub: "Твоя онлайн-тетрадь + опционально PDF", dur: "Онлайн / PDF" },
@@ -154,7 +158,9 @@ window.IL_LESSON_DATA = {
       listenPause: "Пауза",
       listenSpeedSlow: "0.8×",
       listenSpeedNormal: "1×",
+      listenSpeedTitle: "Скорость воспроизведения",
       listenTranscriptLabel: "Полная фраза:",
+      removeWord: "Удалить",
       writeIntro: "Напиши 4–6 предложений по-испански о своём балансе работы и отдыха. Как только ты используешь целевое выражение ниже, его тег загорится зелёным!",
       writePlaceholder: "Например: Últimamente voy con prisas, pero cada vez lo tengo más claro: necesito bajar el ritmo antes de que el cansancio me pase factura...",
       writeUsedCount: "выражений использовано",
@@ -170,6 +176,7 @@ window.IL_LESSON_DATA = {
       nextBannerLead: "Переходи в тренажёр испанских глаголов (A1–B2) или запишись на бесплатную 20-минутную встречу-знакомство.",
     },
     es: {
+      pageTitle: "Productividad y descanso (B1–B2) — Lección interactiva de español en 8 pasos | Inside Languages",
       badge: "Lección interactiva gratuita · B1–B2",
       title: "Productividad y descanso",
       subtitle: "Español real en contexto — lección completa de 8 pasos online",
@@ -208,12 +215,12 @@ window.IL_LESSON_DATA = {
         { num: 8, title: "Mi vocabulario", sub: "Tus expresiones guardadas de esta lección", dur: "5 min" },
       ],
       subtabs: {
-        vocab: "4.1 Vocabulario",
-        comp: "4.2 Comprensión",
-        listen: "4.3 Escucha",
-        grammar: "4.4 Gramática",
-        speak: "4.5 Habla",
-        write: "4.6 Escribe",
+        vocab: "4.1 Vocabulary",
+        comp: "4.2 Comprehension",
+        listen: "4.3 Listening",
+        grammar: "4.4 Grammar",
+        speak: "4.5 Speaking",
+        write: "4.6 Writing",
       },
       step1Intro: "Antes de ver el vídeo, dedica dos minutos a responder en español (tus notas se guardan solo en tu navegador):",
       step1Placeholder: "Escribe algunas ideas en español (ej.: Cuando trabajo mucho sin parar, necesito...)",
@@ -235,7 +242,9 @@ window.IL_LESSON_DATA = {
       listenPause: "Pausar",
       listenSpeedSlow: "0.8×",
       listenSpeedNormal: "1×",
+      listenSpeedTitle: "Velocidad de reproducción",
       listenTranscriptLabel: "Frase completa:",
+      removeWord: "Eliminar",
       writeIntro: "Escribe 4–6 frases en español sobre cómo equilibras trabajo y descanso. Al usar cualquier expresión objetivo, su etiqueta se iluminará en verde.",
       writePlaceholder: "Ej.: Últimamente voy con prisas, pero cada vez lo tengo más claro: necesito bajar el ritmo antes de que el cansancio me pase factura...",
       writeUsedCount: "expresiones usadas",
@@ -647,29 +656,227 @@ window.IL_LESSON_DATA = {
   ],
   recallQuiz: [
     {
-      q: "I couldn't stop thinking about that phrase → Esa frase se me quedó ______.",
+      q: {
+        en: "I couldn't stop thinking about that phrase → Esa frase se me quedó ______.",
+        ru: "Эта фраза не выходила у меня из головы → Esa frase se me quedó ______.",
+        es: "No poder dejar de pensar en esa frase → Esa frase se me quedó ______.",
+      },
       options: ["dando vueltas en la cabeza", "yendo con prisas", "pasando factura"],
       answer: "dando vueltas en la cabeza",
     },
     {
-      q: "To ease off a hectic pace → ______.",
+      q: {
+        en: "To ease off a hectic pace → ______.",
+        ru: "Сбавить бешеный темп → ______.",
+        es: "Reducir un ritmo frenético → ______.",
+      },
       options: ["bajar el ritmo", "sobrecargarse", "tenerlo claro"],
       answer: "bajar el ritmo",
     },
     {
-      q: "Working without rest will take its toll → Trabajar sin descanso acabará ______.",
+      q: {
+        en: "Working without rest will take its toll → Trabajar sin descanso acabará ______.",
+        ru: "Работа без отдыха даст о себе знать → Trabajar sin descanso acabará ______.",
+        es: "Trabajar sin descanso acabará cobrándose un precio → Trabajar sin descanso acabará ______.",
+      },
       options: ["pasando factura", "cambiando de rutina", "desconectando"],
       answer: "pasando factura",
     },
     {
-      q: "I'm completely sure about it → ______.",
+      q: {
+        en: "I'm completely sure about it → ______.",
+        ru: "Я полностью в этом уверен(а) → ______.",
+        es: "Estar totalmente convencido de algo → ______.",
+      },
       options: ["Lo tengo claro", "Voy con prisas", "Me sobrecargo"],
       answer: "Lo tengo claro",
     },
     {
-      q: "To switch off mentally on the weekend → ______ el fin de semana.",
+      q: {
+        en: "To switch off mentally on the weekend → ______ el fin de semana.",
+        ru: "По-настоящему переключиться головой на выходных → ______ el fin de semana.",
+        es: "Despejar la mente del trabajo el fin de semana → ______ el fin de semana.",
+      },
       options: ["Desconectar de verdad", "Pasar factura", "Dar vueltas"],
       answer: "Desconectar de verdad",
     },
   ],
+  reference: {
+    eyebrow: {
+      en: "Complete Reference Guide · 41:45",
+      ru: "Полный справочник к уроку · 41:45",
+      es: "Guía completa de referencia · 41:45",
+    },
+    title: {
+      en: "Video Chapters, Expression Glossary & Grammar FAQ",
+      ru: "Таймкоды видео, словарь выражений и ответы на вопросы",
+      es: "Capítulos del vídeo, glosario de expresiones y dudas de gramática",
+    },
+    lead: {
+      en: "Jump to any timestamp on YouTube or review all 8 B1–B2 Spanish expressions with meanings and natural examples.",
+      ru: "Переходи к нужному моменту на YouTube или повтори все 8 испанских выражений уровня B1–B2 со значениями и примерами в речи.",
+      es: "Salta a cualquier minuto en YouTube o repasa las 8 expresiones de español B1–B2 con su significado y ejemplos naturales.",
+    },
+    glossaryTitle: {
+      en: "All 8 Everyday Spanish Expressions (B1–B2)",
+      ru: "Все 8 испанских выражений из урока (B1–B2)",
+      es: "Las 8 expresiones de español real (B1–B2)",
+    },
+    glossaryCols: {
+      en: ["Spanish Expression", "English Meaning", "Natural Example"],
+      ru: ["Испанское выражение", "Значение на русском", "Пример в речи"],
+      es: ["Expresión en español", "Significado", "Ejemplo natural"],
+    },
+    chapters: [
+      {
+        sec: 0,
+        time: "00:00",
+        label: {
+          en: "Intro — Everyday Spanish B1–B2 on productivity & rest",
+          ru: "Вступление — испанский B1–B2: текст о продуктивности и отдыхе",
+          es: "Introducción — Español real B1–B2 sobre productividad y descanso",
+        },
+      },
+      {
+        sec: 40,
+        time: "00:40",
+        label: {
+          en: "Pretérito Indefinido vs. Imperfecto (tuve vs. hablaba)",
+          ru: "Pretérito Indefinido и Imperfecto в рассказе (tuve и hablaba)",
+          es: "Pretérito Indefinido frente a Imperfecto (tuve frente a hablaba)",
+        },
+      },
+      {
+        sec: 119,
+        time: "01:59",
+        label: {
+          en: "«Dar vueltas en la cabeza» & «darle vueltas a algo»",
+          ru: "Выражения «dar vueltas en la cabeza» и «darle vueltas a algo»",
+          es: "«Dar vueltas en la cabeza» y «darle vueltas a algo»",
+        },
+      },
+      {
+        sec: 306,
+        time: "05:06",
+        label: {
+          en: "«En medio de», Pluscuamperfecto & «dejar de»",
+          ru: "«En medio de», Pluscuamperfecto и конструкция «dejar de»",
+          es: "«En medio de», Pluscuamperfecto y «dejar de»",
+        },
+      },
+      {
+        sec: 542,
+        time: "09:02",
+        label: {
+          en: "Emphasis structures & work habits vocabulary",
+          ru: "Конструкции усиления и лексика о рабочих привычках",
+          es: "Estructuras de énfasis y vocabulario sobre hábitos de trabajo",
+        },
+      },
+      {
+        sec: 847,
+        time: "14:07",
+        label: {
+          en: "Rest as progress: «desconectar» & «bajar el ritmo»",
+          ru: "Отдых как часть развития: «desconectar» и «bajar el ritmo»",
+          es: "El descanso como avance: «desconectar» y «bajar el ritmo»",
+        },
+      },
+      {
+        sec: 1060,
+        time: "17:40",
+        label: {
+          en: "Natural connector: «lo cierto es que»",
+          ru: "Естественная связка в речи: «lo cierto es que»",
+          es: "Conector natural: «lo cierto es que»",
+        },
+      },
+      {
+        sec: 1521,
+        time: "25:21",
+        label: {
+          en: "Priorities & coping: «por encima de» & «poder con todo»",
+          ru: "Приоритеты и нагрузка: «por encima de» и «poder con todo»",
+          es: "Prioridades y límites: «por encima de» y «poder con todo»",
+        },
+      },
+      {
+        sec: 1746,
+        time: "29:06",
+        label: {
+          en: "«Tarde o temprano pasar factura» & «sobrecargarse»",
+          ru: "Выгорание и последствия: «tarde o temprano pasar factura» и «sobrecargarse»",
+          es: "«Tarde o temprano pasar factura» y «sobrecargarse»",
+        },
+      },
+      {
+        sec: 1985,
+        time: "33:05",
+        label: {
+          en: "Subjuntivo, «dar lo mejor de uno mismo» & «cada vez lo tengo más claro»",
+          ru: "Subjuntivo, «dar lo mejor de uno mismo» и «cada vez lo tengo más claro»",
+          es: "Subjuntivo, «dar lo mejor de uno mismo» y «cada vez lo tengo más claro»",
+        },
+      },
+      {
+        sec: 2475,
+        time: "41:15",
+        label: {
+          en: "Recap & full expression list",
+          ru: "Итоги урока и полный список выражений",
+          es: "Resumen y lista completa de expresiones",
+        },
+      },
+    ],
+    faq: [
+      {
+        q: {
+          en: "What does «dar vueltas en la cabeza» mean in Spanish?",
+          ru: "Что означает выражение «dar vueltas en la cabeza» в испанском?",
+          es: "¿Qué significa «dar vueltas en la cabeza» en español?",
+        },
+        aHtml: {
+          en: "It means an idea or conversation keeps replaying in your mind so you cannot stop thinking about it (e.g., <em>Esa conversación se me quedó dando vueltas en la cabeza</em>). The related phrase <em>darle vueltas a algo</em> means overthinking or mulling over a problem.",
+          ru: "Это значит, что какая-то мысль или разговор постоянно крутится в голове и не отпускает (например, <em>Esa conversación se me quedó dando vueltas en la cabeza</em>). Близкая фраза <em>darle vueltas a algo</em> означает «долго обдумывать что-то, прокручивать в голове снова и снова».",
+          es: "Significa que una idea o conversación sigue repitiéndose en tu mente y no puedes dejar de pensar en ella (por ejemplo, <em>Esa conversación se me quedó dando vueltas en la cabeza</em>). La expresión cercana <em>darle vueltas a algo</em> significa pensar demasiado en un asunto o analizarlo sin parar.",
+        },
+      },
+      {
+        q: {
+          en: "How do Spaniards naturally say «slow down» and «take its toll»?",
+          ru: "Как испанцы естественно говорят «сбавить темп» и «дать о себе знать последствиями»?",
+          es: "¿Cómo se dice de forma natural «frenar el ritmo» y «cobrar consecuencias» en España?",
+        },
+        aHtml: {
+          en: "Use <strong>bajar el ritmo</strong> to mean easing off a busy schedule, and <strong>pasar factura</strong> (literally \"to send the bill\") when stress or lack of rest eventually catches up with you.",
+          ru: "Для «сбавить темп, замедлиться» используется <strong>bajar el ritmo</strong>, а выражение <strong>pasar factura</strong> (буквально «выставить счёт») звучит, когда стресс или недосып рано или поздно аукаются.",
+          es: "Se usa <strong>bajar el ritmo</strong> para reducir una agenda muy exigente, y <strong>pasar factura</strong> cuando el estrés o la falta de descanso acaban trayendo consecuencias con el tiempo.",
+        },
+      },
+      {
+        q: {
+          en: "Why do native speakers say «lo tengo claro» instead of «estoy seguro»?",
+          ru: "Почему носители так часто говорят «lo tengo claro» вместо «estoy seguro»?",
+          es: "¿Por qué los hablantes nativos dicen «lo tengo claro» en lugar de «estoy seguro»?",
+        },
+        aHtml: {
+          en: "<strong>Tener algo claro</strong> (<em>lo tengo claro</em>, <em>cada vez lo tengo más claro</em>) sounds much more natural and idiomatic in everyday Spain Spanish when expressing conviction.",
+          ru: "Конструкция <strong>tener algo claro</strong> (<em>lo tengo claro</em>, <em>cada vez lo tengo más claro</em>) звучит в повседневном испанском гораздо естественнее и живее, когда ты выражаешь твёрдую уверенность и ясность.",
+          es: "<strong>Tener algo claro</strong> (<em>lo tengo claro</em>, <em>cada vez lo tengo más claro</em>) suena mucho más natural y habitual en el español cotidiano de España para expresar convicción.",
+        },
+      },
+      {
+        q: {
+          en: "When do you use Indefinido («tuve») vs. Imperfecto («hablaba») in Spanish stories?",
+          ru: "Когда в рассказе по-испански выбирать Indefinido («tuve»), а когда Imperfecto («hablaba»)?",
+          es: "¿Cuándo se usa Indefinido («tuve») frente a Imperfecto («hablaba») al contar una historia?",
+        },
+        aHtml: {
+          en: "Use <strong>Pretérito Indefinido</strong> (<em>tuve una conversación</em>) for a single completed event moving the story forward, and <strong>Pretérito Imperfecto</strong> (<em>el artículo hablaba sobre…</em>) for background description and context.",
+          ru: "<strong>Pretérito Indefinido</strong> (<em>tuve una conversación</em>) передаёт одно завершённое событие, которое двигает рассказ вперёд, а <strong>Pretérito Imperfecto</strong> (<em>el artículo hablaba sobre…</em>) описывает фон, тему и обстоятельства.",
+          es: "Usa <strong>Pretérito Indefinido</strong> (<em>tuve una conversación</em>) para un hecho puntual y terminado que hace avanzar el relato, y <strong>Pretérito Imperfecto</strong> (<em>el artículo hablaba sobre…</em>) para describir el contexto o el tema de fondo.",
+        },
+      },
+    ],
+  },
 };

@@ -7,6 +7,8 @@
  */
 window.IL_TRAINER_UI = {
   en: {
+    pageTitle: "Spanish Verb Trainer (A1–B2) — Inside Languages with Liana",
+    removeWord: "Remove",
     eyebrow: "Free Interactive Trainer · A1–B2",
     heroTitleStart: "Spanish Verb Trainer: from forms to ",
     heroTitleAccent: "everyday speech",
@@ -58,6 +60,8 @@ window.IL_TRAINER_UI = {
     },
   },
   ru: {
+    pageTitle: "Тренажёр испанских глаголов (A1–B2) — Inside Languages с Лианой",
+    removeWord: "Удалить",
     eyebrow: "Бесплатный тренажёр · A1–B2",
     heroTitleStart: "Тренажёр испанских глаголов: от форм к ",
     heroTitleAccent: "живой речи",
@@ -109,6 +113,8 @@ window.IL_TRAINER_UI = {
     },
   },
   es: {
+    pageTitle: "Entrenador de verbos en español (A1–B2) — Inside Languages con Liana",
+    removeWord: "Eliminar",
     eyebrow: "Entrenador gratuito · A1–B2",
     heroTitleStart: "Entrenador de verbos: de las formas al ",
     heroTitleAccent: "español real",

@@ -108,6 +108,7 @@
 
   function renderTextNodes() {
     const t = ui();
+    if (t.pageTitle) document.title = t.pageTitle;
     document.querySelectorAll("[data-l-i18n]").forEach((el) => {
       const key = el.getAttribute("data-l-i18n");
       if (typeof t[key] === "string") el.textContent = t[key];
@@ -383,7 +384,7 @@
                 </button>
                 <input class="listen-seek" type="range" min="0" max="100" value="0" step="0.5" aria-label="${escapeHtml(t.listenPlay || "Audio progress")}" />
                 <span class="listen-time">0:00</span>
-                <button class="listen-speed-btn" type="button" aria-pressed="false" title="Playback speed">${escapeHtml(t.listenSpeedNormal || "1×")}</button>
+                <button class="listen-speed-btn" type="button" aria-pressed="false" title="${escapeHtml(t.listenSpeedTitle || "Playback speed")}">${escapeHtml(t.listenSpeedNormal || "1×")}</button>
               </div>
               <p class="quiz-item__q listen-prompt" ${state.listenBlindMode ? "hidden" : ""}>${escapeHtml(qText)}</p>
               <div class="quiz-choices">
@@ -692,21 +693,23 @@
     if (!container) return;
     const t = ui();
     const vocab = window.IL_SHELL ? window.IL_SHELL.loadVocab() : [];
+    const step1Title = (t.stepTitles[0] && t.stepTitles[0].title) || "Antes de ver";
+    const step8Title = (t.stepTitles[7] && t.stepTitles[7].title) || "Mi vocabulario";
     container.innerHTML = `
       <p style="margin:0 0 1rem; color:var(--ink-muted); font-size:0.94rem;">${t.workbookIntro}</p>
       <div class="quiz-list" style="margin-bottom:1.1rem;">
         <div class="quiz-item">
-          <p class="quiz-item__q">1 · Antes de ver</p>
-          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); white-space:pre-wrap;">${state.notes.warmup || "—"}</p>
+          <p class="quiz-item__q">1 · ${escapeHtml(step1Title)}</p>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); white-space:pre-wrap;">${escapeHtml(state.notes.warmup || "—")}</p>
         </div>
         <div class="quiz-item">
-          <p class="quiz-item__q">4.6 · Escribe</p>
-          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); white-space:pre-wrap;">${state.notes.writing || "—"}</p>
+          <p class="quiz-item__q">${escapeHtml(t.subtabs.write)}</p>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted); white-space:pre-wrap;">${escapeHtml(state.notes.writing || "—")}</p>
         </div>
         <div class="quiz-item">
-          <p class="quiz-item__q">8 · Mi vocabulario (${vocab.length})</p>
+          <p class="quiz-item__q">8 · ${escapeHtml(step8Title)} (${vocab.length})</p>
           <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">${
-            vocab.length ? vocab.map((v) => v.es).join(" · ") : "—"
+            vocab.length ? vocab.map((v) => escapeHtml(v.es)).join(" · ") : "—"
           }</p>
         </div>
       </div>
@@ -745,7 +748,7 @@
               <strong>${v.es}</strong>
               <span>${v.meaning[state.lang] || v.meaning.en || ""}</span>
             </div>
-            <button class="icon-remove-btn" type="button" data-remove-v="${v.id}" aria-label="Remove">×</button>
+            <button class="icon-remove-btn" type="button" data-remove-v="${v.id}" aria-label="${escapeHtml(t.removeWord || "Remove")}">×</button>
           </li>`
           )
           .join("")}
@@ -779,6 +782,68 @@
     }
   }
 
+  function renderLessonReference() {
+    const ref = DATA.reference;
+    if (!ref) return;
+    const lang = state.lang;
+    const pick = (obj) => (obj ? obj[lang] || obj.en || "" : "");
+
+    const eyebrowEl = document.getElementById("ref-eyebrow");
+    const titleEl = document.getElementById("ref-title");
+    const leadEl = document.getElementById("ref-lead");
+    const chaptersEl = document.getElementById("ref-chapters");
+    const glossaryTitleEl = document.getElementById("ref-glossary-title");
+    const glossaryTableEl = document.getElementById("ref-glossary-table");
+    const faqEl = document.getElementById("ref-faq");
+
+    if (eyebrowEl) eyebrowEl.textContent = pick(ref.eyebrow);
+    if (titleEl) titleEl.textContent = pick(ref.title);
+    if (leadEl) leadEl.textContent = pick(ref.lead);
+    if (glossaryTitleEl) glossaryTitleEl.textContent = pick(ref.glossaryTitle);
+
+    if (chaptersEl && Array.isArray(ref.chapters)) {
+      chaptersEl.innerHTML = ref.chapters
+        .map(
+          (ch) =>
+            `<a class="chapter-pill" href="https://www.youtube.com/watch?v=${encodeURIComponent(DATA.videoId)}&amp;t=${ch.sec}s" target="_blank" rel="noopener noreferrer"><span class="chapter-pill__time">${escapeHtml(ch.time)}</span><span class="chapter-pill__label">${escapeHtml(pick(ch.label))}</span></a>`
+        )
+        .join("");
+    }
+
+    if (glossaryTableEl) {
+      const cols = (ref.glossaryCols && (ref.glossaryCols[lang] || ref.glossaryCols.en)) || [
+        "Spanish Expression",
+        "English Meaning",
+        "Natural Example",
+      ];
+      glossaryTableEl.innerHTML = `
+        <thead>
+          <tr>${cols.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}</tr>
+        </thead>
+        <tbody>
+          ${DATA.expressions
+            .map(
+              (expr) =>
+                `<tr><td class="phrase-table__es">${escapeHtml(expr.es)}</td><td>${escapeHtml(pick(expr.meaning))}</td><td>${escapeHtml(expr.example)}</td></tr>`
+            )
+            .join("")}
+        </tbody>
+      `;
+    }
+
+    if (faqEl && Array.isArray(ref.faq)) {
+      faqEl.innerHTML = ref.faq
+        .map(
+          (item, idx) => `
+          <details class="guide-faq-item"${idx === 0 ? " open" : ""}>
+            <summary>${escapeHtml(pick(item.q))}</summary>
+            <p>${pick(item.aHtml)}</p>
+          </details>`
+        )
+        .join("");
+    }
+  }
+
   function renderAll() {
     renderTextNodes();
     renderVistaRapida();
@@ -792,6 +857,7 @@
     renderStep6Workbook();
     renderStep7Recall();
     renderStep8Vocab();
+    renderLessonReference();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
