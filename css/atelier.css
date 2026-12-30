@@ -163,6 +163,7 @@ body.is-atelier .hero--atelier .hero__wave {
   display: none;
 }
 
+.hero-atelier__poster,
 .hero-atelier__video {
   position: absolute;
   inset: 0;
@@ -176,19 +177,13 @@ body.is-atelier .hero--atelier .hero__wave {
   filter: saturate(1.1) contrast(1.03);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-atelier__video {
-    animation: atelierHeroBloom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
+.hero-atelier__video {
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
-@keyframes atelierHeroBloom {
-  from {
-    transform: scale(1.045);
-  }
-  to {
-    transform: scale(1);
-  }
+.hero-atelier__video.is-ready {
+  opacity: 1;
 }
 
 .hero-atelier__veil {
@@ -332,32 +327,74 @@ body.is-atelier .trust-item__value {
   overflow: hidden;
   position: relative;
   background: #E9DEC9;
-  border: 1px solid rgba(200, 155, 84, 0.18);
+  border: 1px solid rgba(200, 155, 84, 0.22);
   box-shadow: var(--shadow-atelier);
   aspect-ratio: 9 / 14;
   max-height: 520px;
   width: 100%;
   justify-self: center;
-  transition: box-shadow 0.55s var(--ease), border-color 0.55s ease;
 }
 
-.med-arch.is-animating {
-  border-color: rgba(200, 155, 84, 0.48);
-  box-shadow: 0 26px 58px rgba(14, 52, 54, 0.15), 0 6px 18px rgba(14, 52, 54, 0.08);
+.med-arch__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  filter: saturate(1.07) contrast(1.02);
 }
 
 .med-arch video.living-loop,
-.med-arch img {
+.med-arch img:not(.med-arch__poster) {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   filter: saturate(1.07) contrast(1.02);
-  transition: transform 0.7s var(--ease);
 }
 
-.med-arch.is-animating video.living-loop {
-  transform: scale(1.02);
+.med-arch video.living-loop {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.med-arch video.living-loop.is-ready {
+  opacity: 1;
+}
+
+/* Keep animated graphic sections immediately visible on scroll (zero fade-from-blank flash) */
+body.is-atelier .atelier-path-grid.reveal,
+body.is-atelier .atelier-studio-grid.reveal,
+body.is-atelier .about-grid.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.about-brand-card__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body.is-atelier #about-brand-video {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+body.is-atelier #about-brand-video.is-ready {
+  opacity: 1;
 }
 
 .living-loop {
@@ -938,6 +975,7 @@ body.is-atelier .site-footer {
     background: var(--bg-cream);
   }
 
+  .hero-atelier__poster,
   .hero-atelier__video {
     inset: 0 0 auto 0;
     width: 100%;

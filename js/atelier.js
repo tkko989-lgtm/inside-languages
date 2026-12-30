@@ -53,7 +53,6 @@
       loops.forEach((v) => {
         v.removeAttribute("autoplay");
         v.dataset.animState = "paused";
-        v.closest(".med-arch")?.classList.remove("is-animating");
         v.pause();
       });
       return;
@@ -64,7 +63,49 @@
       v.defaultMuted = true;
       v.playsInline = true;
       v.setAttribute("playsinline", "");
+      v.setAttribute("webkit-playsinline", "true");
       v.setAttribute("muted", "");
+    };
+
+    const markReady = (v) => {
+      if (v.readyState >= 2) v.classList.add("is-ready");
+    };
+
+    let needsUnlock = false;
+    const attachUnlockListeners = () => {
+      if (needsUnlock) return;
+      needsUnlock = true;
+      const retryBlocked = () => {
+        let anySucceeded = false;
+        let stillBlocked = false;
+        loops.forEach((v) => {
+          if (v.dataset.animState === "playing" && v.paused && v.dataset.userPaused !== "1") {
+            prepMuted(v);
+            const p = v.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                anySucceeded = true;
+                markReady(v);
+              }).catch(() => {
+                stillBlocked = true;
+              });
+            }
+          }
+        });
+        if (anySucceeded && !stillBlocked) {
+          removeUnlockListeners();
+        }
+      };
+      const removeUnlockListeners = () => {
+        if (!needsUnlock) return;
+        needsUnlock = false;
+        document.removeEventListener("touchstart", retryBlocked);
+        document.removeEventListener("pointerdown", retryBlocked);
+        document.removeEventListener("scroll", retryBlocked);
+      };
+      document.addEventListener("touchstart", retryBlocked, { passive: true });
+      document.addEventListener("pointerdown", retryBlocked, { passive: true });
+      document.addEventListener("scroll", retryBlocked, { passive: true });
     };
 
     const setLoopState = (v, shouldPlay) => {
@@ -76,7 +117,9 @@
         if (!wasPlaying || v.paused) {
           prepMuted(v);
           const p = v.play();
-          if (p && typeof p.catch === "function") p.catch(() => {});
+          if (p && typeof p.then === "function") {
+            p.then(() => markReady(v)).catch(() => attachUnlockListeners());
+          }
         }
       } else {
         v.dataset.animState = "paused";
@@ -93,30 +136,22 @@
 
       const headerBottom = document.getElementById("site-header")?.getBoundingClientRect().bottom || 0;
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      const isMobile = window.innerWidth <= 960;
       const rect = v.getBoundingClientRect();
       const visibleTop = Math.max(rect.top, headerBottom);
-      const visibleBottom = Math.min(rect.bottom, vh * (isMobile ? 0.94 : 0.96));
+      const visibleBottom = Math.min(rect.bottom, vh);
       const visiblePx = Math.max(0, visibleBottom - visibleTop);
       const visibleRatio = rect.height > 0 ? visiblePx / rect.height : 0;
       const currentlyActive = v.dataset.animState === "playing";
 
-      if (v.classList.contains("hero-atelier__video")) {
-        const shouldPlay = currentlyActive
-          ? visiblePx >= (isMobile ? 110 : 80) && visibleRatio >= 0.15
-          : visiblePx >= (isMobile ? 150 : 120) && visibleRatio >= 0.22;
-        setLoopState(v, shouldPlay);
-        return;
-      }
-
-      if (v.dataset.userPaused === "1") {
+      if (!v.classList.contains("hero-atelier__video") && v.dataset.userPaused === "1") {
         setLoopState(v, false);
         return;
       }
 
-      const enterThreshold = isMobile ? 0.35 : 0.25;
-      const exitThreshold = isMobile ? 0.2 : 0.12;
-      const shouldPlay = currentlyActive ? visibleRatio >= exitThreshold : visibleRatio >= enterThreshold;
+      // Fluent rule: start as soon as user scrolls onto picture; keep playing while any part is visible; pause only when completely out of sight.
+      const shouldPlay = currentlyActive
+        ? visiblePx > 4
+        : visibleRatio >= 0.15 || visiblePx >= 80;
       setLoopState(v, shouldPlay);
     };
 
@@ -129,20 +164,44 @@
       if (!rafId) rafId = window.requestAnimationFrame(syncAllLoops);
     };
 
+    let primed = false;
+    const primeOffscreenLoops = () => {
+      if (primed) return;
+      primed = true;
+      loops.forEach((v) => {
+        if (v.classList.contains("hero-atelier__video")) return;
+        v.preload = "auto";
+        if (v.readyState === 0) {
+          try {
+            v.load();
+          } catch (e) {}
+        }
+      });
+    };
+
     loops.forEach((v) => {
       prepMuted(v);
       v.dataset.animState = "paused";
       if (!v.classList.contains("hero-atelier__video")) {
         v.removeAttribute("autoplay");
-        v.pause();
       }
-      v.addEventListener("canplay", () => evaluateLoop(v));
+      if (v.readyState >= 2) markReady(v);
+      ["loadeddata", "canplay", "playing"].forEach((evt) => {
+        v.addEventListener(evt, () => {
+          markReady(v);
+          if (evt === "canplay") evaluateLoop(v);
+          if (v.classList.contains("hero-atelier__video")) primeOffscreenLoops();
+        });
+      });
     });
+
+    window.addEventListener("load", () => setTimeout(primeOffscreenLoops, 150), { once: true });
+    setTimeout(primeOffscreenLoops, 400);
 
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(scheduleSync, {
         rootMargin: "0px",
-        threshold: [0, 0.15, 0.3, 0.45, 0.65],
+        threshold: [0, 0.05, 0.15, 0.35, 0.65, 1],
       });
       loops.forEach((v) => obs.observe(v));
     }
@@ -157,10 +216,6 @@
         scheduleSync();
       }
     });
-
-    const unlockOnce = () => syncAllLoops();
-    document.addEventListener("touchstart", unlockOnce, { once: true, passive: true });
-    document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
 
     loops.forEach((v) => {
       if (v.classList.contains("hero-atelier__video")) return;
@@ -641,10 +696,10 @@
     syncVisibility();
   }
 
-  // Run after DOMContentLoaded (and after app.js has hydrated translations)
+  // Start living loops immediately; run interactive hydration right after app.js
   document.addEventListener("DOMContentLoaded", () => {
+    initLivingLoops();
     setTimeout(() => {
-      initLivingLoops();
       initBrandLogoScroll();
       initNavScrollSpy();
       initPathfinder();

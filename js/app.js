@@ -271,6 +271,17 @@
     let hasAutoplayed = false;
     let isSettled = false;
     let leftAfterEnd = false;
+    let activeWanted = false;
+
+    const markReady = () => {
+      if (video.readyState >= 2) video.classList.add("is-ready");
+    };
+    video.setAttribute("webkit-playsinline", "true");
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    if (video.readyState >= 2) markReady();
+    ["loadeddata", "canplay", "playing"].forEach((evt) => video.addEventListener(evt, markReady));
 
     const startPlayback = () => {
       isSettled = false;
@@ -280,8 +291,8 @@
         video.currentTime = 0;
       } catch (e) {}
       const p = video.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
+      if (p && typeof p.then === "function") {
+        p.then(markReady).catch(() => {
           isSettled = true;
           replayBtn.hidden = false;
         });
@@ -308,31 +319,57 @@
       return;
     }
 
+    let rafId = 0;
+    const syncBrandVideo = () => {
+      rafId = 0;
+      if (document.visibilityState === "hidden") {
+        if (!video.paused) video.pause();
+        return;
+      }
+      const headerBottom = document.getElementById("site-header")?.getBoundingClientRect().bottom || 0;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const rect = video.getBoundingClientRect();
+      const visibleTop = Math.max(rect.top, headerBottom);
+      const visibleBottom = Math.min(rect.bottom, vh);
+      const visiblePx = Math.max(0, visibleBottom - visibleTop);
+      const visibleRatio = rect.height > 0 ? visiblePx / rect.height : 0;
+
+      const shouldPlay = activeWanted
+        ? visiblePx > 4
+        : visibleRatio >= 0.15 || visiblePx >= 80;
+
+      if (shouldPlay) {
+        activeWanted = true;
+        if (!hasAutoplayed || video.ended || leftAfterEnd) {
+          hasAutoplayed = true;
+          startPlayback();
+        } else if (video.paused && !isSettled) {
+          const p = video.play();
+          if (p && typeof p.then === "function") p.then(markReady).catch(() => {});
+        }
+      } else {
+        activeWanted = false;
+        if (!video.paused) video.pause();
+        if (isSettled) leftAfterEnd = true;
+      }
+    };
+
+    const scheduleSync = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncBrandVideo);
+    };
+
     if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.intersectionRatio >= 0.35) {
-              if (!hasAutoplayed || video.ended || leftAfterEnd) {
-                hasAutoplayed = true;
-                startPlayback();
-              } else if (video.paused && !isSettled) {
-                const p = video.play();
-                if (p && typeof p.catch === "function") p.catch(() => {});
-              }
-            } else if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
-              if (!video.paused) video.pause();
-              if (isSettled) leftAfterEnd = true;
-            }
-          });
-        },
-        { threshold: [0, 0.15, 0.35], rootMargin: "-8% 0px -8% 0px" }
-      );
+      const obs = new IntersectionObserver(scheduleSync, {
+        threshold: [0, 0.05, 0.15, 0.35, 0.65, 1],
+        rootMargin: "0px",
+      });
       obs.observe(video);
-    } else {
-      hasAutoplayed = true;
-      startPlayback();
     }
+
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    document.addEventListener("visibilitychange", scheduleSync);
+    syncBrandVideo();
   }
 
   function renderReviews(dict) {

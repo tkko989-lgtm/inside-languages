@@ -288,7 +288,7 @@
   <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
   <link rel="stylesheet" href="/css/fonts.css?v=20261230a" />
   <link rel="stylesheet" href="/css/styles.css?v=20261230a" />
-  <link rel="stylesheet" href="/css/atelier.css?v=20261230d" />
+  <link rel="stylesheet" href="/css/atelier.css?v=20261230e" />
 </head>
 <body id="top" class="is-atelier">
   <!-- ================================================================
@@ -360,19 +360,29 @@
          Hero Section
     ================================================================ -->
     <section class="hero hero--atelier">
+      <img
+        class="hero-atelier__poster"
+        src="/assets/watercolor/loop-coast-panorama.jpg?v=20261230e"
+        alt=""
+        aria-hidden="true"
+        width="960"
+        height="540"
+        decoding="async"
+        fetchpriority="high"
+      />
       <video
         class="hero-atelier__video living-loop"
-        poster="/assets/watercolor/loop-coast-panorama.jpg"
         width="960"
         height="540"
         muted
         autoplay
         loop
         playsinline
+        webkit-playsinline="true"
         preload="auto"
         aria-label="Sunlit Mediterranean coastal village illustration"
       >
-        <source src="/assets/watercolor/loop-coast-panorama.mp4" type="video/mp4" />
+        <source src="/assets/watercolor/loop-coast-panorama.mp4?v=20261230e" type="video/mp4" />
       </video>
       <div class="hero-atelier__veil" aria-hidden="true"></div>
 
@@ -467,18 +477,27 @@
         <div class="atelier-path-grid reveal">
           <div class="atelier-quiz-card" id="atelier-quiz-host"></div>
           <div class="med-arch">
+            <img
+              class="med-arch__poster"
+              src="/assets/watercolor/loop-breakfast-shutters.jpg?v=20261230e"
+              alt="Open Mediterranean window with turquoise shutters and morning coffee"
+              width="540"
+              height="960"
+              loading="eager"
+              decoding="async"
+            />
             <video
               class="living-loop"
-              poster="/assets/watercolor/loop-breakfast-shutters.jpg"
               width="540"
               height="960"
               muted
               loop
               playsinline
-              preload="metadata"
-              aria-label="Open Mediterranean shutters with sunlit morning coffee"
+              webkit-playsinline="true"
+              preload="auto"
+              aria-label="Open Mediterranean window with turquoise shutters and sunlit morning coffee"
             >
-              <source src="/assets/watercolor/loop-breakfast-shutters.mp4" type="video/mp4" />
+              <source src="/assets/watercolor/loop-breakfast-shutters.mp4?v=20261230e" type="video/mp4" />
             </video>
           </div>
         </div>
@@ -582,18 +601,27 @@
           </div>
 
           <div class="med-arch">
+            <img
+              class="med-arch__poster"
+              src="/assets/watercolor/loop-patio-notebook.jpg?v=20261230e"
+              alt="Sunlit Spanish patio archway with open notebook and coffee"
+              width="540"
+              height="960"
+              loading="eager"
+              decoding="async"
+            />
             <video
               class="living-loop"
-              poster="/assets/watercolor/loop-patio-notebook.jpg"
               width="540"
               height="960"
               muted
               loop
               playsinline
-              preload="metadata"
+              webkit-playsinline="true"
+              preload="auto"
               aria-label="Sunlit Spanish patio archway with open notebook and coffee"
             >
-              <source src="/assets/watercolor/loop-patio-notebook.mp4" type="video/mp4" />
+              <source src="/assets/watercolor/loop-patio-notebook.mp4?v=20261230e" type="video/mp4" />
             </video>
           </div>
         </div>
@@ -1275,19 +1303,29 @@
         <div>
           <div class="about-brand-card">
             <div class="about-brand-card__media" id="about-brand-media">
+              <img
+                class="about-brand-card__poster"
+                src="/assets/brand-logo-poster.jpg?v=20261230e"
+                alt=""
+                aria-hidden="true"
+                width="1280"
+                height="720"
+                loading="eager"
+                decoding="async"
+              />
               <video
                 class="about-brand-card__video"
                 id="about-brand-video"
-                poster="/assets/brand-logo-poster.jpg"
                 width="1280"
                 height="720"
                 muted
                 playsinline
-                preload="metadata"
+                webkit-playsinline="true"
+                preload="auto"
                 aria-label="Inside Languages animated brand emblem"
               >
-                <source src="/assets/brand-logo-motion.webm" type="video/webm" />
-                <source src="/assets/brand-logo-motion.mp4" type="video/mp4" />
+                <source src="/assets/brand-logo-motion.mp4?v=20261230e" type="video/mp4" />
+                <source src="/assets/brand-logo-motion.webm?v=20261230e" type="video/webm" />
               </video>
               <button
                 type="button"
@@ -1640,7 +1678,7 @@
 
   <script defer src="/js/config.js?v=20261230a"></script>
   <script defer src="/js/translations.js?v=20261230b"></script>
-  <script defer src="/js/app.js?v=20261230b"></script>
-  <script defer src="/js/atelier.js?v=20261230d"></script>
+  <script defer src="/js/app.js?v=20261230c"></script>
+  <script defer src="/js/atelier.js?v=20261230e"></script>
 </body>
 </html>
