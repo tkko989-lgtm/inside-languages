@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="es" href="https://inside-languages.com/es/" />
   <link rel="alternate" hreflang="x-default" href="https://inside-languages.com/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="preload" as="image" href="/assets/hero-illustration.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/watercolor/loop-coast-panorama.jpg" fetchpriority="high" />
 
   <!-- Open Graph / Social Share Preview (WhatsApp, Telegram, LinkedIn, Facebook) -->
   <meta property="og:type" content="website" />
@@ -302,10 +302,11 @@
   </script>
 
   <!-- Self-hosted fonts (Latin + Cyrillic + Spanish accents — zero third-party font requests) -->
-  <link rel="stylesheet" href="/css/fonts.css?v=20261223b" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261224b" />
+  <link rel="stylesheet" href="/css/fonts.css?v=20261230a" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261230a" />
+  <link rel="stylesheet" href="/css/atelier.css?v=20261230b" />
 </head>
-<body id="top">
+<body id="top" class="is-atelier">
   <!-- ================================================================
        Sticky Header & Navigation
   ================================================================ -->
@@ -331,6 +332,7 @@
 
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="nav-links">
+          <li><a href="#pathfinder" data-i18n="atelier.navPathfinder">Tu ruta</a></li>
           <li><a href="#method" data-i18n="nav.method">Método</a></li>
           <li><a href="#practice" data-i18n="nav.practice">Práctica</a></li>
           <li><a href="#programs" data-i18n="nav.programs">Programas</a></li>
@@ -371,29 +373,25 @@
     <!-- ================================================================
          Hero Section
     ================================================================ -->
-    <section class="hero">
-      <!-- Organic brand shapes echoing Liana's visual identity -->
-      <svg class="hero__wave hero__wave--tl" viewBox="0 0 360 220" fill="none" aria-hidden="true">
-        <path d="M-20 180C20 80 110 90 190 50C250 20 310 -10 350 -40L-40 -40Z" fill="#12696C" />
-      </svg>
-      <svg class="hero__wave hero__wave--tr" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="heroOrbMain" cx="34%" cy="30%" r="72%">
-            <stop offset="0%" stop-color="#F8C29B" />
-            <stop offset="46%" stop-color="#EE7C62" />
-            <stop offset="100%" stop-color="#D85F47" />
-          </radialGradient>
-          <radialGradient id="heroOrbHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#12696C" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#12696C" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="132" cy="186" r="118" fill="url(#heroOrbHalo)" />
-        <circle cx="174" cy="146" r="134" fill="url(#heroOrbMain)" />
-      </svg>
+    <section class="hero hero--atelier">
+      <video
+        class="hero-atelier__video living-loop"
+        poster="/assets/watercolor/loop-coast-panorama.jpg"
+        width="960"
+        height="540"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="auto"
+        aria-label="Ilustración de la costa mediterránea soleada"
+      >
+        <source src="/assets/watercolor/loop-coast-panorama.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-atelier__veil" aria-hidden="true"></div>
 
-      <div class="container hero__grid">
-        <div>
+      <div class="container hero-atelier__inner">
+        <div class="hero-atelier__copy">
           <h1 class="hero__title">
             <span data-i18n="hero.titleStart">Tu espacio acogedor donde el español real encaja en un </span><em data-i18n="hero.titleAccent">sistema sencillo</em><span data-i18n="hero.titleEnd">.</span>
           </h1>
@@ -401,40 +399,12 @@
           <p class="hero__lead hero__lead--result" data-i18n="hero.lead2">Así llegan los resultados reales: cuando los estudiantes dicen «¡Anda, qué fácil era!», hablan de su familia y piden cita médica solos sin traductor.</p>
 
           <div class="hero__cta">
-            <a class="btn btn--coral" href="#book" data-i18n="hero.ctaPrimary">Reservar charla gratuita</a>
+            <a class="btn btn--coral" href="#pathfinder" data-i18n="atelier.heroCtaPathfinder">Descubre tu ruta (45 seg)</a>
             <a class="btn btn--outline" href="#programs" data-i18n="hero.ctaSecondary">Explorar programas</a>
-          </div>
-
-          <div class="hero__trust">
-            <div>
-              <span class="trust-item__value" data-i18n="hero.trust1Val">DELE C1 · Lingüista</span>
-              <span class="trust-item__label" data-i18n="hero.trust1Label">Políglota y profesora en España</span>
-            </div>
-            <div>
-              <span class="trust-item__value" data-i18n="hero.trust2Val">Niveles A1 – B2</span>
-              <span class="trust-item__label" data-i18n="hero.trust2Label">Desde tus primeras frases hasta hablar con fluidez</span>
-            </div>
-            <div>
-              <span class="trust-item__value" data-i18n="hero.trust3Val">Todo en un lugar</span>
-              <span class="trust-item__label" data-i18n="hero.trust3Label">Estructura clara y una comunidad que acompaña</span>
-            </div>
           </div>
         </div>
 
-        <div class="hero__visual">
-          <div class="hero__frame">
-            <img
-              class="hero__image"
-              src="/assets/hero-illustration.jpg"
-              alt="Sunlit Mediterranean café table with an open Spanish notebook and coffee"
-              width="960"
-              height="717"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </div>
-
-          <!-- Interactive Living-Spanish Phrase Card -->
+        <div class="hero-atelier__aside">
           <div class="phrase-pill-card" id="hero-phrase-card">
             <div>
               <div class="phrase-pill-card__tag" data-i18n="hero.phraseTag">De la clase de Liana en YouTube</div>
@@ -446,8 +416,8 @@
                 class="phrase-pill-card__toggle"
                 id="hero-phrase-toggle"
                 type="button"
-                aria-label="Pause automatic expressions"
-                title="Pause automatic expressions"
+                aria-label="Pausar cambio automático"
+                title="Pausar cambio automático"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="6" y="5" width="4" height="14" rx="1" />
@@ -471,12 +441,61 @@
           </div>
         </div>
       </div>
+
+      <div class="container hero-atelier__trust-wrap">
+        <div class="hero__trust">
+          <div>
+            <span class="trust-item__value" data-i18n="hero.trust1Val">DELE C1 · Lingüista</span>
+            <span class="trust-item__label" data-i18n="hero.trust1Label">Políglota y profesora en España</span>
+          </div>
+          <div>
+            <span class="trust-item__value" data-i18n="hero.trust2Val">Niveles A1 – B2</span>
+            <span class="trust-item__label" data-i18n="hero.trust2Label">Desde tus primeras frases hasta hablar con fluidez</span>
+          </div>
+          <div>
+            <span class="trust-item__value" data-i18n="hero.trust3Val">Todo en un lugar</span>
+            <span class="trust-item__label" data-i18n="hero.trust3Label">Estructura clara y una comunidad que acompaña</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ================================================================
-         Interactive Method Preview ("Live Context Breakdown")
+         45-Second Interactive Pathfinder Diagnostic
     ================================================================ -->
-    <section class="section section--alt" id="method">
+    <section class="section section--alt atelier-pathfinder" id="pathfinder">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow--coral" data-i18n="atelier.pathfinder.eyebrow">Diagnóstico · 45 seg</span>
+          <h2 class="section-title" data-i18n="atelier.pathfinder.title">Encuentra tu ritmo exacto de español</h2>
+          <p class="section-lead" data-i18n="atelier.pathfinder.lead">Responde tres preguntas sencillas y descubre qué formato encaja mejor contigo: clases 1 a 1, club semanal de conversación o biblioteca a tu ritmo.</p>
+        </div>
+
+        <div class="atelier-path-grid reveal">
+          <div class="atelier-quiz-card" id="atelier-quiz-host"></div>
+          <div class="med-arch">
+            <video
+              class="living-loop"
+              poster="/assets/watercolor/loop-breakfast-shutters.jpg"
+              width="540"
+              height="960"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Contraventanas mediterráneas abiertas con café matinal"
+            >
+              <source src="/assets/watercolor/loop-breakfast-shutters.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Interactive Method Studio ("Taste the System")
+    ================================================================ -->
+    <section class="section" id="method">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow eyebrow--coral" data-i18n="lab.eyebrow">Prueba el método</span>
@@ -484,58 +503,100 @@
           <p class="section-lead" data-i18n="lab.lead">En lugar de memorizar listas aisladas, analizamos textos reales frase por frase para entender los matices gramaticales y las expresiones naturales. Haz clic en cualquier frase destacada:</p>
         </div>
 
-        <div class="context-lab reveal">
-          <div class="context-reader">
-            <div>
-              <div class="context-reader__meta">
-                <span class="level-badge" data-i18n="lab.badge">Nivel B1–B2 · Productividad y descanso</span>
-                <span class="context-reader__hint" data-i18n="lab.hint">Haz clic en una expresión para ver el análisis</span>
-              </div>
+        <div class="atelier-studio-grid reveal">
+          <div class="atelier-studio-shell">
+            <div class="atelier-studio-tabs" role="tablist" aria-label="Modos de práctica">
+              <button class="atelier-s-tab is-on" type="button" role="tab" aria-selected="true" data-atelier-studio="reader" data-i18n="atelier.studio.tabReader">Lectura en contexto</button>
+              <button class="atelier-s-tab" type="button" role="tab" aria-selected="false" data-atelier-studio="verbs" data-i18n="atelier.studio.tabVerbs">Mini entrenador verbal</button>
+            </div>
 
-              <div class="context-sentences">
-                <p class="context-sentence">
-                  “Hace unos días tuve una conversación que
-                  <button class="phrase-btn" type="button" data-phrase-id="vueltas" aria-pressed="true">se me quedó dando vueltas en la cabeza</button>.”
-                </p>
-                <p class="context-sentence">
-                  “Para muchos fue una oportunidad de desconectar o simplemente
-                  <button class="phrase-btn" type="button" data-phrase-id="ritmo" aria-pressed="false">bajar el ritmo</button>.”
-                </p>
-                <p class="context-sentence">
-                  “Tarde o temprano, todo eso
-                  <button class="phrase-btn" type="button" data-phrase-id="factura" aria-pressed="false">pasa factura</button>.”
-                </p>
-                <p class="context-sentence">
-                  “Cada vez
-                  <button class="phrase-btn" type="button" data-phrase-id="claro" aria-pressed="false">lo tengo más claro</button>: descansar también es una forma de avanzar.”
-                </p>
+            <div id="atelier-pane-reader">
+              <div class="context-lab">
+                <div class="context-reader">
+                  <div>
+                    <div class="context-reader__meta">
+                      <span class="level-badge" data-i18n="lab.badge">Nivel B1–B2 · Productividad y descanso</span>
+                      <span class="context-reader__hint" data-i18n="lab.hint">Haz clic en una expresión para ver el análisis</span>
+                    </div>
+
+                    <div class="context-sentences">
+                      <p class="context-sentence">
+                        “Hace unos días tuve una conversación que
+                        <button class="phrase-btn" type="button" data-phrase-id="vueltas" aria-pressed="true">se me quedó dando vueltas en la cabeza</button>.”
+                      </p>
+                      <p class="context-sentence">
+                        “Para muchos fue una oportunidad de desconectar o simplemente
+                        <button class="phrase-btn" type="button" data-phrase-id="ritmo" aria-pressed="false">bajar el ritmo</button>.”
+                      </p>
+                      <p class="context-sentence">
+                        “Tarde o temprano, todo eso
+                        <button class="phrase-btn" type="button" data-phrase-id="factura" aria-pressed="false">pasa factura</button>.”
+                      </p>
+                      <p class="context-sentence">
+                        “Cada vez
+                        <button class="phrase-btn" type="button" data-phrase-id="claro" aria-pressed="false">lo tengo más claro</button>: descansar también es una forma de avanzar.”
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="context-reader__footer">
+                    <span data-i18n="lab.sourceNote">Extracto del análisis completo de 41 min en YouTube</span>
+                    <a href="#youtube" style="color: var(--teal); font-weight: 700;" data-i18n="lab.watchFull">Ver análisis completo →</a>
+                  </div>
+                </div>
+
+                <aside class="breakdown-card" aria-live="polite">
+                  <div>
+                    <span class="breakdown-card__label" data-i18n="lab.inspectorLabel">Análisis lingüístico de Liana</span>
+                    <h3 class="breakdown-card__phrase" id="breakdown-phrase">«se me quedó dando vueltas en la cabeza»</h3>
+                    <p class="breakdown-card__meaning" id="breakdown-meaning">No dejaba de rondarme la cabeza / seguía pensando en ello.</p>
+                  </div>
+
+                  <div class="breakdown-block">
+                    <div class="breakdown-block__title" data-i18n="lab.grammarTitle">Gramática y matiz</div>
+                    <p id="breakdown-grammar">Combina «quedarse + gerundio» (permanecer en un estado) con la expresión idiomática «dar vueltas en la cabeza». Contrasta «tuve» (acción puntual) con «hablaba» (contexto).</p>
+                  </div>
+
+                  <div class="breakdown-block">
+                    <div class="breakdown-block__title" data-i18n="lab.exampleTitle">Úsalo en conversación real</div>
+                    <p class="breakdown-example__es" id="breakdown-example-es">“Lo que me dijiste ayer todavía me está dando vueltas en la cabeza.”</p>
+                    <p id="breakdown-example-trans">Aquello que comentamos sigue rondándome la mente.</p>
+                  </div>
+                </aside>
               </div>
             </div>
 
-            <div class="context-reader__footer">
-              <span data-i18n="lab.sourceNote">Extracto del análisis completo de 41 min en YouTube</span>
-              <a href="#youtube" style="color: var(--teal); font-weight: 700;" data-i18n="lab.watchFull">Ver análisis completo →</a>
+            <div id="atelier-pane-verbs" hidden>
+              <div class="atelier-vt-meta">
+                <span id="atelier-vt-count">Ejercicio 1 de 3</span>
+                <span id="atelier-vt-score">Puntuación: 0 / 3</span>
+              </div>
+              <h3 class="atelier-vt-prompt" id="atelier-vt-prompt">poder · yo · presente</h3>
+              <p class="atelier-vt-sub" id="atelier-vt-sub">Elige la forma cotidiana correcta:</p>
+              <div class="atelier-vt-choices" id="atelier-vt-choices"></div>
+              <div class="atelier-vt-feedback" id="atelier-vt-feedback" aria-live="polite">Elige una opción para comprobar tu intuición al instante.</div>
+              <div class="atelier-vt-footer">
+                <a class="btn btn--outline btn--sm" href="/trainer/" data-i18n="atelier.studio.fullTrainerCta">Abrir entrenador completo →</a>
+                <button class="btn btn--primary btn--sm" id="atelier-vt-next" type="button" hidden>Siguiente →</button>
+              </div>
             </div>
           </div>
 
-          <aside class="breakdown-card" aria-live="polite">
-            <div>
-              <span class="breakdown-card__label" data-i18n="lab.inspectorLabel">Análisis lingüístico de Liana</span>
-              <h3 class="breakdown-card__phrase" id="breakdown-phrase">«se me quedó dando vueltas en la cabeza»</h3>
-              <p class="breakdown-card__meaning" id="breakdown-meaning">No dejaba de rondarme la cabeza / seguía pensando en ello.</p>
-            </div>
-
-            <div class="breakdown-block">
-              <div class="breakdown-block__title" data-i18n="lab.grammarTitle">Gramática y matiz</div>
-              <p id="breakdown-grammar">Combina «quedarse + gerundio» (permanecer en un estado) con la expresión idiomática «dar vueltas en la cabeza». Contrasta «tuve» (acción puntual) con «hablaba» (contexto).</p>
-            </div>
-
-            <div class="breakdown-block">
-              <div class="breakdown-block__title" data-i18n="lab.exampleTitle">Úsalo en conversación real</div>
-              <p class="breakdown-example__es" id="breakdown-example-es">“Lo que me dijiste ayer todavía me está dando vueltas en la cabeza.”</p>
-              <p id="breakdown-example-trans">Aquello que comentamos sigue rondándome la mente.</p>
-            </div>
-          </aside>
+          <div class="med-arch">
+            <video
+              class="living-loop"
+              poster="/assets/watercolor/loop-patio-notebook.jpg"
+              width="540"
+              height="960"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Arco soleado de patio español con cuaderno abierto y café"
+            >
+              <source src="/assets/watercolor/loop-patio-notebook.mp4" type="video/mp4" />
+            </video>
+          </div>
         </div>
       </div>
     </section>
@@ -612,15 +673,23 @@
           <!-- 1-on-1 Coaching -->
           <article class="program-card program-card--featured">
             <div>
+              <div class="program-card__art">
+                <img src="/assets/watercolor/art-coaching-patio.jpg" alt="Terraza mediterránea soleada con cuaderno abierto y taza de café" width="1200" height="670" loading="lazy" decoding="async" />
+              </div>
               <span class="program-card__badge" data-i18n="programs.cards.oneOnOne.badge">Más popular</span>
               <h3 class="program-card__title" data-i18n="programs.cards.oneOnOne.title">Clases individuales 1 a 1</h3>
               <p class="program-card__desc" data-i18n="programs.cards.oneOnOne.desc">Un plan totalmente adaptado a tus metas, tu trabajo o tu vida en España — con un sistema claro, materiales auténticos y sin prisas.</p>
+              <div class="program-toggle" role="group" aria-label="Opciones de bonos 1 a 1">
+                <button type="button" data-atelier-coach="single" aria-pressed="false">1 clase</button>
+                <button type="button" class="is-on" data-atelier-coach="pack5" aria-pressed="true">Bono 5</button>
+                <button type="button" data-atelier-coach="pack10" aria-pressed="false">Bono 10</button>
+              </div>
               <div class="program-price">
                 <div class="program-price__row">
-                  <span class="program-price__amount" data-i18n="programs.cards.oneOnOne.priceAmount">€45</span>
-                  <span class="program-price__unit" data-i18n="programs.cards.oneOnOne.priceUnit">/ 60 min · IVA incl.</span>
+                  <span class="program-price__amount" id="atelier-coach-amount">€205</span>
+                  <span class="program-price__unit" id="atelier-coach-unit">/ 5 clases · IVA incl.</span>
                 </div>
-                <div class="program-price__packs" data-program-packs="oneOnOne"><span class="price-pill">Bono de 5: €205 (€41/h)</span><span class="price-pill">Bono de 10: €390 (€39/h)</span></div>
+                <p class="program-toggle__saving" id="atelier-coach-saving">€41 por clase · Ahorras €20</p>
               </div>
               <div class="program-card__meta" data-program-meta="oneOnOne"><span class="meta-chip">60 min · Online</span><span class="meta-chip">Niveles A1 – B2</span><span class="meta-chip">Horario flexible</span></div>
               <ul class="program-list" data-program-list="oneOnOne"><li>Análisis profundos de textos reales, podcasts y habla cotidiana</li><li>Explicaciones claras de gramática compleja (subjuntivo, pasados, pronombres)</li><li>Práctica oral para situaciones reales: llamadas, citas, trabajo y vida diaria</li><li>Cuaderno personal con tus nuevas expresiones tras cada clase</li></ul>
@@ -631,6 +700,9 @@
           <!-- Speaking Club -->
           <article class="program-card">
             <div>
+              <div class="program-card__art">
+                <img src="/assets/watercolor/art-speaking-club.jpg" alt="Terraza de café en una plaza española con tres cortados" width="1200" height="670" loading="lazy" decoding="async" />
+              </div>
               <span class="program-card__badge" data-i18n="programs.cards.club.badge">Favorito de la comunidad</span>
               <h3 class="program-card__title" data-i18n="programs.cards.club.title">Club de conversación (B1–B2)</h3>
               <p class="program-card__desc" data-i18n="programs.cards.club.desc">Un grupo reducido y acogedor donde activas de verdad las expresiones que normalmente solo reconoces al leer.</p>
@@ -650,15 +722,22 @@
           <!-- Context Courses -->
           <article class="program-card">
             <div>
+              <div class="program-card__art">
+                <img src="/assets/watercolor/art-premium-library.jpg" alt="Escritorio soleado junto a una ventana arqueada con cuaderno y auriculares" width="1200" height="670" loading="lazy" decoding="async" />
+              </div>
               <span class="program-card__badge" data-i18n="programs.cards.course.badge">Sistema claro</span>
               <h3 class="program-card__title" data-i18n="programs.cards.course.title">Cursos en contexto</h3>
               <p class="program-card__desc" data-i18n="programs.cards.course.desc">Programas paso a paso para ordenar todo lo que ya sabes en un sistema sólido y listo para usar al hablar.</p>
+              <div class="program-toggle" role="group" aria-label="Ciclo de facturación Premium">
+                <button type="button" class="is-on" data-atelier-prem="annual" aria-pressed="true">Anual</button>
+                <button type="button" data-atelier-prem="monthly" aria-pressed="false">Mensual</button>
+              </div>
               <div class="program-price">
                 <div class="program-price__row">
-                  <span class="program-price__amount" data-i18n="programs.cards.course.priceAmount">€19</span>
-                  <span class="program-price__unit" data-i18n="programs.cards.course.priceUnit">/ mes · IVA incl.</span>
+                  <span class="program-price__amount" id="atelier-prem-amount">€189</span>
+                  <span class="program-price__unit" id="atelier-prem-unit">/ año · IVA incl.</span>
                 </div>
-                <p class="program-price__sub" data-i18n="programs.cards.course.priceSub">Incluido en Inside Languages Premium · o €189/año</p>
+                <p class="program-toggle__saving" id="atelier-prem-saving">€15.75/mes · Ahorras €39 (2 meses gratis)</p>
               </div>
               <div class="program-card__meta" data-program-meta="course"><span class="meta-chip">A tu ritmo + Q&amp;A</span><span class="meta-chip">B1–B2</span><span class="meta-chip">Acceso permanente</span></div>
               <ul class="program-list" data-program-list="course"><li>Español real B1–B2: tiempos del pasado, verbos reflexivos y subjuntivo</li><li>Ejercicios prácticos para pasar del vocabulario pasivo al activo</li><li>Cuadernos descargables con expresiones cotidianas</li><li>Feedback directo de Liana en tus tareas escritas y orales</li></ul>
@@ -1237,8 +1316,14 @@
     </div>
   </aside>
 
-  <script defer src="/js/config.js?v=20261223b"></script>
-  <script defer src="/js/translations.js?v=20261223b"></script>
-  <script defer src="/js/app.js?v=20261224a"></script>
+  <div class="atelier-sticky-cta" id="atelier-sticky-cta" role="region" aria-label="Enlace al diagnóstico">
+    <span class="atelier-sticky-cta__text" data-i18n="atelier.sticky.text">¿No sabes por dónde empezar? Haz el test de 45 seg.</span>
+    <a class="btn btn--coral btn--sm" href="#pathfinder" data-i18n="atelier.sticky.cta">Ver mi ruta</a>
+  </div>
+
+  <script defer src="/js/config.js?v=20261230a"></script>
+  <script defer src="/js/translations.js?v=20261230a"></script>
+  <script defer src="/js/app.js?v=20261230a"></script>
+  <script defer src="/js/atelier.js?v=20261230b"></script>
 </body>
 </html>
