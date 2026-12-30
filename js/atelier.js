@@ -58,9 +58,38 @@
     }
 
     const playSafe = (v) => {
+      if (!v) return;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      v.setAttribute("muted", "");
       const p = v.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     };
+
+    loops.forEach((v) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      v.setAttribute("muted", "");
+    });
+
+    const heroVideo = document.querySelector(".hero-atelier__video");
+    if (heroVideo) {
+      playSafe(heroVideo);
+      heroVideo.addEventListener("canplay", () => playSafe(heroVideo), { once: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") playSafe(heroVideo);
+      });
+
+      const unlockOnce = () => {
+        if (heroVideo.paused) playSafe(heroVideo);
+      };
+      document.addEventListener("touchstart", unlockOnce, { once: true, passive: true });
+      document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
+    }
 
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(
@@ -74,12 +103,13 @@
             }
           });
         },
-        { threshold: 0.15 }
+        { rootMargin: "240px 0px", threshold: 0.01 }
       );
       loops.forEach((v) => obs.observe(v));
     }
 
     loops.forEach((v) => {
+      if (v.classList.contains("hero-atelier__video")) return;
       v.addEventListener("click", () => {
         if (v.paused) {
           v.dataset.userPaused = "0";
@@ -87,6 +117,25 @@
         } else {
           v.dataset.userPaused = "1";
           v.pause();
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     1b. Brand Logo Scroll-to-Top Hygiene
+  ------------------------------------------------------------------ */
+  function initBrandLogoScroll() {
+    const brandLinks = document.querySelectorAll('.site-header .brand[href="#top"]');
+    if (!brandLinks.length) return;
+
+    brandLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        if (window.location.hash && window.history?.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       });
     });
@@ -468,6 +517,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       initLivingLoops();
+      initBrandLogoScroll();
       initPathfinder();
       initStudio();
       initProgramToggles();
