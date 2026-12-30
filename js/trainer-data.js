@@ -82,7 +82,7 @@ window.IL_TRAINER_UI = {
     correctTitle: "Отлично!",
     wrongTitle: "Почти — давай разберём нюанс:",
     accentNotice: "Глагол верный! Обрати внимание на ударение:",
-    exampleLabel: "В живом испанском:",
+    exampleLabel: "В испанском:",
     statsTitle: "Твой прогресс",
     statCorrect: "Верно",
     statStreak: "Серия",

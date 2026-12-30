@@ -8,7 +8,7 @@
 ## 2. Strict Brand & Copy Rules (Liana)
 - **Languages:** Trilingual (`EN` default, `RU`, `ES`). Match the language of whoever is speaking (Dutch/English for the husband; Russian for Liana).
 - **Russian Tone:** Always use warm, friendly `"ты"` (never formal `"вы"`).
-- **Approved Terminology:** Always use **`Everyday Spanish`** in English and **`Español real`** in Spanish (never *"Living Spanish"* / *"Español vivo"*).
+- **Approved Terminology:** Always use **`Everyday Spanish`** in English, **`Español real`** in Spanish (never *"Living Spanish"* / *"Español vivo"*), and in Russian use simply **`испанский`** (never *"живой испанский"* in site copy) and **`аутентичные испанские тексты`** (never *"живые испанские тексты"*).
 - **Forbidden Claims:**
   - Never promise *"without rote memorization"* / *"без зубрёжки"* / *"sin memorización mecánica"*.
   - Never call Spanish *"heavy/hard"* (*"тяжёлый испанский"*).
