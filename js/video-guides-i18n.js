@@ -1,5 +1,5 @@
 /**
- * Inside Languages — Trilingual Localization Data (EN / RU / ES)
+ * Inside Languages — Trilingual Localization Data (EN / RU / ES, v20261230b)
  * Powers /videos/, /videos/driving-in-spain/, and /videos/think-in-spanish-motherhood-rest/
  * Enforces strict language separation per selected interface language.
  */

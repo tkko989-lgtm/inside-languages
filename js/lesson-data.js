@@ -1,5 +1,5 @@
 /**
- * Inside Languages — First 8-Step Interactive Video Lesson Data
+ * Inside Languages — First 8-Step Interactive Video Lesson Data (v20261230d)
  * Anchored on Liana's real 41-minute YouTube lesson (l_4Qw5Oyvog):
  * "Productividad y descanso — Español real en contexto (B1–B2)"
  */

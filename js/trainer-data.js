@@ -1,5 +1,5 @@
 /**
- * Inside Languages — Spanish Verb Trainer Exercise Bank (Levels A1–B2)
+ * Inside Languages — Spanish Verb Trainer Exercise Bank (Levels A1–B2, v20261230c)
  * 32 authentic everyday verbs (8 per CEFR level A1, A2, B1, B2) that work in BOTH modes:
  *   1. Verb Forms (pure conjugation practice)
  *   2. Verbs in Context (natural everyday Spanish sentences)

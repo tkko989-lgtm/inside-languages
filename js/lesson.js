@@ -1,5 +1,5 @@
 /**
- * Inside Languages — 8-Step Interactive Video Lesson Engine
+ * Inside Languages — 8-Step Interactive Video Lesson Engine (v20261230c)
  * Renders all 8 steps directly in the browser with saved progress, online notebook,
  * 6 interactive Practica sub-tabs, speaking timer, live expression detector, and Mi vocabulario.
  */

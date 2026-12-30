@@ -1,5 +1,6 @@
 /**
  * Inside Languages — Shared Shell for Interactive Subpages (/trainer/, /lessons/...)
+ * Build: 2026-12-30c
  * Provides:
  * - GA4 + EU Consent Mode v2 cookie banner
  * - Mobile header menu & logo scroll behavior

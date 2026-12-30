@@ -1,5 +1,5 @@
 /**
- * Inside Languages — Spanish Verb Trainer Interactive Engine
+ * Inside Languages — Spanish Verb Trainer Interactive Engine (v20261230b)
  * Modes: Verb Forms & Verbs in Context · Levels A1–B2 · Choice & Type-Answer modes
  */
 (() => {

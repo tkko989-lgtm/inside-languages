@@ -1,5 +1,5 @@
 /**
- * Inside Languages — Interactive Video Hub & Companion Study Guides
+ * Inside Languages — Interactive Video Hub & Companion Study Guides (v20261230b)
  * Progressive enhancement over pre-rendered static SEO/AI-indexable HTML:
  * - Privacy-first click-to-play YouTube embeds (youtube-nocookie.com)
  * - Clickable chapter timestamp jumps directly into the embedded player
